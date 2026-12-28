@@ -1,0 +1,40 @@
+/* The five ways words can arrive. components/Words.tsx wraps the words; lib/motion.ts sets --at, the start time of each. */
+.w,.w>span{display:inline-block;max-width:100%}
+.play .w>span{animation:var(--move) var(--for,.8s) var(--ease,cubic-bezier(.2,.7,.2,1)) var(--at,0s) both}
+
+/* Words drop in tilted, then settle. */
+.play[data-motion=bounce]{--move:bounce;--for:.95s;--ease:ease-out}
+.play[data-motion=bounce] .w{--turn:26deg}
+.play[data-motion=bounce] .w:nth-child(even){--turn:-26deg}
+@keyframes bounce{
+  0%{opacity:0;transform:translateY(-1.7em) rotate(var(--turn))}
+  45%{opacity:1;transform:translateY(.22em) rotate(calc(var(--turn)*-.35))}
+  70%{transform:translateY(-.12em) rotate(calc(var(--turn)*.15))}
+  100%{opacity:1;transform:none}
+}
+
+/* Words rise from behind an edge. The spare room keeps tall Sinhala and Tamil signs whole. */
+.play[data-motion=slide]{--move:slide;--for:.75s;--ease:cubic-bezier(.16,.9,.25,1)}
+.play[data-motion=slide] .w{-webkit-clip-path:inset(-.15em -.3em);clip-path:inset(-.15em -.3em)}
+@keyframes slide{from{transform:translateY(125%)}}
+
+/* Words turn into place. Only the large name is blurred: blurring every word is slow on small phones. */
+.play[data-motion=spin]{--move:spin;--for:.9s;--ease:cubic-bezier(.15,.85,.3,1)}
+.play[data-motion=spin] h1 .w>span{--move:spin-blur;--for:1.1s}
+@keyframes spin{from{opacity:0;transform:rotate(-40deg) scale(1.7)}}
+@keyframes spin-blur{from{opacity:0;transform:rotate(-28deg) scale(1.4);filter:blur(12px)}}
+
+/* Lines drift in from the side, faint at first. */
+.play[data-motion=glide]{--move:glide;--for:1.2s;--ease:cubic-bezier(.3,.6,.15,1)}
+@keyframes glide{0%{opacity:0;transform:translateX(-3.2em)}35%{opacity:.35}100%{opacity:1;transform:none}}
+
+/* Words snap from tall to normal. */
+.play[data-motion=stretch]{--move:stretch;--for:.7s;--ease:cubic-bezier(.3,.7,.3,1)}
+.play[data-motion=stretch] .w>span{transform-origin:50% 85%}
+@keyframes stretch{
+  0%{opacity:0;transform:scale(.7,2.8)}
+  50%{opacity:1;transform:scale(1.12,.72)}
+  75%{transform:scale(.97,1.1)}
+  100%{opacity:1;transform:none}
+}
+@media (prefers-reduced-motion:reduce){.play .w>span{animation:none}.play .w{-webkit-clip-path:none!important;clip-path:none!important}}

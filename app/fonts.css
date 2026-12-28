@@ -1,0 +1,7 @@
+/* Each file downloads only when the page shows letters from its range. */
+@font-face{font-family:Poppins;src:url(./fonts/poppins-400.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0-FF,U+2000-200B,U+200E-206F,U+20AC}
+@font-face{font-family:Poppins;src:url(./fonts/poppins-600.woff2) format("woff2");font-weight:600;font-display:swap;unicode-range:U+0-FF,U+2000-200B,U+200E-206F,U+20AC}
+@font-face{font-family:Poppins;src:url(./fonts/poppins-700.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+0-FF,U+2000-200B,U+200E-206F,U+20AC}
+@font-face{font-family:SinhalaSans;src:url(./fonts/noto-sinhala.woff2) format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+0D80-0DFF,U+200C-200D,U+25CC}
+@font-face{font-family:TamilSans;src:url(./fonts/noto-tamil.woff2) format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+0B80-0BFF,U+25CC}
+:root{--font:Poppins,SinhalaSans,TamilSans,system-ui,sans-serif}

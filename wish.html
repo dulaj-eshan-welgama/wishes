@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Someone sent you a Valentine</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Open the link to see it.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#b5122f">
+<meta property="og:title" content="Someone sent you a Valentine">
+<meta property="og:description" content="Open the link to see it.">
+<!-- When the site is online, put its address in the next line so WhatsApp shows a picture with the link. -->
+<!-- <meta property="og:image" content="https://YOUR-SITE/images/share.jpg"> -->
+<link rel="icon" href="images/icon.svg">
+<link rel="stylesheet" href="core/fonts.css">
+<link rel="stylesheet" href="core/motion.css">
+<link rel="stylesheet" href="core/wish.css">
+</head>
+<body>
+<div id="bg"></div>
+<canvas id="scene" aria-hidden="true"></canvas>
+<main>
+  <div id="slot"></div>
+  <section id="closed">
+    <p id="note" class="note" hidden>This link is incomplete, so here is a sample. Ask the sender for the full link.</p>
+    <h1 data-to></h1>
+    <p class="sent" data-word="sent"></p>
+    <button id="open" class="btn" data-word="open"></button>
+  </section>
+  <section id="letter" tabindex="-1" style="outline:0" hidden>
+    <h1 data-to></h1>
+    <p id="message" class="msg"></p>
+    <p class="sign" data-word="sign"></p>
+    <div id="actions">
+      <a id="reply" class="btn" data-word="reply" target="_blank" rel="noopener"></a><br>
+      <a id="make" class="more" href="index.html" data-word="make"></a>
+    </div>
+  </section>
+</main>
+<noscript><p style="padding:24px">Turn on JavaScript to open this wish.</p></noscript>
+<script src="core/config.js"></script>
+<script src="core/link.js"></script>
+<script src="core/motion.js"></script>
+<script src="occasions/valentine.js"></script>
+<script src="core/wish.js"></script>
+</body>
+</html>

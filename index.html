@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>3D Valentine maker</title>
+<meta name="claude:search" content="A Valentine wish maker. Pick one of six 3D designs (araliya flower heart, LOVE balloons, heart ring, gift box, couple, pop-up card), add two names and a message in English, Sinhala or Tamil, and send a link that opens in 3D. White page with a crimson banner, a three-step form and a live preview. Also called a digital Valentine card or e-card.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Make a Valentine in 3D and send it as a link.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="images/icon.svg">
+<link rel="stylesheet" href="core/fonts.css">
+<link rel="stylesheet" href="core/motion.css">
+<link rel="stylesheet" href="core/maker.css">
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top"><img src="images/icon.svg" alt="">Wishes</a>
+    <nav><a href="#make">Designs</a><a href="#questions">Questions</a></nav>
+    <a class="btn small" href="#make">Make yours</a>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <h1>Send a 3D Valentine on WhatsApp</h1>
+      <p>Choose a design, write your message and send the link. It opens on their phone, with no app to install.</p>
+      <a class="btn gold" href="#make">Make a Valentine</a>
+    </div>
+    <img src="images/balloons.webp" alt="Heart balloons with the word LOVE" width="640" height="640">
+  </div>
+</section>
+
+<main class="wrap" id="make">
+  <fieldset class="step">
+    <legend><span class="num">1</span>Choose a design</legend>
+    <div id="designs"></div>
+  </fieldset>
+
+  <section id="preview-box" aria-label="Preview">
+    <div class="sticky">
+      <h2>Preview</h2>
+      <div id="stage">
+        <iframe id="preview" title="Preview of your Valentine"></iframe>
+        <div class="tools">
+          <button id="replay" type="button">Close it</button>
+          <button id="full" type="button">Full screen</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div>
+    <section class="step">
+      <h2><span class="num">2</span>Write your message</h2>
+      <div class="two">
+        <div class="field"><label for="to">Their name</label><input type="text" id="to" maxlength="40" autocomplete="off"></div>
+        <div class="field"><label for="from">Your name</label><input type="text" id="from" maxlength="40" autocomplete="off"></div>
+      </div>
+      <div class="field">
+        <label for="message">Message</label>
+        <div class="row" id="starters" role="group" aria-label="Message ideas"></div>
+        <textarea id="message"></textarea>
+        <div class="under"><span>Pick an idea above or write your own.</span><span id="left"></span></div>
+      </div>
+      <div class="field"><span class="label" id="lang-label">Card language</span><div class="row" id="langs" role="radiogroup" aria-labelledby="lang-label"></div></div>
+      <div class="field"><span class="label" id="theme-label">Background colour</span><div class="row" id="themes" role="radiogroup" aria-labelledby="theme-label"></div></div>
+      <div class="field"><span class="label" id="motion-label">Text animation</span><div class="row" id="motions" role="radiogroup" aria-labelledby="motion-label"></div></div>
+    </section>
+
+    <section class="step">
+      <h2><span class="num">3</span>Send it</h2>
+      <div class="field">
+        <label for="note">WhatsApp message</label>
+        <div class="row" id="note-langs" role="radiogroup" aria-label="WhatsApp message language"></div>
+        <textarea id="note" maxlength="300"></textarea>
+        <div class="under"><span>They see this in the chat. The link is added below it.</span></div>
+      </div>
+      <div class="send">
+        <a id="whatsapp" class="btn whatsapp" data-send target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/></svg>Send on WhatsApp</a>
+        <button id="copy" class="btn line" type="button">Copy link</button>
+      </div>
+      <div id="status" role="status"></div>
+      <p class="small-print">Anyone who has the link can read the names and the message.</p>
+    </section>
+  </div>
+</main>
+
+<section class="ask" id="questions">
+  <div class="wrap">
+    <h2>Questions</h2>
+    <div>
+      <details open><summary>Do they need an app to open it?</summary><p>No. The link opens in the browser that is already on their phone or computer.</p></details>
+      <details><summary>Will it work on a slow connection?</summary><p>Yes. Each Valentine is smaller than a typical photo. If a phone can’t show 3D, it shows a picture of the design with your message.</p></details>
+      <details><summary>Can I change it after I send it?</summary><p>No. Your message is stored inside the link, so a sent link stays the same. Make the change here and send the new link.</p></details>
+      <details><summary>Who can read my message?</summary><p>Anyone who has the link. We don’t keep a copy of the names or the message.</p></details>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>Wishes</span><a href="#make">Make a Valentine</a></div></footer>
+
+<div class="bar">
+  <button id="see" class="btn line" type="button">Preview</button>
+  <a class="btn whatsapp" data-send target="_blank" rel="noopener">Send on WhatsApp</a>
+</div>
+
+<script src="core/config.js"></script>
+<script src="core/link.js"></script>
+<script src="core/motion.js"></script>
+<script src="occasions/valentine.js"></script>
+<script src="core/maker.js"></script>
+</body>
+</html>
