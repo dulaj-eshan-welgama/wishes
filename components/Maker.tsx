@@ -13,6 +13,9 @@ type Draft = Wish & { note?: string | null; noteLang?: string };
 type Status = { text: string; undo?: Partial<Draft>; link?: string } | null;
 
 const kind = occasions[occasion], KEY = 'wishes-draft-' + occasion;
+// What to say under a box that is still empty when someone tries to send.
+const ASK = { to: 'Add their name to send this.', from: 'Add your name to send this.', message: 'Write a message to send this.' };
+type Required = keyof typeof ASK;
 const languages = Object.entries(kind.words).map(([id, w]) => ({ id, label: w.label }));
 const starterName = (text: string) => {
   for (const w of Object.values(kind.words)) for (const [name, t] of Object.entries(w.starters)) if (t === text) return name;
@@ -51,6 +54,7 @@ export function Maker() {
   const [full, setFull] = useState(false);
   const [status, setStatus] = useState<Status>(null);
   const [link, setLink] = useState('');
+  const [tried, setTried] = useState(false);     // someone tried to send, so empty boxes say what they need
   const frame = useRef<HTMLIFrameElement>(null);
   const linkBox = useRef<HTMLInputElement>(null);
 
@@ -105,11 +109,16 @@ export function Maker() {
   // A link made on this computer opens only here, so say so rather than let it be sent.
   const offline = () => !siteUrl && (!!process.env.NEXT_PUBLIC_DEMO || !/^https?:$/.test(location.protocol) || /^(localhost|127\.|\[)/.test(location.host));
   const warning = 'This link will work for other people once the site is online.';
+  const empty = (k: Required) => !wish[k].trim();
+  const invalid = (k: Required) => (tried && empty(k) ? { 'aria-invalid': true, 'aria-describedby': k + '-error' } : {});
+  const error = (k: Required) => tried && empty(k) && <p className="error" id={k + '-error'}>{ASK[k]}</p>;
   function missing() {
-    const field = (['to', 'from', 'message'] as const).find(k => !wish[k].trim());
+    const field = (Object.keys(ASK) as Required[]).find(empty);
     if (!field) return false;
-    setStatus({ text: { to: 'Add their name first.', from: 'Add your name first.', message: 'Write a message first.' }[field] });
-    document.getElementById(field)?.focus();
+    setTried(true); setStatus(null);
+    const box = document.getElementById(field)!;
+    box.focus({ preventScroll: true });
+    box.scrollIntoView({ block: 'center' });
     return true;
   }
   function send(e: MouseEvent) {
@@ -164,10 +173,10 @@ export function Maker() {
           <div className="two">
             <div className="field"><label htmlFor="to">Their name</label>
               <input type="text" id="to" maxLength={40} autoComplete="off" placeholder={'e.g. ' + kind.sample.to} value={wish.to}
-                onChange={e => { if (opened) changeAndPlay({ to: e.target.value }, false); else change({ to: e.target.value }); }} /></div>
+                onChange={e => { if (opened) changeAndPlay({ to: e.target.value }, false); else change({ to: e.target.value }); }} {...invalid('to')} />{error('to')}</div>
             <div className="field"><label htmlFor="from">Your name</label>
               <input type="text" id="from" maxLength={40} autoComplete="off" placeholder={'e.g. ' + kind.sample.from} value={wish.from}
-                onChange={e => change({ from: e.target.value })} /></div>
+                onChange={e => change({ from: e.target.value })} {...invalid('from')} />{error('from')}</div>
           </div>
           <div className="field">
             <label htmlFor="message">Message</label>
@@ -175,7 +184,8 @@ export function Maker() {
               {Object.keys(kind.words.en.starters).map(name => <button type="button" key={name} data-starter={name} onClick={() => pickStarter(name)}>{name}</button>)}
             </div>
             <textarea id="message" maxLength={maxMessage} value={wish.message}
-              onChange={e => { if (opened) change({ message: e.target.value }); else changeAndPlay({ message: e.target.value }); }} />
+              onChange={e => { if (opened) change({ message: e.target.value }); else changeAndPlay({ message: e.target.value }); }} {...invalid('message')} />
+            {error('message')}
             <div className="under"><span>Pick an idea above or write your own.</span><span id="left">{maxMessage - wish.message.length} left</span></div>
           </div>
           <div className="field"><span className="label" id="lang-label">Card language</span>

@@ -30,8 +30,12 @@ Open http://localhost:3000. To try it on a phone on the same Wi-Fi, open the "Ne
 
 ## Put it online
 
-1. Copy `.env.example` to `.env.production` and set your site's address. On a host such as Vercel, add `NEXT_PUBLIC_SITE_URL` in its settings instead.
-2. Run `npm run build`. The finished site is in `out/`. Any static web host can serve it. Vercel, Netlify and Cloudflare Pages can also build it from the source.
+On Vercel, import the project and deploy. Nothing needs to be set, unless you use your own domain: then add `NEXT_PUBLIC_SITE_URL` in the project's settings.
+
+On any other host:
+
+1. Copy `.env.example` to `.env.production` and set your site's address.
+2. Run `npm run build`. The finished site is in `out/`. Any static web host can serve it. Netlify and Cloudflare Pages can also build it from the source.
 
 Links made on `localhost` open only on that computer.
 

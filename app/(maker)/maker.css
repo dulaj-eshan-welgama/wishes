@@ -50,6 +50,8 @@ nav a:hover{color:var(--red)}
 .field>label,.label{display:block;margin-bottom:6px;font-weight:600;font-size:15px}
 input[type=text],textarea{width:100%;min-height:48px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:400 16px/1.6 var(--font)}
 input[type=text]:focus,textarea:focus{outline:0;border-color:var(--red);box-shadow:0 0 0 .2rem rgba(211,27,64,.2)}
+[aria-invalid]{border-color:var(--red)!important;box-shadow:0 0 0 1px var(--red)}
+.error{margin:6px 0 0;color:var(--red);font-weight:600;font-size:14px}
 ::placeholder{color:#767176;opacity:1}
 textarea{display:block;min-height:128px;resize:vertical}
 .two{display:grid;gap:0 16px}
