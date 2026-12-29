@@ -4,13 +4,16 @@ import { icons } from '@/lib/meta';
 import { seasonScript } from '@/lib/new-year';
 import { SiteFooter } from '@/components/SiteFooter';
 import { SiteHeader } from '@/components/SiteHeader';
+import { openOccasions } from '@/occasions';
 import '../fonts.css';
 import '../motion.css';
 import './maker.css';
 
+const names = openOccasions.filter(([, o]) => !o.season).map(([, o]) => o.label);
+const occasionNames = names.length > 1 ? `${names.slice(0, -1).join(', ')} or ${names.at(-1)}` : names[0];
 export const metadata: Metadata = {
   title: { default: 'Wishes: 3D cards you send as a link', template: '%s | Wishes' },
-  description: 'Make a 3D birthday, graduation, wedding or Valentine wish and send it on WhatsApp.',
+  description: `Make a ${occasionNames} wish and send it on WhatsApp.`,
   icons
 };
 export const viewport: Viewport = { themeColor: '#ffffff' };

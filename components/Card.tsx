@@ -3,6 +3,7 @@ import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from
 import { isArt } from '@/lib/art';
 import { lettering, readyFonts } from '@/lib/lettering';
 import { byLetter, motionOf, stepOf, timeWords } from '@/lib/motion';
+import { isPaused } from '@/lib/paused';
 import { decode, known, whatsapp } from '@/lib/wish';
 import { occasions } from '@/occasions';
 import type { Wish } from '@/occasions/types';
@@ -129,7 +130,7 @@ export function Card({ occasion: fallback }: { occasion: string }) {
             <p className="sign" data-part="sign"><Words letters={letters}>{fill(words.sign)}</Words></p>
             <div id="actions" data-part="actions">
               <a id="reply" className="btn" href={whatsapp(fill(words.replyText))} target="_blank" rel="noopener">{words.reply}</a>
-              {!embedded && <a id="make" className="more" href={`/wishes/${shown.occasion}/`}>{words.make}</a>}
+              {!embedded && <a id="make" className="more" href={isPaused(shown.occasion) ? '/#occasions' : `/wishes/${shown.occasion}/`}>{words.make}</a>}
             </div>
           </section>
         )}

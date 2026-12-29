@@ -1,14 +1,19 @@
+import type { CSSProperties } from 'react';
 import Image from 'next/image';
 import { DesignCard, Picture } from '@/components/DesignCard';
 import { cardOf } from '@/lib/art';
-import { occasions } from '@/occasions';
+import { isPaused } from '@/lib/paused';
+import { openOccasions } from '@/occasions';
 
 const steps = [
   ['Choose a design', 'Pick the occasion, then a 2D or 3D design that suits them.'],
   ['Write your message', 'Use one of our messages or your own, in English, Sinhala or Tamil.'],
   ['Send the link', 'Share it on WhatsApp. They tap it and the design opens on their phone.']
 ];
-const favourites = [['birthday', 'party-balloons'], ['valentine', 'tea-for-two'], ['graduation', 'book-stack'], ['birthday', 'king-coconut'], ['wedding', 'wedding-lamp'], ['valentine', 'elephant-pair']];
+// Designs shown on this page, best first. The ones lib/paused.ts leaves out are skipped.
+const shown = (designs: string[][], count: number) => designs.filter(([occasion]) => !isPaused(occasion)).slice(0, count);
+const hero = shown([['valentine', 'love-letter'], ['graduation', 'proud-graduate'], ['birthday', 'birthday-words'], ['birthday', 'party-cat']], 3);
+const favourites = shown([['birthday', 'party-balloons'], ['valentine', 'tea-for-two'], ['graduation', 'book-stack'], ['birthday', 'king-coconut'], ['wedding', 'wedding-lamp'], ['valentine', 'elephant-pair'], ['valentine', 'heart-ring'], ['birthday', 'birthday-cake']], 6);
 const questions = [
   ['Do I need an account?', 'Yes, to make a wish. It is free and takes an email and a password. The person who gets your wish does not need one.'],
   ['Do they need an app to open it?', 'No. The link opens in the browser that is already on their phone or computer.'],
@@ -27,15 +32,15 @@ export default function Page() {
           <a className="btn" href="#occasions">Make a wish</a>
         </div>
         <div className="group" aria-hidden="true">
-          {['love-letter', 'proud-graduate', 'party-cat'].map(d => <Image key={d} src={cardOf(d)} alt="" width={800} height={500} preload />)}
+          {hero.map(([, d]) => <Image key={d} src={cardOf(d)} alt="" width={800} height={500} preload />)}
         </div>
       </div>
     </section>
 
     <section className="band wrap" id="occasions">
       <h2>What are you celebrating?</h2>
-      <div className="tiles">
-        {Object.entries(occasions).map(([id, o]) => (
+      <div className="tiles" style={{ '--tiles': openOccasions.length } as CSSProperties}>
+        {openOccasions.map(([id, o]) => (
           <a className={o.season ? 'tile season' : 'tile'} key={id} href={`/wishes/${id}/`}>
             <Picture occasion={id} design={o.cover} /><span className="name">{o.label}</span>
           </a>
