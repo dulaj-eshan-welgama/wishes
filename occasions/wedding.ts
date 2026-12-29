@@ -2,7 +2,7 @@ import { artThemes, weddingArt } from '@/lib/art';
 import type { Occasion } from './types';
 
 export const wedding: Occasion = {
-  label: 'Wedding', title: 'Wedding wishes', thing: 'wedding wish', cover: 'wedding-rings',
+  label: 'Wedding', title: 'Wedding wishes', thing: 'wedding wish', cover: 'kandyan-couple',
   line: 'Bless the couple, whether you are in the front row or on the other side of the world.',
   toLabel: 'The couple’s names',
   designs: {
