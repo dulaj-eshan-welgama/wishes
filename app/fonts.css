@@ -25,6 +25,11 @@
 @font-face{font-family:Playfair;src:url(./fonts/playfair-latin-ext.woff2) format("woff2");font-weight:600;font-display:swap;unicode-range:U+100-130,U+132-151,U+154-24F}
 @font-face{font-family:Playfair;src:url(./fonts/playfair-cyrillic.woff2) format("woff2");font-weight:600;font-display:swap;unicode-range:U+400-45F,U+490-491,U+2116}
 @font-face{font-family:Playfair;src:url(./fonts/playfair-vietnamese.woff2) format("woff2");font-weight:600;font-display:swap;unicode-range:U+1A0-1A1,U+1AF-1B0,U+1EA0-1EF9}
+/* The New Year design "Lotus Tower". */
+@font-face{font-family:Philosopher;src:url(./fonts/philosopher-latin.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+0-FF,U+131,U+152-153,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:Philosopher;src:url(./fonts/philosopher-latin-ext.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+100-130,U+132-151,U+154-24F}
+@font-face{font-family:Philosopher;src:url(./fonts/philosopher-cyrillic.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+400-45F,U+490-491,U+2116}
+@font-face{font-family:Philosopher;src:url(./fonts/philosopher-vietnamese.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+1A0-1A1,U+1AF-1B0,U+1EA0-1EF9}
 :root{
   --font:Inter,SinhalaSans,TamilSans,system-ui,sans-serif;
   --head:Jakarta,SinhalaSans,TamilSans,system-ui,sans-serif;
