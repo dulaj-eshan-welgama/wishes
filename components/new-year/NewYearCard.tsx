@@ -8,6 +8,8 @@ import { units } from '@/occasions/new-year';
 import type { Wish } from '@/occasions/types';
 import { Words } from '../Words';
 import { digits } from './digits';
+import { LEAVE } from './balloons';
+import { BalloonYear } from './BalloonYear';
 import { Envelope } from './Envelope';
 import { startSky } from './sky';
 
@@ -93,10 +95,10 @@ export function NewYearCard() {
   useEffect(() => { inside.current = opening; if (!opening) show.current?.begin(); }, [opening]);
   useEffect(() => {
     if (!ready || !sky.current || phase === 'wait') return;
-    const it = startSky([...sky.current.querySelectorAll<HTMLCanvasElement>(':scope>canvas')], design, phase === 'wish', inside.current);
+    const it = startSky([...sky.current.querySelectorAll<HTMLCanvasElement>(':scope>canvas')], design, phase === 'wish', inside.current, words.greeting, lang);
     show.current = it;
     return () => { it.stop(); show.current = null; };
-  }, [ready, design, phase, round]);
+  }, [ready, design, phase, round, lang, words]);
   useEffect(() => {
     const root = document.documentElement;
     root.lang = lang; root.dir = rightToLeft.includes(lang) ? 'rtl' : 'ltr';
@@ -109,7 +111,7 @@ export function NewYearCard() {
     const root = page.current;
     if (!root || !playing || opening) return;
     const part = (name: string) => root.querySelector<HTMLElement>(`[data-part=${name}]`);
-    let t = phase === 'wish' ? .35 : .1;     // the year changes first
+    let t = phase !== 'wish' ? .1 : design === 'rose-balloons' && !still ? LEAVE + .8 : .35;     // the year changes first, or the letter balloons pass
     for (const name of ['greeting', 'name', 'message', 'sign']) {
       const el = part(name);
       if (el) t = timeWords(el, 'soft', t, Math.min(.11, 2.2 / Math.max(1, el.querySelectorAll('.w').length))) + .28;
@@ -117,14 +119,15 @@ export function NewYearCard() {
     part('actions')?.style.setProperty('--at', t.toFixed(2) + 's');
     const done = setTimeout(() => setPlaying(false), t * 1000 + 1500);
     return () => clearTimeout(done);
-  }, [round, playing, phase, ready, opening]);
+  }, [round, playing, phase, ready, opening, design, still]);
 
   if (!card) return <div className="wait" role="status" aria-label="Opening" style={{ background: NIGHT }} />;
 
   const fill = (text: string) => text.replace(/\{(to|from)\}/g, (_, k: 'to' | 'from') => card[k]);
   const colours = { '--bg': theme.bg, '--glow': theme.glow, '--ink': theme.ink, '--button': theme.button, '--button-ink': theme.buttonInk };
   const anim = { className: playing ? 'play' : undefined, 'data-motion': 'soft' };
-  const starry = design === 'starry-night';
+  const starry = design === 'starry-night', balloons = design === 'rose-balloons';
+  const latin = (text: string) => /^[\u0000-\u00ff\u2000-\u206f]*$/.test(text);     // what the handwriting font has
   const left = Math.max(0, Math.ceil((starts() - now) / 1000));
 
   return (
@@ -144,6 +147,15 @@ export function NewYearCard() {
           <p>{words.wait}</p>
         </section>}
         {phase === 'wish' && <section key={'wish' + round} ref={letter} tabIndex={-1} onClick={() => setPlaying(false)} {...anim}>
+          {balloons ? <>
+            <div className="ny-words">
+              <h1 className={'ny-greeting' + (latin(words.greeting) ? ' hand' : '')} data-part="greeting"><Words>{words.greeting}</Words></h1>
+              {card.to && <p className="ny-name" data-part="name" dir="auto"><Words>{card.to}</Words></p>}
+              <p className="msg" data-part="message" dir="auto"><Words>{card.message}</Words></p>
+              <p className="ny-from" data-part="sign"><Words>{(words.love || '') + (latin(words.love || '') ? ',' : '')}</Words>{' '}<bdi><Words>{card.from}</Words></bdi></p>
+            </div>
+            <BalloonYear />
+          </> : <>
           {!starry && <><Year colours={design === 'lotus-tower' ? LOTUS : COLOURS} /><h1 className="ny-greeting" data-part="greeting"><Words>{words.greeting}</Words></h1></>}
           {card.to && <p className="ny-name" data-part="name" dir="auto"><Words>{card.to}</Words></p>}
           {starry ? <>
@@ -153,6 +165,7 @@ export function NewYearCard() {
           </> : <>
             <p className="msg" data-part="message" dir="auto"><Words>{card.message}</Words></p>
             <p className="ny-from" data-part="sign" dir="auto"><Words>{card.from}</Words></p>
+          </>}
           </>}
           <div id="actions" data-part="actions">
             <a id="reply" className="btn" href={whatsapp(fill(words.replyText))} target="_blank" rel="noopener">{words.reply}</a>
@@ -164,7 +177,7 @@ export function NewYearCard() {
           <p className="ny-home"><a className="btn" href="/">Wishes</a></p>
         </section>}
       </main>
-      {!starry && design !== 'lotus-tower' && <Scene design={design} />}
+      {!starry && !balloons && design !== 'lotus-tower' && <Scene design={design} />}
       </div>
     </div>
   );
