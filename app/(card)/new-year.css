@@ -164,6 +164,30 @@
 @media (min-width:760px) and (min-height:700px){.ny-wish.lantern-sky .ny-greeting{font-size:54px}.lantern-sky .msg{font-size:24px}}
 @media (max-height:700px){.ny-wish.lantern-sky .ny-greeting{font-size:29px}.lantern-sky .msg{font-size:17px}.lantern-sky .ny-year{height:36vh}.lantern-sky .ny-name,.lantern-sky .ny-from{font-size:19px;margin-bottom:8px}}
 @media (max-height:500px) and (min-width:560px){.lantern-sky:not(.ny-wait) section{max-width:none;display:grid;grid-template-columns:auto 1fr;column-gap:20px;align-content:center;text-align:start}.ny-wish.lantern-sky main,.ny-opening.lantern-sky main{width:100%!important;padding:8px 24px!important}.lantern-sky .ny-year{grid-area:1/1/9/2;height:88vh;margin:0}.lantern-sky .msg{margin-inline:0}.lantern-sky #actions{justify-self:start}}
+/* Golden mosque: a pen draws the picture (GoldDrawing.tsx), then the words come in gold under it. */
+.gold-mosque{--art:0px}
+.gold-mosque:not(.ny-wait) .ny-page{background:#031029 url(/art/teal-night.webp) 50%/cover}
+.ny-wish.gold-mosque main,.ny-opening.gold-mosque main{padding:16px 16px 24px;text-shadow:0 1px 10px rgba(2,10,28,.6)}
+.gold-mosque:not(.ny-wait) section{max-width:700px;font-family:Josefin,var(--font)}
+.ny-drawing{display:block;width:min(100%,68vh);aspect-ratio:620/410;margin:0 auto 14px}
+.gold-mosque .ny-line{max-width:20em;margin:0 auto;font:300 25px/1.35 Josefin,SinhalaSans,TamilSans,system-ui,sans-serif!important;letter-spacing:.05em;text-transform:uppercase;text-wrap:balance}
+.gold-mosque .ny-line.joined{letter-spacing:0;font-size:23px!important;line-height:1.5!important}
+.gold-mosque .ny-line.long{font-size:18px!important;letter-spacing:.02em;text-transform:none;line-height:1.5!important}
+.gold-mosque.wordy .ny-line.long{font-size:16px!important;max-width:34em}
+.gold-mosque.wordy .ny-drawing{width:min(100%,42vh)}
+.ny-arabic{margin:6px 0 8px;font:400 34px/1.7 Ruqaa,serif}
+.gold-mosque .ny-name{margin:0 0 6px;font:300 21px/1.4 Josefin,var(--font)}
+.gold-mosque .ny-from{margin:0;font:300 19px/1.5 Josefin,var(--font)}
+.ny-date{display:flex;align-items:center;justify-content:center;gap:14px;margin:8px 0 18px;font:300 19px/1 Josefin,var(--font);letter-spacing:.3em}
+.ny-date::before,.ny-date::after{content:"";width:54px;height:1px;background:currentColor;opacity:.6}
+.ny-date .w{margin-right:-.3em}
+@media (min-width:760px) and (min-height:700px){.gold-mosque .ny-line{font-size:32px!important}.gold-mosque .ny-line.long{font-size:22px!important}.ny-arabic{font-size:42px}.ny-drawing{width:min(100%,58vh)}}
+@media (max-height:700px){.gold-mosque .ny-line{font-size:20px!important}.ny-arabic{font-size:26px;margin:2px 0}.ny-drawing{width:min(100%,58vh);margin-bottom:6px}.ny-date{margin:4px 0 12px}.gold-mosque .ny-from,.gold-mosque .ny-name{font-size:17px}}
+@media (max-height:500px) and (min-width:560px){
+  .ny-wish.gold-mosque main,.ny-opening.gold-mosque main{width:100%!important;padding:8px 20px!important}
+  .gold-mosque:not(.ny-wait) section{max-width:none;display:grid;grid-template-columns:min(52vw,118vh) 1fr;column-gap:20px;align-content:center;align-items:center}
+  .ny-drawing{grid-area:1/1/9/2;width:100%!important;margin:0}
+}
 /* Starry night: black, with the wish itself in spaced silver glitter capitals. No drawing at the foot. */
 .starry-night{--art:0px}
 .starry-night main{padding-bottom:20px}
