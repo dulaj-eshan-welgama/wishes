@@ -12,7 +12,7 @@ def style(design,lang):
     """The font of a design from lib/lettering.ts, its weight, and how much its letters are thickened."""
     row=re.search(rf"^  '?{design}'?: \{{(.*?)\}}",_DESIGNS,re.M)[1]
     name=re.search({'en':'font','si':'si','ta':'ta'}[lang]+r": (?:'([^']+)'|(\w+))",row);name=name[1] or re.search(name[2]+r" = '([^']+)'",_DESIGNS)[1]
-    return name,BOLD.get(name) or FONTS[name][1] or None,{'Si Maname':.03,'Si Abhaya':.02,'Ta Kavivanar':.025,'Ta Meera':.03,'Ta Coiny':0,'Graduate':.05}.get(name,0)
+    return name,BOLD.get(name) or FONTS[name][1] or None,{'Si Maname':.03,'Si Abhaya':.02,'Ta Kavivanar':.025,'Ta Meera':.03,'Graduate':.05}.get(name,0)
 _c={}
 def font(name,w=None):
     """A font from the list in fonts.py, or by its address at Google Fonts. w: the weight, for fonts that hold several."""
