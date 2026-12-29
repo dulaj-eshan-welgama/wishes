@@ -36,7 +36,7 @@ FONTS = {
     'Ta Serif': ('notoseriftamil/NotoSerifTamil[wdth,wght].ttf', 600, 90, TAMIL), 'Ta Baloo': ('baloothambi2/BalooThambi2[wght].ttf', 700, 98, TAMIL),
     'Ta Kavivanar': ('kavivanar/Kavivanar-Regular.ttf', 0, 100, TAMIL), 'Ta Catamaran': ('catamaran/Catamaran[wght].ttf', 700, 98, TAMIL),
     'Ta Mukta': ('muktamalar/MuktaMalar-Bold.ttf', 0, 98, TAMIL), 'Ta Meera': ('meerainimai/MeeraInimai-Regular.ttf', 0, 96, TAMIL),
-    'Ta Coiny': ('coiny/Coiny-Regular.ttf', 0, 88, TAMIL), 'Ta Arima': ('arima/Arima[wght].ttf', 700, 98, TAMIL),
+    'Ta Arima': ('arima/Arima[wght].ttf', 700, 98, TAMIL),
 }
 
 
@@ -54,7 +54,7 @@ if __name__ == '__main__':
     faces, notes, licence = [], [], ''
     for name, (path, weight, size, *letters) in FONTS.items():
         letters = letters[0] if letters else LATIN
-        font = TTFont(load(path))
+        font = TTFont(load(path), recalcTimestamp=False)
         if weight:
             axes = {a.axisTag for a in font['fvar'].axes}
             instantiateVariableFont(font, {'wght': weight, **({'wdth': 100} if 'wdth' in axes else {})}, inplace=True)
