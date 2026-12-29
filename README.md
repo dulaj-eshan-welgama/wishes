@@ -105,6 +105,7 @@ The wish form is locked until someone signs in: `components/SignInGate.tsx`, use
 - `python3 art/lanterns.py` renders the lanterns of "Lantern sky", with the year on the big one (needs numpy, scipy and Pillow).
 - `python3 art/teal_night.py` paints the background of "Golden mosque". Its lines are in `components/new-year/GoldDrawing.tsx`.
 - `python3 art/london.py` renders the tower and the wheel of "London".
+- `MOTION` in `components/new-year/NewYearCard.tsx` says how the words of each design arrive.
 - A design marked `retired` in `lib/art.ts` is no longer offered, but wishes already sent with it still open. Do not delete one while its links may still be in use.
 - The list pictures of designs marked `photo` (`public/art/<design>-en.webp`) are screenshots of their own page at 800 by 500, with only the year and greeting showing. Take them again when the year changes.
 - `components/new-year/` is the page the other person opens. `app/(card)/new-year.css` moves the drawings.
@@ -112,6 +113,6 @@ The wish form is locked until someone signs in: `components/SignInGate.tsx`, use
 
 ## Fonts
 
-Inter (text and buttons), Plus Jakarta Sans (headings), Sacramento (short phrases on the site), Abhaya Libre (invitations), Oswald, Marcellus, Josefin Sans, Aref Ruqaa and Playfair Display (the New Year designs "Starry night", "Lantern sky", "Golden mosque" and "London"), Noto Sans Sinhala and Noto Sans Tamil, all under the SIL Open Font License (see `app/fonts/`).
+Inter (text and buttons), Plus Jakarta Sans (headings), Sacramento (short phrases on the site), Abhaya Libre (invitations), Oswald, Marcellus, Josefin Sans, Aref Ruqaa, Playfair Display and Philosopher (the New Year designs), Noto Sans Sinhala and Noto Sans Tamil, all under the SIL Open Font License (see `app/fonts/`).
 
 Each wish card also has a font of its own, in `app/fonts/cards/`. `art/fonts.py` makes those files and `app/card-fonts.css`. A card downloads only the font it uses. Few fonts hold Sinhala or Tamil, so some designs share those.
