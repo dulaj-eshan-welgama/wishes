@@ -17,7 +17,7 @@ export const valentine: Occasion = {
     ...valentineArt
   },
   sample: {
-    to: 'Nethmi', from: 'Kasun', lang: 'en', theme: 'crimson', design: 'flower-heart', motion: 'bounce',
+    to: 'Nethmi', from: 'Kasun', lang: 'en', theme: 'crimson', design: 'flower-heart', motion: 'fade',
     message: 'You make ordinary days feel like a holiday. Happy Valentine’s Day. Save me the seat beside you.'
   },
   // {from} and {to} are replaced with the names.

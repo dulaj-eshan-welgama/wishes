@@ -1,6 +1,7 @@
 'use client';
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type MouseEvent } from 'react';
-import { motionOf, motions, timeWords } from '@/lib/motion';
+import { lettering } from '@/lib/lettering';
+import { byLetter, motionOf, motions, timeWords } from '@/lib/motion';
 import { maxMessage, siteUrl } from '@/lib/site';
 import { known, linkFor, whatsapp } from '@/lib/wish';
 import { isArt } from '@/lib/art';
@@ -22,6 +23,8 @@ type Required = keyof typeof ASK;
 const starterName = (kind: Occasion, text: string) => {
   for (const w of Object.values(kind.words)) for (const [name, t] of Object.entries(w.starters)) if (t === text) return name;
 };
+// A design comes with its own colours and text animation. People can change both.
+const dressOf = (kind: Occasion, design: string) => ({ theme: kind.designs[design].theme, ...(lettering[design] && { motion: lettering[design].motion }) });
 // A design may begin with its own message idea. It changes with the design until another idea is picked or the text is edited.
 function starterFor(kind: Occasion, w: Draft, design: string): Partial<Draft> {
   const name = starterName(kind, w.message), wanted = kind.designs[design]?.starter;
@@ -64,12 +67,12 @@ export function Maker({ occasion }: { occasion: string }) {
     // The design chosen on the page before arrives after the # sign. It wins over the draft once, not on a reload.
     const design = location.hash.slice(1), chosen: Partial<Draft> = {};
     if (offered(occasion).includes(design)) {
-      if (saved.design !== design) Object.assign(chosen, { design, theme: kind.designs[design].theme });
+      if (saved.design !== design) Object.assign(chosen, { design, ...dressOf(kind, design) });
       history.replaceState(null, '', location.pathname + location.search);
     }
     // A draft may hold a design that is no longer offered.
     const now = chosen.design || saved.design;
-    if (now && kind.designs[now]?.retired) { const first = offered(occasion)[0]; Object.assign(chosen, { design: first, theme: kind.designs[first].theme }); }
+    if (now && kind.designs[now]?.retired) { const first = offered(occasion)[0]; Object.assign(chosen, { design: first, ...dressOf(kind, first) }); }
     setWish(w => { const next = { ...w, ...saved, ...chosen }; return { ...next, ...(chosen.design && starterFor(kind, next, chosen.design)) }; });
     const listen = (e: globalThis.MessageEvent) => {
       if (e.source === frame.current?.contentWindow && e.data?.app === 'wishes' && e.data.ready) setReady(n => n + 1);
@@ -172,7 +175,7 @@ export function Maker({ occasion }: { occasion: string }) {
         <legend><span className="num">1</span>Choose a design</legend>
         {!drawn && <Picks name="look" label="2D or 3D" value={flat ? '2d' : '3d'} onPick={id => setLook(id)} options={[{ id: '2d', label: '2D' }, { id: '3d', label: '3D' }]} />}
         <Picks name="design" className={flat ? 'flat' : ''} value={known(kind.designs, wish.design)} label="Design"
-          onPick={design => changeAndPlay({ design, theme: kind.designs[design].theme, ...starterFor(kind, wish, design) })}
+          onPick={design => changeAndPlay({ design, ...dressOf(kind, design), ...starterFor(kind, wish, design) })}
           options={Object.entries(kind.designs).filter(([id, d]) => !d.retired && isArt(id) === flat).map(([id, d]) => ({
             id, label: <DesignLabel design={id} label={d.label} theme={kind.themes[d.theme]} lang={known(kind.words, wish.lang)} />
           }))} />
@@ -274,6 +277,6 @@ function MotionLabel({ id, label, on }: { id: string; label: string; on: boolean
     if (first.current) { first.current = false; return; }
     setPlaying(on);
   }, [on]);
-  useEffect(() => { if (playing && el.current) timeWords(el.current, id, 0, .15); }, [playing, id]);
-  return <span ref={el} className={playing ? 'play' : undefined} data-motion={id}><Words>{label}</Words></span>;
+  useEffect(() => { if (playing && el.current) timeWords(el.current, id, 0, byLetter(id) ? .07 : .15); }, [playing, id]);
+  return <span ref={el} className={playing ? 'play' : undefined} data-motion={id}><Words letters={byLetter(id)}>{label}</Words></span>;
 }

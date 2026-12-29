@@ -1,19 +1,24 @@
+from fonts import FONTS,load
 import math,random,uharfbuzz as hb
 from fontTools.ttLib import TTFont
 from fontTools.varLib.instancer import instantiateVariableFont
-import io,os,urllib.request
+import io,os,re
 # Greetings are turned into outlines here, so a card needs no extra fonts. HarfBuzz joins Sinhala and Tamil letters correctly.
-F=os.path.join(os.path.dirname(os.path.abspath(__file__)),'.fonts/')
-FROM={'Chewy-Regular':'apache/chewy/Chewy-Regular.ttf','TitanOne-Regular':'ofl/titanone/TitanOne-Regular.ttf','Pacifico-Regular':'ofl/pacifico/Pacifico-Regular.ttf','Maname-Regular':'ofl/maname/Maname-Regular.ttf','Kavivanar-Regular':'ofl/kavivanar/Kavivanar-Regular.ttf',
-'GemunuLibre':'ofl/gemunulibre/GemunuLibre%5Bwght%5D.ttf','Oswald':'ofl/oswald/Oswald%5Bwght%5D.ttf','Yaldevi':'ofl/yaldevi/Yaldevi%5Bwght%5D.ttf','BalooThambi2':'ofl/baloothambi2/BalooThambi2%5Bwght%5D.ttf','Grandstander':'ofl/grandstander/Grandstander%5Bwght%5D.ttf'}
-def fetch(name):
-    if not os.path.exists(F+name+'.ttf'):
-        os.makedirs(F,exist_ok=True);urllib.request.urlretrieve('https://raw.githubusercontent.com/google/fonts/main/'+FROM[name],F+name+'.ttf')
+# Fonts for drawings only, not for the text of a card.
+FROM={'TitanOne-Regular':FONTS['Titan One'][0],'Oswald':'oswald/Oswald[wght].ttf'}
+_DESIGNS=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'../lib/lettering.ts'),encoding='utf-8').read()
+BOLD={'Si Gemunu':800,'Si Yaldevi':700,'Ta Baloo':800,'Ta Catamaran':800}  # greetings are larger than the text of a card, so they can be heavier
+def style(design,lang):
+    """The font of a design from lib/lettering.ts, its weight, and how much its letters are thickened."""
+    row=re.search(rf"^  '?{design}'?: \{{(.*?)\}}",_DESIGNS,re.M)[1]
+    name=re.search({'en':'font','si':'si','ta':'ta'}[lang]+r": (?:'([^']+)'|(\w+))",row);name=name[1] or re.search(name[2]+r" = '([^']+)'",_DESIGNS)[1]
+    return name,BOLD.get(name) or FONTS[name][1] or None,{'Si Maname':.03,'Si Abhaya':.02,'Ta Kavivanar':.025,'Ta Meera':.03,'Ta Coiny':0,'Graduate':.05}.get(name,0)
 _c={}
 def font(name,w=None):
+    """A font from the list in fonts.py, or by its address at Google Fonts. w: the weight, for fonts that hold several."""
     k=(name,w)
     if k not in _c:
-        fetch(name);t=TTFont(F+name+'.ttf')
+        t=TTFont(load(FONTS[name][0] if name in FONTS else FROM[name]))
         if w:
             t=instantiateVariableFont(t,{'wght':w,**({'wdth':100} if any(a.axisTag=='wdth' for a in t['fvar'].axes) else {})})
         b=io.BytesIO();t.save(b);face=hb.Face(b.getvalue());_c[k]=(hb.Font(face),face.upem)
@@ -30,6 +35,19 @@ def outline(f,gid,m):
     fs.set_cubic_to_func(lambda a,b,d,e,x,y,c,*_:P.o.append('C'+P.p(a,b)+' '+P.p(d,e)+' '+P.p(x,y)))
     fs.set_close_path_func(lambda c,*_:P.o.append('Z'))
     f.draw_glyph(gid,fs,None);return ''.join(P.o)
+class Part(str):
+    """The outline of one letter group. .d: when it starts to move, in seconds. .w: the word it belongs to."""
+    def __new__(cls,s,w=0):p=str.__new__(cls,s);p.w=w;return p
+def moving(parts,d,whole):
+    """The same path cut into pieces that move by themselves: every letter, or every word in writing whose letters join."""
+    groups=[];at=0
+    for p in parts:
+        if not p:continue
+        if whole and groups and groups[-1][0].w==p.w:groups[-1].append(p)
+        else:groups.append([p])
+    step=min(.2 if whole else .07,1.2/max(1,len(groups)))
+    return ''.join(f'<path class="t" style="--d:{round(i*step,2)}s" d="{"".join(g)}"{d(g)}/>' for i,g in enumerate(groups))
+_word=[0]
 def shape(f,t):
     b=hb.Buffer();b.add_str(t);b.guess_segment_properties();hb.shape(f,b)
     out=[];x=0;last=None
@@ -42,7 +60,7 @@ def text(t,fn,cx,y,size,w=None,maxw=None,arc=0,wob=0,anchor='m',track=0):
     f,u=font(fn,w);cl,W=shape(f,t);W+=track*(len(cl)-1)*u/1000
     k=size/u
     if maxw and W*k>maxw:k=maxw/W
-    res=[]
+    res=[];_word[0]+=1
     for j,(x,adv,gl) in enumerate(cl):
         mid=x+j*track*u/1000+adv/2;d=(mid-W/2)*k if anchor=='m' else mid*k
         if arc:
@@ -53,9 +71,12 @@ def text(t,fn,cx,y,size,w=None,maxw=None,arc=0,wob=0,anchor='m',track=0):
         for g,ox,oy in gl:
             lx,ly=(ox-adv/2)*k,-oy*k
             ds+=outline(f,g,(k*c,k*s,k*s,-k*c,px+lx*c-ly*s,py+lx*s+ly*c))
-        res.append(ds)
+        if not ds:_word[0]+=1
+        res.append(Part(ds,_word[0]))
     return res
-def let(parts,fill,stroke=None,sw=0,shadow=None,off=(5,6),colours=None,fat=0):
+def let(parts,fill,stroke=None,sw=0,shadow=None,off=(5,6),colours=None,fat=0,move=None):
+    """Draws the letters: shadow, edge, fill. move: 'letters' or 'words' makes the pieces of a greeting that components/CardPicture.tsx moves."""
+    if move:return lively(parts,fill,stroke,sw,shadow,off,colours,fat,move=='words')
     d=''.join(parts);o=''
     if shadow:o+=f'<path d="{d}" transform="translate({off[0]} {off[1]})" fill="{shadow}" stroke="{shadow}" stroke-width="{sw or fat}" stroke-linejoin="round"/>'
     if stroke:o+=f'<path d="{d}" fill="{stroke}" stroke="{stroke}" stroke-width="{sw}" stroke-linejoin="round"/>'
@@ -67,6 +88,16 @@ def let(parts,fill,stroke=None,sw=0,shadow=None,off=(5,6),colours=None,fat=0):
             if p:by.setdefault(colours[k%len(colours)],[]).append(p);k+=1
         return o+''.join(f'<path d="{"".join(v)}" fill="{c}"{fa(c)}/>' for c,v in by.items())
     return o+f'<path d="{d}" fill="{fill}"{fa(fill)}/>'
+def lively(parts,fill,stroke,sw,shadow,off,colours,fat,whole):
+    line=lambda c,w:f' stroke="{c}" stroke-width="{w}" stroke-linejoin="round"' if w else ''
+    no=lambda g:'';o=''
+    if shadow:o+=f'<g transform="translate({off[0]} {off[1]})" fill="{shadow}"{line(shadow,sw or fat)}>{moving(parts,no,whole)}</g>'
+    if stroke:o+=f'<g fill="{stroke}"{line(stroke,sw)}>{moving(parts,no,whole)}</g>'
+    if not colours:return o+f'<g fill="{fill}"{line(fill,fat)}>{moving(parts,no,whole)}</g>'
+    seen=[]
+    def next_colour(g):
+        c=colours[len(seen)%len(colours)];seen.append(c);return f' fill="{c}"{line(c,fat)}'
+    return o+moving(parts,next_colour,whole)
 INK='#3b1c2c'
 def heart(x,y,s,c,r=0,extra=''):
     return f'<path transform="translate({n(x)} {n(y)}) rotate({r}) scale({n(s/100) if s>=50 else round(s/100,3)})" d="M0 38C-52 4-54-40-27-43-11-45-2-33 0-25 2-33 11-45 27-43 54-40 52 4 0 38Z" fill="{c}" {extra}/>'

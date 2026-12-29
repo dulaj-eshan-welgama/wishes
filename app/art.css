@@ -2,7 +2,7 @@
 .art{cursor:auto!important}
 .art-box{position:absolute;inset:0}
 .art-box>*{position:absolute;inset:0;width:100%!important;height:100%!important}
-.art-box img{object-fit:contain;opacity:0}
+.art-box img,.art-box .whole{object-fit:contain;opacity:0}
 .back,.front{--paper:color-mix(in srgb,var(--button) 82%,#fff);filter:drop-shadow(0 6px 14px rgba(0,0,0,.14))}
 .back rect{fill:color-mix(in srgb,var(--button) 80%,#000)}
 .back .flap{fill:color-mix(in srgb,var(--button) 90%,#000);transform:scaleY(0);transform-origin:320px 194px}
@@ -15,10 +15,11 @@
 .heart{fill:var(--button)}
 /* A finished card keeps its own shape and has rounded corners. */
 .art-box .whole{width:auto!important;height:auto!important;max-width:100%;max-height:calc(100% - 14px);margin:auto;border-radius:16px;box-shadow:0 8px 24px rgba(15,29,54,.22)}
+.art-box div.whole{width:var(--wide,100%)!important;aspect-ratio:1.6;overflow:hidden}
 /* The flap lifts, the picture rises and the envelope drops away. */
 .out .top{transform:scaleY(0);transition:transform .3s ease-in}
 .out .back .flap{transform:scaleY(-1);transition:transform .3s .3s ease-out}
-.out img{opacity:1;animation:out-of-envelope 1.4s .3s both}
+.out img,.out .whole{opacity:1;animation:out-of-envelope 1.4s .3s both}
 @keyframes out-of-envelope{0%{opacity:0;transform:scale(.44)}1%{opacity:1;transform:scale(.44);animation-timing-function:ease-in-out}50%{transform:translateY(-22%) scale(.5);animation-timing-function:cubic-bezier(.3,0,.2,1)}100%{opacity:1;transform:none}}
 .art.out .whole{animation-name:card-out}
 @keyframes card-out{0%{opacity:0;transform:scale(.42)}1%{opacity:1;transform:scale(.42);animation-timing-function:ease-in-out}50%{transform:translateY(-42%) scale(.46);animation-timing-function:cubic-bezier(.3,0,.2,1)}100%{opacity:1;transform:none}}
