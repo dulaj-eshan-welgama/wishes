@@ -103,6 +103,7 @@
 @media (max-height:500px) and (min-width:560px){
   .ny{--art:min(80vh,44vw)}
   .ny main{width:54%;padding:12px 8px 12px 20px}
+  .ny-wait main{width:100%;padding:12px 20px!important}.ny-wait section{padding:12px 0}
   .ny-scene{left:54%;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 15%);mask:linear-gradient(90deg,transparent,#000 15%)}
   .ny-year{width:170px}.ny .btn{min-height:44px}
 }
