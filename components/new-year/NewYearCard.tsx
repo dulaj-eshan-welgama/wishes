@@ -12,6 +12,8 @@ import { LEAVE } from './balloons';
 import { BalloonYear } from './BalloonYear';
 import { Envelope } from './Envelope';
 import { DRAWN, GoldDrawing } from './GoldDrawing';
+import { FLOWN } from './china';
+import { JapanYear } from './JapanYear';
 import { startSky } from './sky';
 
 const kind = occasions['new-year'];
@@ -21,7 +23,7 @@ const phaseAt = (now: number): Phase => (now < starts() ? 'wait' : now < ends() 
 const NIGHT = '#0c1321';     // the colour of the pattern behind the countdown and the envelope
 const LOTUS = ['#ffd24a', '#ff7ac8', '#4fe3e0', '#7be39a'];     // the lights of the tower
 // How the words of each design arrive (app/motion.css). The older designs keep their soft movement, word by word.
-const MOTION: Record<string, string> = { 'starry-night': 'front', 'lotus-tower': 'rise', 'rose-balloons': 'type', 'lantern-sky': 'rise', 'gold-mosque': 'fade', 'london-midnight': 'type' };
+const MOTION: Record<string, string> = { 'starry-night': 'front', 'lotus-tower': 'rise', 'rose-balloons': 'type', 'lantern-sky': 'rise', 'gold-mosque': 'fade', 'london-midnight': 'type', 'winter-night': 'glide', japan: 'slide', china: 'bounce' };
 const COLOURS = ['#ffc83d', '#ff6f86', '#5fd0d6', '#fff6ea'];
 
 // The page a recipient opens: a countdown to midnight by their own clock, then the wish, then nothing once 1 January is over.
@@ -115,8 +117,8 @@ export function NewYearCard() {
     const root = page.current;
     if (!root || !playing || opening) return;
     const part = (name: string) => root.querySelector<HTMLElement>(`[data-part=${name}]`);
-    let t = phase !== 'wish' ? .1 : still ? .35 : design === 'rose-balloons' ? LEAVE + .8 : design === 'gold-mosque' ? DRAWN : .35;     // the year changes first, or the letter balloons pass, or the drawing is made
-    for (const name of ['greeting', 'name', 'message', 'arabic', 'sign', 'date']) {
+    let t = phase !== 'wish' ? .1 : still ? .35 : design === 'rose-balloons' ? LEAVE + .8 : design === 'gold-mosque' ? DRAWN : design === 'china' ? FLOWN : design === 'japan' ? 1.6 : design === 'winter-night' ? 1.3 : .35;     // first the year changes, the letter balloons pass, the drawing is made, or the dragon flies by
+    for (const name of design === 'winter-night' ? ['name', 'message', 'date', 'sign'] : ['greeting', 'name', 'message', 'phrase', 'sign', 'date']) {
       const el = part(name);
       if (el) t = timeWords(el, motion, t, stepOf(el, motion, .11, 2.2)) + .28;
     }
@@ -131,7 +133,7 @@ export function NewYearCard() {
   const colours = { '--bg': theme.bg, '--glow': theme.glow, '--ink': theme.ink, '--button': theme.button, '--button-ink': theme.buttonInk };
   const anim = { className: playing && !opening ? 'play' : undefined, 'data-motion': motion };
   const letters = byLetter(motion) && card.message.length < 180;     // a long wish comes in word by word
-  const starry = design === 'starry-night', balloons = design === 'rose-balloons', lanterns = design === 'lantern-sky', gold = design === 'gold-mosque', london = design === 'london-midnight';
+  const starry = design === 'starry-night', balloons = design === 'rose-balloons', lanterns = design === 'lantern-sky', gold = design === 'gold-mosque', london = design === 'london-midnight', winter = design === 'winter-night', japan = design === 'japan', china = design === 'china';
   const latin = (text: string) => /^[\u0000-\u00ff\u2000-\u206f]*$/.test(text);     // what the handwriting font has
   const left = Math.max(0, Math.ceil((starts() - now) / 1000));
 
@@ -164,11 +166,24 @@ export function NewYearCard() {
             <GoldDrawing key={round} state={opening ? 'hold' : playing && !still ? 'draw' : 'done'} />
             {card.to && <p className="ny-name" data-part="name" dir="auto"><Words letters={letters}>{card.to}</Words></p>}
             <h1 className={'ny-line' + (/[\u0590-\u0fff]/.test(card.message) ? ' joined' : '') + (card.message.length > 60 ? ' long' : '')} data-part="message" dir="auto"><Words letters={letters}>{card.message}</Words></h1>
-            <p className="ny-arabic" data-part="arabic" lang="ar" dir="rtl"><Words letters={letters}>كل عام وأنتم بخير</Words></p>
+            <p className="ny-arabic" data-part="phrase" lang="ar" dir="rtl"><Words letters={letters}>كل عام وأنتم بخير</Words></p>
             <p className="ny-from" data-part="sign"><Words letters={letters}>{words.love || ''}</Words>{' '}<bdi><Words letters={letters}>{card.from}</Words></bdi></p>
             <p className="ny-date" data-part="date"><Words letters={letters}>{String(year)}</Words></p>
+          </> : winter ? <>
+            {card.to && <p className="ny-name" data-part="name" dir="auto"><Words letters={letters}>{card.to}</Words></p>}
+            <h1 className={'ny-gilt' + (card.message.length > 90 ? ' long' : '') + (/[\u0590-\u0fff]/.test(card.message) ? ' joined' : '')} data-part="message" dir="auto"><Words letters={letters}>{card.message}</Words></h1>
+            <p className="ny-date" data-part="date"><Words letters={letters}>{String(year)}</Words></p>
+            <p className="ny-from" data-part="sign"><Words letters={letters}>{words.love || ''}</Words>{' '}<bdi><Words letters={letters}>{card.from}</Words></bdi></p>
+          </> : japan ? <>
+            <JapanYear key={round} moving={!opening && !still} hidden={opening} />
+            <h1 className="ny-phrase" data-part="greeting" lang="ja" dir="ltr"><Words letters={letters}>あけましておめでとうございます</Words></h1>
+            {lang !== 'ja' && <p className="ny-greeting" data-part="phrase"><Words letters={letters}>{words.greeting}</Words></p>}
+            {card.to && <p className="ny-name" data-part="name" dir="auto"><Words letters={letters}>{card.to}</Words></p>}
+            <p className="msg" data-part="message" dir="auto"><Words letters={letters}>{card.message}</Words></p>
+            <p className="ny-from" data-part="sign"><Words letters={letters}>{words.love || ''}</Words>{' '}<bdi><Words letters={letters}>{card.from}</Words></bdi></p>
           </> : <>
-          {!starry && <>{lanterns ? <img className="ny-year" src="/art/lantern-year.webp" width="620" height="837" alt={String(year)} /> : london ? <PlainYear /> : <Year colours={design === 'lotus-tower' ? LOTUS : COLOURS} />}<h1 className="ny-greeting" data-part="greeting"><Words letters={letters}>{words.greeting}</Words></h1></>}
+          {china && <p className="ny-discs" lang="zh-Hant" dir="ltr" role="img" aria-label="新年快樂">{[...'新年快樂'].map((c, i) => <span key={i} style={{ '--i': i } as CSSProperties}><b>{c}</b></span>)}</p>}
+          {!starry && <>{lanterns ? <img className="ny-year" src="/art/lantern-year.webp" width="620" height="837" alt={String(year)} /> : london || china ? <PlainYear /> : <Year colours={design === 'lotus-tower' ? LOTUS : COLOURS} />}<h1 className="ny-greeting" data-part="greeting"><Words letters={letters}>{words.greeting}</Words></h1></>}
           {card.to && <p className="ny-name" data-part="name" dir="auto"><Words letters={letters}>{card.to}</Words></p>}
           {starry ? <>
             <h1 className={'glitter ' + lettering(card.message)} data-part="message" dir="auto"><Words letters={letters}>{card.message}</Words></h1>
@@ -189,7 +204,7 @@ export function NewYearCard() {
           <p className="ny-home"><a className="btn" href="/">Wishes</a></p>
         </section>}
       </main>
-      {!starry && !balloons && !lanterns && !gold && !london && design !== 'lotus-tower' && <Scene design={design} />}
+      {!starry && !balloons && !lanterns && !gold && !london && !winter && !japan && !china && design !== 'lotus-tower' && <Scene design={design} />}
       </div>
     </div>
   );

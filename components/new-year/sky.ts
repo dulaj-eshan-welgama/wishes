@@ -6,6 +6,9 @@
 // Every glow is a small picture made once and stamped many times, which is quick even on cheap phones.
 import { balloonOf, balloonShow, picture } from './balloons';
 import { lanternSky } from './lanterns';
+import { winterNight } from './winter';
+import { japanGarden } from './japan';
+import { chinaSky } from './china';
 import { londonView, NIGHT_LIGHTS } from './london';
 import { LIGHTS, lotusView } from './lotus';
 import { MUTED, starrySky } from './starry';
@@ -59,9 +62,10 @@ export function startSky(canvases: HTMLCanvasElement[], design: string, party: b
   const [back, middle, front] = pens as Pen[];
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const clockDesign = design === 'midnight-clock', lanternDesign = design === 'sky-lanterns', starry = design === 'starry-night', lotus = design === 'lotus-tower', letters = design === 'rose-balloons', paperSky = design === 'lantern-sky', drawing = design === 'gold-mosque', london = design === 'london-midnight';
+  const world = design === 'winter-night' ? winterNight(still) : design === 'japan' ? japanGarden(still) : design === 'china' ? chinaSky(still) : null;     // these draw everything themselves
   const soft = starry || lotus || london;            // lights that open in their own colour, without a white flash
   const colours = starry ? MUTED : lotus ? LIGHTS : london ? NIGHT_LIGHTS : COLOURS;
-  const fires = party && !clockDesign && !letters && !paperSky && !drawing;
+  const fires = party && !clockDesign && !letters && !paperSky && !drawing && !world;
   let going = !hold;
   let w = 0, h = 0, frame = 0, last = 0, clock = 0, next = 0, shots = 0, frontUsed = false;
   let quality = soft ? .7 : 1, slow = 0;               // goes down when the phone cannot keep up
@@ -72,12 +76,12 @@ export function startSky(canvases: HTMLCanvasElement[], design: string, party: b
   const show = letters && party ? balloonShow(greeting, lang, still) : null;
   const city = london ? londonView(() => { if (still || !going) draw(0); }) : null;
   const many = paperSky ? lanternSky(still, () => { if (still || !going) draw(0); }) : null;
-  const stars = clockDesign || soft || letters || paperSky ? [] : Array.from({ length: 80 }, () => ({ x: Math.random(), y: Math.random() * .7, r: between(.6, 1.7), at: between(0, 6) }));
+  const stars = clockDesign || soft || letters || paperSky || world ? [] : Array.from({ length: 80 }, () => ({ x: Math.random(), y: Math.random() * .7, r: between(.6, 1.7), at: between(0, 6) }));
 
   const size = () => {
     // Glows are soft, so the middle canvas can be coarser than the screen.
     canvases.forEach((canvas, i) => {
-      const dpr = Math.min(devicePixelRatio || 1, paperSky || (i === 1 && fires && !lotus && !london) ? 1.5 : 2);
+      const dpr = Math.min(devicePixelRatio || 1, paperSky || (i && design === 'china') || (i === 1 && fires && !lotus && !london) ? 1.5 : 2);
       w = canvas.clientWidth; h = canvas.clientHeight;
       canvas.width = w * dpr; canvas.height = h * dpr;
       pens[i]!.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -246,6 +250,7 @@ export function startSky(canvases: HTMLCanvasElement[], design: string, party: b
     if (fires && going) fireworks(dt);
     many?.(back, middle, w, h, clock, quality);
     if (show) { show(back, middle, front, w, h, clock); frontUsed = true; }
+    if (world) { world(back, middle, front, w, h, clock); frontUsed = true; }
     if (city) { city.sky(back, w, h); city.land(middle, w, h, middle.canvas.width / Math.max(1, w)); }
     if (view) { view.land(middle, clock); middle.restore(); view.water(back, clock); }
     rise(dt); fallPaper(dt);
