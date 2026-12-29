@@ -57,11 +57,11 @@ export const valentine: Occasion = {
   // Page colours are CSS. Petal colours are for the flower heart.
   themes: {
     crimson: {
-      label: 'Crimson', bg: '#b5122f', glow: '#d3283f', ink: '#fff1ec', button: '#ffc93d', buttonInk: '#4a0716',
+      label: 'Crimson', bg: '#b5122f', glow: '#d3283f', ink: '#fff1ec', button: '#d99b26', buttonInk: '#4a0716',
       petal: '#fffaf2', core: '#ffb914', blush: '#ff9fae', shade: '#c9546a', inner: '#6d0a20'
     },
     rose: {
-      label: 'Pink', bg: '#f8b9b8', glow: '#ffd2cd', ink: '#560a1f', button: '#a80f30', buttonInk: '#fff1ec',
+      label: 'Pink', bg: '#f8b9b8', glow: '#ffd2cd', ink: '#560a1f', button: '#b5122f', buttonInk: '#fff1ec',
       petal: '#d9163c', core: '#ffae2b', blush: '#ff5f74', shade: '#7c0b2c', inner: '#7c0b2c'
     },
     coral: {

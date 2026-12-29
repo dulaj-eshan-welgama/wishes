@@ -52,8 +52,8 @@ export const wedding: Occasion = {
     }
   },
   themes: {
-    maroon: { label: 'Maroon', bg: '#7a1a2c', glow: '#9e3040', ink: '#fff0dc', button: '#f3c052', buttonInk: '#47091a', petal: '#fffaf2', core: '#ffb914', blush: '#ffc0b5', shade: '#bb5a68', inner: '#47091a' },
-    blush: { label: 'Blush', bg: '#efc0b5', glow: '#f9d9cf', ink: '#4a1720', button: '#8c2439', buttonInk: '#fff3ec', petal: '#fffaf4', core: '#ffae2b', blush: '#f7a59c', shade: '#c07a72', inner: '#7a2f38' },
+    maroon: { label: 'Maroon', bg: '#7a1a2c', glow: '#9e3040', ink: '#fff0dc', button: '#d99b26', buttonInk: '#47091a', petal: '#fffaf2', core: '#ffb914', blush: '#ffc0b5', shade: '#bb5a68', inner: '#47091a' },
+    blush: { label: 'Blush', bg: '#efc0b5', glow: '#f9d9cf', ink: '#4a1720', button: '#b5122f', buttonInk: '#fff3ec', petal: '#fffaf4', core: '#ffae2b', blush: '#f7a59c', shade: '#c07a72', inner: '#7a2f38' },
     ivory: { label: 'Ivory', bg: '#f4e6cd', glow: '#fdf5e6', ink: '#432a12', button: '#80500f', buttonInk: '#fffaf0', petal: '#ffffff', core: '#f5a51f', blush: '#f8cdb0', shade: '#c7a878', inner: '#6e4b20' },
     sage: { label: 'Sage green', bg: '#8fa885', glow: '#aec4a4', ink: '#14240f', button: '#243d1c', buttonInk: '#ffffff', petal: '#fffdf7', core: '#ffb52e', blush: '#ffd9c9', shade: '#6f8a66', inner: '#2f4a29' }
   }
