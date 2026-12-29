@@ -20,11 +20,17 @@ type Required = keyof typeof ASK;
 const starterName = (kind: Occasion, text: string) => {
   for (const w of Object.values(kind.words)) for (const [name, t] of Object.entries(w.starters)) if (t === text) return name;
 };
+// A design may begin with its own message idea. It changes with the design until another idea is picked or the text is edited.
+function starterFor(kind: Occasion, w: Draft, design: string): Partial<Draft> {
+  const name = starterName(kind, w.message), wanted = kind.designs[design]?.starter;
+  if (!wanted || !name || !Object.values(kind.designs).some(d => d.starter === name)) return {};
+  return { message: kind.words[known(kind.words, w.lang)].starters[wanted] };
+}
 const Plane = () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z" /></svg>;
 
 // What goes on the card and into its link.
 const cardOf = (kind: Occasion, d: Draft): Wish => ({
-  to: d.to.trim() || kind.sample.to, from: d.from.trim() || kind.sample.from,
+  to: d.to.trim() || (kind.season ? '' : kind.sample.to), from: d.from.trim() || kind.sample.from,
   message: d.message, lang: d.lang, theme: d.theme, design: d.design, motion: d.motion
 });
 
@@ -75,7 +81,7 @@ export function Maker({ occasion }: { occasion: string }) {
       if (saved.design !== design) Object.assign(chosen, { design, theme: kind.designs[design].theme });
       history.replaceState(null, '', location.pathname + location.search);
     }
-    setWish(w => ({ ...w, ...saved, ...chosen, ...early }));
+    setWish(w => { const next = { ...w, ...saved, ...chosen, ...early }; return { ...next, ...(chosen.design && starterFor(kind, next, chosen.design)) }; });
     const listen = (e: globalThis.MessageEvent) => {
       if (e.source === frame.current?.contentWindow && e.data?.app === 'wishes' && e.data.ready) setReady(n => n + 1);
     };
@@ -107,7 +113,7 @@ export function Maker({ occasion }: { occasion: string }) {
   const country = Object.hasOwn(countries, wish.country || '') ? wish.country! : '';
   const local = country ? countries[country].split(' ') : [];
   const to = wish.to.trim(), share = kind.words[noteLang].share;
-  const note = typeof wish.note === 'string' ? wish.note : to ? share.replace('{to}', () => to) : share.replace('{to}, ', '');
+  const note = typeof wish.note === 'string' ? wish.note : to ? share.replace('{to}', () => to) : share.replace('{to}, ', '').replace(/^./u, c => c.toLocaleUpperCase(noteLang));
   const sendHref = whatsapp((note.trim() + '\n' + link).trim());
 
   // For New Year the wish is what matters, so the preview shows it again in the new language, and the WhatsApp message follows.
@@ -129,7 +135,7 @@ export function Maker({ occasion }: { occasion: string }) {
   // A link made on this computer opens only here, so say so rather than let it be sent.
   const offline = () => !siteUrl && (!!process.env.NEXT_PUBLIC_DEMO || !/^https?:$/.test(location.protocol) || /^(localhost|127\.|\[)/.test(location.host));
   const warning = 'This link will work for other people once the site is online.';
-  const empty = (k: Required) => !wish[k].trim();
+  const empty = (k: Required) => !(k === 'to' && kind.season) && !wish[k].trim();     // a New Year wish may be for nobody in particular
   const invalid = (k: Required) => (tried && empty(k) ? { 'aria-invalid': true, 'aria-describedby': k + '-error' } : {});
   const error = (k: Required) => tried && empty(k) && <p className="error" id={k + '-error'}>{ASK[k]}</p>;
   function missing() {
@@ -175,7 +181,7 @@ export function Maker({ occasion }: { occasion: string }) {
         <legend><span className="num">1</span>Choose a design</legend>
         {!drawn && <Picks name="look" label="2D or 3D" value={flat ? '2d' : '3d'} onPick={id => setLook(id)} options={[{ id: '2d', label: '2D' }, { id: '3d', label: '3D' }]} />}
         <Picks name="design" className={flat ? 'flat' : ''} value={known(kind.designs, wish.design)} label="Design"
-          onPick={design => changeAndPlay({ design, theme: kind.designs[design].theme })}
+          onPick={design => changeAndPlay({ design, theme: kind.designs[design].theme, ...starterFor(kind, wish, design) })}
           options={Object.entries(kind.designs).filter(([id]) => isArt(id) === flat).map(([id, d]) => ({
             id, label: <DesignLabel design={id} label={d.label} theme={kind.themes[d.theme]} lang={known(kind.words, wish.lang)} />
           }))} />
@@ -196,7 +202,7 @@ export function Maker({ occasion }: { occasion: string }) {
         <section className="step">
           <h2><span className="num">2</span>Write your message</h2>
           <div className="two">
-            <div className="field"><label htmlFor="to">{kind.toLabel || 'Their name'}</label>
+            <div className="field"><label htmlFor="to">{kind.toLabel || (kind.season ? 'Their name (optional)' : 'Their name')}</label>
               <input type="text" id="to" maxLength={40} autoComplete="off" placeholder={'e.g. ' + kind.sample.to} value={wish.to}
                 onChange={e => { if (opened) changeAndPlay({ to: e.target.value }, false); else change({ to: e.target.value }); }} {...invalid('to')} />{error('to')}</div>
             <div className="field"><label htmlFor="from">Your name</label>

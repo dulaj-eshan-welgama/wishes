@@ -94,7 +94,7 @@ Send them `https://your-site/account/?reset=` followed by the code. It works onc
 
 ## New Year wishes
 
-- `occasions/new-year.ts` holds every wish and word, in 28 languages. Each language has three wishes: for everyone, for family, for a friend. Change them there.
+- `occasions/new-year.ts` holds every wish and word, in 28 languages. Each language has four wishes: a short one, for everyone, for family, for a friend. `starter` in `lib/art.ts` says which one a design begins with. The recipient's name is optional. Change them there.
 - `lib/new-year.ts` holds the year, when the wish opens, when it all ends, and which languages each country uses. The menu link, the pages and the links people sent all stop at the end of 1 January by the clock of whoever is looking. Nothing has to be put online that day.
 - To use it again next year, change `year` in `lib/new-year.ts`, change the year in the wishes and in `art/new_year.py`, and run `python3 art/new_year.py`.
 - `components/new-year/` is the page the other person opens. `app/(card)/new-year.css` moves the drawings.
@@ -102,4 +102,4 @@ Send them `https://your-site/account/?reset=` followed by the code. It works onc
 
 ## Fonts
 
-Inter (text and buttons), Plus Jakarta Sans (headings), Sacramento (names on cards), Abhaya Libre (invitations), Noto Sans Sinhala and Noto Sans Tamil, all under the SIL Open Font License (see `app/fonts/`).
+Inter (text and buttons), Plus Jakarta Sans (headings), Sacramento (names on cards), Abhaya Libre (invitations), Oswald (the New Year design "Starry night"), Noto Sans Sinhala and Noto Sans Tamil, all under the SIL Open Font License (see `app/fonts/`).

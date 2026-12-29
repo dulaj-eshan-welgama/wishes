@@ -108,28 +108,36 @@ export function NewYearCard() {
   const fill = (text: string) => text.replace(/\{(to|from)\}/g, (_, k: 'to' | 'from') => card[k]);
   const colours = { '--bg': theme.bg, '--glow': theme.glow, '--ink': theme.ink, '--button': theme.button, '--button-ink': theme.buttonInk };
   const anim = { className: playing ? 'play' : undefined, 'data-motion': 'bounce' };
+  const starry = design === 'starry-night';
   const left = Math.max(0, Math.ceil((starts() - now) / 1000));
 
   return (
     <div className={`card ny ny-${opening ? 'opening' : phase} ${design}${embedded ? ' embedded' : ''}`} style={colours as CSSProperties} onClick={opening ? () => setOpened(true) : undefined}>
       {(phase === 'wait' || opening) && <div className="ny-pattern" aria-hidden="true" />}
-      {opening && <Envelope name={card.to} card={sky} onOpen={() => setOpened(true)} />}
+      {opening && <Envelope name={card.to || words.greeting} card={sky} onOpen={() => setOpened(true)} />}
       <div className="ny-page" ref={sky}>
       {['back', 'middle', 'front'].map(layer => <canvas key={layer} className={'ny-' + layer} aria-hidden="true" />)}
       <main ref={page}>
         {phase === 'wait' && <section key={'wait' + round} {...anim}>
           {damaged && <p className="note" dir="ltr">This link is incomplete, so here is a sample. Ask the sender for the full link.</p>}
-          <h1 data-part="name"><Words>{card.to}</Words></h1>
-          <p className="ny-sent" data-part="message"><Words>{fill(words.sent)}</Words></p>
+          {card.to ? <>
+            <h1 data-part="name"><Words>{card.to}</Words></h1>
+            <p className="ny-sent" data-part="message"><Words>{fill(words.sent)}</Words></p>
+          </> : <h1 className="ny-sent alone" data-part="message"><Words>{fill(words.sent)}</Words></h1>}
           {left > 0 && left <= 10 ? <p className="ny-last" key={left}>{left}</p> : <Countdown left={left} lang={lang} />}
           <p>{words.wait}</p>
         </section>}
         {phase === 'wish' && <section key={'wish' + round} ref={letter} tabIndex={-1} onClick={() => setPlaying(false)} {...anim}>
-          <Year />
-          <h1 className="ny-greeting" data-part="greeting"><Words>{words.greeting}</Words></h1>
-          <p className="ny-name" data-part="name" dir="auto"><Words>{card.to}</Words></p>
-          <p className="msg" data-part="message" dir="auto"><Words>{card.message}</Words></p>
-          <p className="ny-from" data-part="sign" dir="auto"><Words>{card.from}</Words></p>
+          {!starry && <><Year /><h1 className="ny-greeting" data-part="greeting"><Words>{words.greeting}</Words></h1></>}
+          {card.to && <p className="ny-name" data-part="name" dir="auto"><Words>{card.to}</Words></p>}
+          {starry ? <>
+            <h1 className={'glitter ' + lettering(card.message)} data-part="message" dir="auto"><Words>{card.message}</Words></h1>
+            <SilverYear />
+            <p className="ny-from" data-part="sign"><Words>{words.love || ''}</Words>{' '}<br /><bdi><Words>{card.from}</Words></bdi></p>
+          </> : <>
+            <p className="msg" data-part="message" dir="auto"><Words>{card.message}</Words></p>
+            <p className="ny-from" data-part="sign" dir="auto"><Words>{card.from}</Words></p>
+          </>}
           <div id="actions" data-part="actions">
             <a id="reply" className="btn" href={whatsapp(fill(words.replyText))} target="_blank" rel="noopener">{words.reply}</a>
             {!embedded && <a className="more" href={`/wishes/${ID}/`}>{words.make}</a>}
@@ -140,7 +148,7 @@ export function NewYearCard() {
           <p className="ny-home"><a className="btn" href="/">Wishes</a></p>
         </section>}
       </main>
-      <Scene design={design} />
+      {!starry && <Scene design={design} />}
       </div>
     </div>
   );
@@ -158,6 +166,20 @@ function Countdown({ left, lang }: { left: number; lang: string }) {
       })}
     </div>
   );
+}
+
+// How the silver letters of the starry night are set: big and one or two words to a line when the wish is short, smaller when it is long.
+// Scripts whose letters join, or carry signs, must not be spaced out.
+function lettering(text: string) {
+  const words = text.trim().split(/\s+/), length = text.length;
+  const size = length > 150 ? 'long' : length > 48 || words.some(w => w.length > 14) ? 'medium' : words.length > 3 && words.some(w => w.length > 4) ? 'short narrow' : 'short';
+  return size + (/[\u0590-\u0fff]/.test(text) ? ' joined' : '');
+}
+function SilverYear() {
+  const next = String(year);
+  return <p className="ny-year ny-silver glitter" role="img" aria-label={next} dir="ltr">
+    {[...next.slice(0, 3)].map((d, i) => <span key={i}>{d}</span>)}<span className="ny-last-digit"><span className="digit old">{String(year - 1)[3]}</span><span className="digit new">{next[3]}</span></span>
+  </p>;
 }
 
 // The old year, whose last digit falls away as the new one drops in.

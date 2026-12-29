@@ -94,6 +94,33 @@
 @keyframes cheer{to{transform:translateY(-12px)}}
 .ny-wish.midnight-clock .ny-scene .a{animation-duration:.8s}
 
+/* Starry night: black, with the wish itself in spaced silver glitter capitals. No drawing at the foot. */
+.starry-night{--art:0px}
+.starry-night main{padding-bottom:20px}
+.ny-wish.starry-night section{padding:24px 0;background:radial-gradient(closest-side,rgba(0,0,0,.72) 45%,rgba(0,0,0,0))}
+.glitter{--size:44px;margin:0 auto;font:300 var(--size)/1.3 Oswald,SinhalaSans,TamilSans,system-ui,sans-serif!important;font-size:var(--size)!important;text-transform:uppercase;letter-spacing:.14em;text-shadow:none;overflow-wrap:anywhere}
+.glitter.narrow{width:min-content;min-width:5em;overflow-wrap:normal;word-break:keep-all}
+.glitter.medium{--size:25px;max-width:13em;line-height:1.5;letter-spacing:.1em}
+.glitter.long{--size:18px;max-width:24em;line-height:1.55;letter-spacing:.07em}
+.glitter.joined{letter-spacing:0;font-size:calc(var(--size)*.86)!important;line-height:1.5}
+.glitter.joined.narrow{min-width:7em}
+/* The glitter is a small picture seen through the letters. It jumps now and then, so the grains sparkle. */
+.glitter .w>span,.ny-silver>span:not(.ny-last-digit),.ny-silver .digit{padding:.12em 0;margin:-.12em 0;background:#d6d7dc url(/images/glitter.webp) 0 0/96px;-webkit-background-clip:text;background-clip:text;color:transparent}
+/* Each word first arrives, then sparkles. */
+.ny section:not(.play) .glitter .w>span,.ny-silver>span:not(.ny-last-digit){animation:sparkle 1.6s steps(1) infinite}
+@keyframes sparkle{25%{background-position:31px 57px}50%{background-position:67px 13px}75%{background-position:11px 83px}}
+.ny-silver{--size:64px;width:auto!important;margin:14px auto 6px;letter-spacing:.12em;line-height:1.15!important}
+.ny-silver span{display:inline-block}
+.ny-last-digit{position:relative}.ny-silver .digit.new{position:absolute;inset:0 auto auto 0}
+.ny-silver .digit.old{animation:fall .5s ease-in .15s both}
+.ny-silver .digit.new{animation:new .7s cubic-bezier(.3,1.6,.5,1) .4s both,sparkle 1.6s steps(1) 1.2s infinite}
+.starry-night .ny-name{margin:0 0 8px}
+.starry-night .ny-from{line-height:1.4}
+.ny h1.ny-sent.alone{font:600 24px/1.35 var(--head);margin:0 auto 22px;max-width:15em;text-wrap:balance}
+@media (min-width:760px) and (min-height:700px){.glitter{--size:58px}.glitter.medium{--size:34px}.glitter.long{--size:23px}.ny-silver{--size:88px}.ny h1.ny-sent.alone{font-size:32px}}
+@media (max-height:700px){.glitter{--size:34px}.glitter.medium{--size:21px}.glitter.long{--size:16px}.ny-silver{--size:50px;margin:8px auto 2px}}
+@media (max-height:500px) and (min-width:560px){.starry-night main{width:100%!important;padding:10px 20px!important}.glitter{--size:28px}.glitter.narrow{width:auto}.ny-silver{--size:40px}.glitter.medium{max-width:26em}.glitter.long{max-width:44em}.starry-night .ny-from br{display:none}.starry-night .ny-from{margin:2px 0 8px}}
+
 @media (max-height:700px){.ny{--art:min(34vh,64vw)}.ny h1{font-size:36px}.ny-year{width:min(220px,56vw)}.ny .ny-greeting{font-size:24px}.ny-name{font-size:28px}}
 @media (min-width:760px) and (min-height:700px){
   .ny h1{font-size:60px}.ny-count{max-width:640px;gap:20px}.ny-count div{padding:26px 4px 20px}.ny-count b{font-size:60px}.ny-count span{font-size:14px!important}
@@ -107,4 +134,4 @@
   .ny-scene{left:54%;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 15%);mask:linear-gradient(90deg,transparent,#000 15%)}
   .ny-year{width:170px}.ny .btn{min-height:44px}
 }
-@media (prefers-reduced-motion:reduce){.ny *{animation:none!important;transition:none!important}.digit.old{display:none}}
+@media (prefers-reduced-motion:reduce){.ny *{animation:none!important;transition:none!important}.digit.old{display:none}.ny-silver .digit.new{position:static}}

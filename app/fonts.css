@@ -7,6 +7,11 @@
 @font-face{font-family:Sacramento;src:url(./fonts/sacramento.woff2) format("woff2");font-weight:400;font-display:swap;size-adjust:145%;unicode-range:U+0-FF,U+2000-200B,U+200E-206F,U+20AC}
 @font-face{font-family:SinhalaSans;src:url(./fonts/noto-sinhala.woff2) format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+0D80-0DFF,U+200C-200D,U+25CC}
 @font-face{font-family:TamilSans;src:url(./fonts/noto-tamil.woff2) format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+0B80-0BFF,U+25CC}
+/* The silver letters of the New Year design "Starry night". */
+@font-face{font-family:Oswald;src:url(./fonts/oswald-latin.woff2) format("woff2");font-weight:300;font-display:swap;unicode-range:U+0-FF,U+131,U+152-153,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:Oswald;src:url(./fonts/oswald-latin-ext.woff2) format("woff2");font-weight:300;font-display:swap;unicode-range:U+100-130,U+132-151,U+154-24F,U+1E02-1E9F,U+1EF2-1EF9}
+@font-face{font-family:Oswald;src:url(./fonts/oswald-cyrillic.woff2) format("woff2");font-weight:300;font-display:swap;unicode-range:U+400-45F,U+490-491,U+2116}
+@font-face{font-family:Oswald;src:url(./fonts/oswald-vietnamese.woff2) format("woff2");font-weight:300;font-display:swap;unicode-range:U+1EA0-1EF1}
 :root{
   --font:Inter,SinhalaSans,TamilSans,system-ui,sans-serif;
   --head:Jakarta,SinhalaSans,TamilSans,system-ui,sans-serif;

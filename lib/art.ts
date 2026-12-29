@@ -1,6 +1,6 @@
 import type { Theme } from '@/occasions/types';
 
-type Art = { label: string; theme: string; letters?: string };
+type Art = { label: string; theme: string; letters?: string; starter?: string };
 
 // The 2D designs of the wishes. art/cards.py draws them into public/art/<design>-<language>.svg, greeting included.
 export const valentineArt: Record<string, Art> = {
@@ -23,9 +23,10 @@ export const graduationArt: Record<string, Art> = {
 };
 // The animated New Year pages. art/new_year.py draws them. Their picture holds only the year, so one serves every language.
 export const newYearArt: Record<string, Art> = {
-  'city-fireworks': { label: 'City fireworks', theme: 'night' },
-  'sky-lanterns': { label: 'Sky lanterns', theme: 'dusk' },
-  'midnight-clock': { label: 'Midnight party', theme: 'party' }
+  'starry-night': { label: 'Starry night', theme: 'starry', starter: 'Short wish' },
+  'city-fireworks': { label: 'City fireworks', theme: 'night', starter: 'For everyone' },
+  'sky-lanterns': { label: 'Sky lanterns', theme: 'dusk', starter: 'For everyone' },
+  'midnight-clock': { label: 'Midnight party', theme: 'party', starter: 'For everyone' }
 };
 // The 2D designs for weddings. art/draw.mjs draws their cut-out pictures into public/images/<design>.svg.
 // Picking one also picks the colour it was drawn for, and on invitations the lettering. People can change both.
@@ -40,6 +41,7 @@ export const art: Record<string, Art> = { ...valentineArt, ...birthdayArt, ...gr
 export const isArt = (design: string) => Object.hasOwn(art, design);
 
 export const artThemes: Record<string, Theme> = {
+  starry: { label: 'Black', bg: '#000000', glow: '#07070d', ink: '#f1f1f4', button: '#e4e5ea', buttonInk: '#15161c', petal: '#ffffff', core: '#d6d7dc', blush: '#d0607c', shade: '#1a1b22', inner: '#000000' },
   night: { label: 'Night blue', bg: '#0f1d36', glow: '#3b4f94', ink: '#fff6ea', button: '#ffc83d', buttonInk: '#3b1c2c', petal: '#fff6ea', core: '#ffc83d', blush: '#ff6f86', shade: '#1d3466', inner: '#0a1428' },
   dusk: { label: 'Dusk', bg: '#2c1b4d', glow: '#e0785a', ink: '#fff6ea', button: '#ffc83d', buttonInk: '#3b1c2c', petal: '#fff6ea', core: '#ffc83d', blush: '#ff6f86', shade: '#4c2a59', inner: '#1c1033' },
   party: { label: 'Party red', bg: '#8f1431', glow: '#c8264a', ink: '#fff6ea', button: '#ffc83d', buttonInk: '#3b1c2c', petal: '#fff6ea', core: '#ffc83d', blush: '#ff6f86', shade: '#7b1230', inner: '#5c0c22' },

@@ -4,6 +4,8 @@
 // Three canvases: back (stars, behind the drawing), middle (the effect, over the drawing and behind the words)
 // and front (the first big balloons and confetti, which pass over the words once).
 // Every glow is a small picture made once and stamped many times, which is quick even on cheap phones.
+import { MUTED, starrySky } from './starry';
+
 const COLOURS = ['#ff3d6e', '#ffb52e', '#4fc3ff', '#8dff5a', '#b06bff', '#ff7a2e', '#ffffff'];
 const PAPER = ['#ff3b30', '#ffc21f', '#3fc1ff', '#8b3dff', '#ff5c93', '#4b7bff', '#ff8a1f', '#ffffff', '#58d68d'];
 const between = (a: number, b: number) => a + Math.random() * (b - a);
@@ -79,14 +81,16 @@ export function startSky(canvases: HTMLCanvasElement[], design: string, party: b
   if (pens.some(p => !p)) return () => {};
   const [back, middle, front] = pens as Pen[];
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const clockDesign = design === 'midnight-clock', lanternDesign = design === 'sky-lanterns';
+  const clockDesign = design === 'midnight-clock', lanternDesign = design === 'sky-lanterns', starry = design === 'starry-night';
+  const colours = starry ? MUTED : COLOURS;
   const fires = party && !clockDesign;
   let w = 0, h = 0, frame = 0, last = 0, clock = 0, next = 0, shots = 0, frontUsed = false;
-  let quality = 1, slow = 0;               // goes down when the phone cannot keep up
+  let quality = design === 'starry-night' ? .7 : 1, slow = 0;               // goes down when the phone cannot keep up
   let sparks: Spark[] = [], rockets: Rocket[] = [], flashes: Flash[] = [], papers: Paper[] = [], risers: Riser[] = [];
-  const glows = fires ? COLOURS.map(c => glowOf(c)) : [], lights = fires ? COLOURS.map(flashOf) : [];
-  const white = COLOURS.length - 1;
-  const stars = clockDesign ? [] : Array.from({ length: 80 }, () => ({ x: Math.random(), y: Math.random() * .7, r: between(.6, 1.7), at: between(0, 6) }));
+  const glows = fires ? colours.map(c => glowOf(c, starry ? .05 : .16)) : [], lights = fires ? colours.map(flashOf) : [];
+  const white = colours.length - 1;
+  let night: ReturnType<typeof starrySky> | null = null;
+  const stars = clockDesign || starry ? [] : Array.from({ length: 80 }, () => ({ x: Math.random(), y: Math.random() * .7, r: between(.6, 1.7), at: between(0, 6) }));
 
   const size = () => {
     // Glows are soft, so the middle canvas can be coarser than the screen.
@@ -96,12 +100,13 @@ export function startSky(canvases: HTMLCanvasElement[], design: string, party: b
       canvas.width = w * dpr; canvas.height = h * dpr;
       pens[i]!.setTransform(dpr, 0, 0, dpr, 0, 0);
     });
+    if (starry) night = starrySky(w, h, Math.min(devicePixelRatio || 1, 2));
     if (still) draw(0);
   };
 
   function burst(x: number, y: number, kind = Math.random()) {
     const i = Math.floor(Math.random() * white), j = Math.floor(Math.random() * white);
-    const far = lanternDesign ? .6 : 1, power = between(.8, 1.25) * Math.min(420, Math.max(w * .62, h * .3)) * far;
+    const far = lanternDesign ? .6 : starry ? .8 : 1, power = between(.8, 1.25) * Math.min(420, Math.max(w * .62, h * .3)) * far;
     flashes.push({ x, y, r: power * .8, age: 0, glow: lights[i] });
     const add = (speed: number, a: number, o: Partial<Spark>) => sparks.push({
       x, y, vx: Math.cos(a) * speed, vy: Math.sin(a) * speed, age: 0, life: between(1.2, 2), size: between(6, 13) * far, glow: glows[i], tail: 0, fall: 46, drag: 1.7, twinkle: false, ...o
@@ -138,7 +143,7 @@ export function startSky(canvases: HTMLCanvasElement[], design: string, party: b
     flashes = flashes.filter(f => {
       f.age += dt;
       if (f.age > .7) return false;
-      middle.globalAlpha = (1 - f.age / .7) ** 2;
+      middle.globalAlpha = (1 - f.age / .7) ** 2 * (starry ? .45 : 1);
       middle.drawImage(f.glow, f.x - f.r, f.y - f.r, f.r * 2, f.r * 2);
       return true;
     });
@@ -155,9 +160,9 @@ export function startSky(canvases: HTMLCanvasElement[], design: string, party: b
       const drag = Math.exp(-s.drag * dt);
       s.vx *= drag; s.vy = s.vy * drag + s.fall * dt; s.x += s.vx * dt; s.y += s.vy * dt;
       const left = 1 - s.age / s.life, bright = s.twinkle ? (Math.random() < .5 ? .15 : 1) : 1;
-      const r = s.size * (s.age < .25 ? 1.5 : .55 + left * .6);
-      middle.globalAlpha = Math.min(1, left * 1.9) * bright;
-      middle.drawImage(s.age < .22 ? glows[white] : s.glow, s.x - r, s.y - r, r * 2, r * 2);
+      const r = s.size * (starry ? .5 + left * .4 : s.age < .25 ? 1.5 : .55 + left * .6);
+      middle.globalAlpha = Math.min(1, left * 1.9) * bright * (starry ? Math.min(.85, .1 + s.age * 2.5) : 1);     // quieter, so the thin letters stay readable
+      middle.drawImage(s.age < .22 && !starry ? glows[white] : s.glow, s.x - r, s.y - r, r * 2, r * 2);
       for (let k = 1; k <= s.tail; k++) {
         const b = r * (1 - k / (s.tail + 2)) * .75, back = k * .035;
         middle.globalAlpha *= .72;
@@ -230,6 +235,7 @@ export function startSky(canvases: HTMLCanvasElement[], design: string, party: b
     clock += dt;
     back.clearRect(0, 0, w, h); middle.clearRect(0, 0, w, h);
     if (frontUsed) { front.clearRect(0, 0, w, h); frontUsed = false; }
+    night?.(back, clock);
     back.fillStyle = '#fff6ea';
     for (const s of stars) { back.globalAlpha = .45 + .35 * Math.sin(clock * 1.4 + s.at); back.beginPath(); back.arc(s.x * w, s.y * h, s.r, 0, 7); back.fill(); }
     back.globalAlpha = 1;

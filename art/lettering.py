@@ -5,7 +5,7 @@ import io,os,urllib.request
 # Greetings are turned into outlines here, so a card needs no extra fonts. HarfBuzz joins Sinhala and Tamil letters correctly.
 F=os.path.join(os.path.dirname(os.path.abspath(__file__)),'.fonts/')
 FROM={'Chewy-Regular':'apache/chewy/Chewy-Regular.ttf','TitanOne-Regular':'ofl/titanone/TitanOne-Regular.ttf','Pacifico-Regular':'ofl/pacifico/Pacifico-Regular.ttf','Maname-Regular':'ofl/maname/Maname-Regular.ttf','Kavivanar-Regular':'ofl/kavivanar/Kavivanar-Regular.ttf',
-'GemunuLibre':'ofl/gemunulibre/GemunuLibre%5Bwght%5D.ttf','Yaldevi':'ofl/yaldevi/Yaldevi%5Bwght%5D.ttf','BalooThambi2':'ofl/baloothambi2/BalooThambi2%5Bwght%5D.ttf','Grandstander':'ofl/grandstander/Grandstander%5Bwght%5D.ttf'}
+'GemunuLibre':'ofl/gemunulibre/GemunuLibre%5Bwght%5D.ttf','Oswald':'ofl/oswald/Oswald%5Bwght%5D.ttf','Yaldevi':'ofl/yaldevi/Yaldevi%5Bwght%5D.ttf','BalooThambi2':'ofl/baloothambi2/BalooThambi2%5Bwght%5D.ttf','Grandstander':'ofl/grandstander/Grandstander%5Bwght%5D.ttf'}
 def fetch(name):
     if not os.path.exists(F+name+'.ttf'):
         os.makedirs(F,exist_ok=True);urllib.request.urlretrieve('https://raw.githubusercontent.com/google/fonts/main/'+FROM[name],F+name+'.ttf')

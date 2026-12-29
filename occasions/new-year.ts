@@ -1,14 +1,46 @@
 import { artThemes, newYearArt } from '@/lib/art';
 import type { Occasion, Words } from './types';
 
+// Julach's wish for the "Starry night" design, and what stands above the sender's name there.
+const short: Record<string, [string, string]> = {
+  English: ['Wishing you a happy New Year!', 'with love'],
+  සිංහල: ['ඔබට සුභ නව වසරක් වේවා!', 'ආදරයෙන්'],
+  தமிழ்: ['உங்களுக்கு இனிய புத்தாண்டு வாழ்த்துகள்!', 'அன்புடன்'],
+  हिन्दी: ['आपको नए साल की हार्दिक शुभकामनाएँ!', 'प्यार सहित'],
+  മലയാളം: ['നിങ്ങൾക്ക് പുതുവത്സരാശംസകൾ!', 'സ്നേഹത്തോടെ'],
+  বাংলা: ['আপনাকে জানাই শুভ নববর্ষ!', 'ভালোবাসাসহ'],
+  اردو: ['آپ کو نیا سال مبارک ہو!', 'محبت کے ساتھ'],
+  العربية: ['أتمنى لك سنة جديدة سعيدة!', 'مع الحب'],
+  中文: ['祝你新年快乐！', '爱你的'],
+  日本語: ['新年おめでとうございます！', '愛をこめて'],
+  한국어: ['새해 복 많이 받으세요!', '사랑을 담아'],
+  ไทย: ['ขอให้มีความสุขในวันปีใหม่!', 'ด้วยรัก'],
+  'Tiếng Việt': ['Chúc bạn năm mới hạnh phúc!', 'thân ái'],
+  'Bahasa Indonesia': ['Selamat Tahun Baru untukmu!', 'dengan cinta'],
+  'Bahasa Melayu': ['Selamat Tahun Baru untuk anda!', 'dengan kasih'],
+  Filipino: ['Hangad ko ang masaya mong Bagong Taon!', 'nagmamahal'],
+  Français: ['Je te souhaite une bonne année !', 'avec amour'],
+  Deutsch: ['Ich wünsche dir ein frohes neues Jahr!', 'in Liebe'],
+  Español: ['¡Te deseo un feliz Año Nuevo!', 'con cariño'],
+  Português: ['Te desejo um feliz Ano Novo!', 'com carinho'],
+  Italiano: ['Ti auguro un felice anno nuovo!', 'con affetto'],
+  Nederlands: ['Ik wens je een gelukkig nieuwjaar!', 'liefs'],
+  Svenska: ['Jag önskar dig ett gott nytt år!', 'med kärlek'],
+  Русский: ['Желаю тебе счастливого Нового года!', 'с любовью'],
+  Polski: ['Życzę Ci szczęśliwego Nowego Roku!', 'serdecznie'],
+  Türkçe: ['Sana mutlu yıllar dilerim!', 'sevgiyle'],
+  Ελληνικά: ['Σου εύχομαι καλή χρονιά!', 'με αγάπη'],
+  עברית: ['שתהיה לך שנה אזרחית טובה!', 'באהבה']
+};
+
 // One language, in this order:
 // its own name, greeting, who sent it, line under the countdown, reply button, "make one" link,
 // reply text, WhatsApp text (must start with "{to}, "), line shown after New Year is over,
 // and the three wishes: for everyone, for family, for a friend.
 const say = (label: string, greeting: string, sent: string, wait: string, reply: string, make: string,
   replyText: string, share: string, over: string, wishes: [string, string, string]): Words => ({
-  label, greeting, sent, wait, reply, make, replyText, share, over, open: '', sign: '{from}',
-  starters: { 'For everyone': wishes[0], 'For family': wishes[1], 'For a friend': wishes[2] }
+  label, greeting, sent, wait, reply, make, replyText, share, over, love: short[label][1], open: '', sign: '{from}',
+  starters: { 'Short wish': short[label][0], 'For everyone': wishes[0], 'For family': wishes[1], 'For a friend': wishes[2] }
 });
 
 const words: Record<string, Words> = {
@@ -131,13 +163,13 @@ export const units: Record<string, string[]> = {
 };
 
 export const newYear: Occasion = {
-  label: 'New Year', title: 'New Year wishes', thing: 'New Year wish', cover: 'city-fireworks', season: true,
+  label: 'New Year', title: 'New Year wishes', thing: 'New Year wish', cover: 'starry-night', season: true,
   line: 'They see a countdown first. At midnight, where they are, your wish opens.',
   designs: newYearArt,
   sample: {
-    to: 'Dilini', from: 'Ruwan', lang: 'en', theme: 'night', design: 'city-fireworks', motion: 'bounce',
-    message: words.en.starters['For everyone']
+    to: 'Dilini', from: 'Ruwan', lang: 'en', theme: 'starry', design: 'starry-night', motion: 'bounce',
+    message: words.en.starters['Short wish']
   },
   words,
-  themes: { night: artThemes.night, dusk: artThemes.dusk, party: artThemes.party }
+  themes: { starry: artThemes.starry, night: artThemes.night, dusk: artThemes.dusk, party: artThemes.party }
 };

@@ -127,6 +127,37 @@ def year(cx, cy, size, stroke=16):
     return let(P, '', stroke=INK, sw=stroke, colours=COLOURS)
 
 
+def starry():
+    """The first design, after Julach's picture: black, small stars, quiet fireworks at the edges, silver capitals."""
+    r = random.Random(2027)
+    b = '<defs><linearGradient id="s" x2="1" y2="1"><stop stop-color="#f2f2f5"/><stop offset=".45" stop-color="#b4b5bd"/><stop offset=".7" stop-color="#ececf0"/><stop offset="1" stop-color="#a9aab3"/></linearGradient></defs><path d="M0 0h800v500H0Z"/>'
+    for w, a in ((1.3, .55), (2, .75), (3, .8)):
+        d = ''
+        for _ in range({1.3: 420, 2: 170, 3: 34}[w]):
+            x, y = r.random() * 800, r.random() * 500
+            if r.random() < math.hypot((x - 400) / 330, (y - 250) / 260): d += f'M{x:.0f} {y:.0f}h0'
+        b += f'<path d="{d}" stroke="#e9ebf2" stroke-width="{w}" stroke-linecap="round" opacity="{a}"/>'
+    for x, y, R, c, tip, k in ((110, 24, 150, '#b8506c', '#f3b6c4', 56), (690, 96, 92, '#d98a45', '#ffd9a6', 44), (6, 300, 96, '#6f93d6', '#dbe8ff', 40), (796, 330, 112, '#8279c4', '#dcd8ff', 48), (170, 424, 84, '#b04a63', '#ffc3cd', 40), (600, 482, 104, '#3f9a70', '#c4f5da', 46)):
+        lines = dots = ''
+        for i in range(k):
+            a, e = i / k * 2 * math.pi + r.uniform(-.06, .06), r.uniform(.72, 1) if i % 3 else r.uniform(.4, .7)
+            lines += f'M{x + R * .2 * math.cos(a):.0f} {y + R * .2 * math.sin(a):.0f}L{x + R * e * math.cos(a):.0f} {y + R * e * math.sin(a) + R * .08 * e:.0f}'
+            dots += f'M{x + R * (e + .03) * math.cos(a):.0f} {y + R * (e + .03) * math.sin(a) + R * .08 * e:.0f}h0'
+        b += f'<g fill="none" stroke-linecap="round"><path d="{lines}" stroke="{c}" stroke-width="1.6" opacity=".8"/><path d="{dots}" stroke="{c}" stroke-width="7" opacity=".35"/><path d="{dots}" stroke="{tip}" stroke-width="3"/></g>'
+    for t, y, size, track in (('WISHING YOU A', 158, 52, 150), ('HAPPY NEW YEAR!', 232, 52, 150), ('2027', 366, 112, 130)):
+        b += let(text(t, 'Oswald', 400, y, size, 300, track=track), 'url(#s)')
+    return svg(b)
+
+
+def glitter():
+    """The grains seen through the silver letters of the starry night."""
+    from PIL import Image
+    r = random.Random(7)
+    g = Image.new('L', (192, 192))
+    g.putdata([r.choice((255, 255, 236, 214, 205, 196, 170, 128)) for _ in range(192 * 192)])
+    g.resize((192, 192)).save(os.path.join(HERE, '../public/images/glitter.webp'), quality=38)
+
+
 def picture(key):
     a, z = SKY[key]
     b = f'<defs><linearGradient id="k" x2="0" y2="1"><stop stop-color="{a}"/><stop offset="1" stop-color="{z}"/></linearGradient></defs><path d="M0 0h800v500H0Z" fill="url(#k)"/>'
@@ -143,6 +174,8 @@ if __name__ == '__main__':
         scene = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 420" preserveAspectRatio="xMidYMax meet" overflow="visible">{draw()}</svg>'
         open(f'{OUT}{key}-scene.svg', 'w').write(scene.replace('\n', ''))
         open(f'{OUT}{key}-en.svg', 'w').write(picture(key).replace('\n', ''))
+    open(f'{OUT}starry-night-en.svg', 'w').write(starry().replace('\n', ''))
+    glitter()
     digits = {}
     for d in '20267':
         digits[d] = text(d, 'TitanOne-Regular', 50, 92, 120)[0]
