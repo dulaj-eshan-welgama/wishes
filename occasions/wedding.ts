@@ -1,3 +1,4 @@
+import { artThemes, weddingArt } from '@/lib/art';
 import type { Occasion } from './types';
 
 export const wedding: Occasion = {
@@ -5,6 +6,7 @@ export const wedding: Occasion = {
   line: 'Bless the couple, whether you are in the front row or on the other side of the world.',
   toLabel: 'The couple’s names',
   designs: {
+    ...weddingArt,
     'wedding-rings': { label: 'Gold rings', theme: 'maroon' },
     'wedding-lamp': { label: 'Oil lamp', theme: 'maroon' },
     'wedding-cake': { label: 'Wedding cake', theme: 'blush' },
@@ -52,6 +54,7 @@ export const wedding: Occasion = {
     }
   },
   themes: {
+    ...artThemes,
     maroon: { label: 'Maroon', bg: '#7a1a2c', glow: '#9e3040', ink: '#fff0dc', button: '#d99b26', buttonInk: '#47091a', petal: '#fffaf2', core: '#ffb914', blush: '#ffc0b5', shade: '#bb5a68', inner: '#47091a' },
     blush: { label: 'Blush', bg: '#efc0b5', glow: '#f9d9cf', ink: '#4a1720', button: '#b5122f', buttonInk: '#fff3ec', petal: '#fffaf4', core: '#ffae2b', blush: '#f7a59c', shade: '#c07a72', inner: '#7a2f38' },
     ivory: { label: 'Ivory', bg: '#f4e6cd', glow: '#fdf5e6', ink: '#432a12', button: '#80500f', buttonInk: '#fffaf0', petal: '#ffffff', core: '#f5a51f', blush: '#f8cdb0', shade: '#c7a878', inner: '#6e4b20' },

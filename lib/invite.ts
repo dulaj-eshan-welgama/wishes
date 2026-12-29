@@ -1,3 +1,4 @@
+import { artThemes } from './art';
 import type { Theme } from '@/occasions/types';
 
 // What an invitation holds. The form, the guest page and the Cloudflare Worker all use this file,
@@ -86,7 +87,8 @@ export const themes: Record<string, Theme> = {
   maroon: { label: 'Maroon', bg: '#5b1020', glow: '#8a2033', ink: '#ffe9cf', button: '#d99b26', buttonInk: '#40080f', petal: '#fff6e8', core: '#f6b52c', blush: '#f0a58f', shade: '#b9606a', inner: '#33060f' },
   leaf: { label: 'Green', bg: '#234234', glow: '#3d6751', ink: '#f6f0dc', button: '#d99b26', buttonInk: '#1c3126', petal: '#fffdf4', core: '#f4b52b', blush: '#f7d7a4', shade: '#86a892', inner: '#14281f' },
   pink: { label: 'Pink', bg: '#f7d9d6', glow: '#fff1ee', ink: '#5c1a2e', button: '#b5122f', buttonInk: '#fff4f1', petal: '#fffaf8', core: '#f5a93b', blush: '#ff9fae', shade: '#cf8391', inner: '#a14a5e' },
-  sea: { label: 'Blue', bg: '#173a5c', glow: '#2f638f', ink: '#eef6ff', button: '#d99b26', buttonInk: '#12304d', petal: '#fbfdff', core: '#f9bf45', blush: '#cfe3f7', shade: '#7f9fbe', inner: '#0c2238' }
+  sea: { label: 'Blue', bg: '#173a5c', glow: '#2f638f', ink: '#eef6ff', button: '#d99b26', buttonInk: '#12304d', petal: '#fbfdff', core: '#f9bf45', blush: '#cfe3f7', shade: '#7f9fbe', inner: '#0c2238' },
+  ...artThemes
 };
 
 export const mapLink = (i: Invite) =>
