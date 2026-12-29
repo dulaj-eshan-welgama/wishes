@@ -26,6 +26,7 @@ export const newYearArt: Record<string, Art> = {
   'starry-night': { label: 'Starry night', theme: 'starry', starter: 'Short wish' },
   'lotus-tower': { label: 'Lotus Tower', theme: 'lotus', starter: 'Bright lights', photo: true },     // photo: its picture is a .webp taken from the page itself
   'rose-balloons': { label: 'Balloons', theme: 'rose', starter: 'Good surprises', photo: true },
+  'lantern-sky': { label: 'Lantern sky', theme: 'lanterns', starter: 'Rising wishes', photo: true },
   // Retired: no longer offered, but wishes already sent with them still open.
   'city-fireworks': { label: 'City fireworks', theme: 'night', starter: 'For everyone', retired: true },
   'sky-lanterns': { label: 'Sky lanterns', theme: 'dusk', starter: 'For everyone', retired: true },
@@ -47,6 +48,7 @@ export const artThemes: Record<string, Theme> = {
   starry: { label: 'Black', bg: '#000000', glow: '#07070d', ink: '#f1f1f4', button: '#e4e5ea', buttonInk: '#15161c', petal: '#ffffff', core: '#d6d7dc', blush: '#d0607c', shade: '#1a1b22', inner: '#000000' },
   lotus: { label: 'Lake blue', bg: '#050a28', glow: '#1b3184', ink: '#ffffff', button: '#ffd24a', buttonInk: '#1b1440', petal: '#ffffff', core: '#ffd24a', blush: '#ff7ac8', shade: '#142566', inner: '#040820' },
   rose: { label: 'Soft pink', bg: '#f9e1e0', glow: '#f9e1e0', ink: '#74475a', button: '#a4506a', buttonInk: '#ffffff', petal: '#fff5ea', core: '#d9a23a', blush: '#b9697a', shade: '#adb6c5', inner: '#eec8c9' },
+  lanterns: { label: 'Lantern night', bg: '#060a1c', glow: '#1b2148', ink: '#ffeccb', button: '#ffb545', buttonInk: '#2b1204', petal: '#fff3d6', core: '#ffb545', blush: '#ff8a3c', shade: '#1b2148', inner: '#03050f' },
   night: { label: 'Night blue', bg: '#0f1d36', glow: '#3b4f94', ink: '#fff6ea', button: '#ffc83d', buttonInk: '#3b1c2c', petal: '#fff6ea', core: '#ffc83d', blush: '#ff6f86', shade: '#1d3466', inner: '#0a1428' },
   dusk: { label: 'Dusk', bg: '#2c1b4d', glow: '#e0785a', ink: '#fff6ea', button: '#ffc83d', buttonInk: '#3b1c2c', petal: '#fff6ea', core: '#ffc83d', blush: '#ff6f86', shade: '#4c2a59', inner: '#1c1033' },
   party: { label: 'Party red', bg: '#8f1431', glow: '#c8264a', ink: '#fff6ea', button: '#ffc83d', buttonInk: '#3b1c2c', petal: '#fff6ea', core: '#ffc83d', blush: '#ff6f86', shade: '#7b1230', inner: '#5c0c22' },

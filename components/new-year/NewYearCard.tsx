@@ -126,7 +126,7 @@ export function NewYearCard() {
   const fill = (text: string) => text.replace(/\{(to|from)\}/g, (_, k: 'to' | 'from') => card[k]);
   const colours = { '--bg': theme.bg, '--glow': theme.glow, '--ink': theme.ink, '--button': theme.button, '--button-ink': theme.buttonInk };
   const anim = { className: playing ? 'play' : undefined, 'data-motion': 'soft' };
-  const starry = design === 'starry-night', balloons = design === 'rose-balloons';
+  const starry = design === 'starry-night', balloons = design === 'rose-balloons', lanterns = design === 'lantern-sky';
   const latin = (text: string) => /^[\u0000-\u00ff\u2000-\u206f]*$/.test(text);     // what the handwriting font has
   const left = Math.max(0, Math.ceil((starts() - now) / 1000));
 
@@ -156,7 +156,7 @@ export function NewYearCard() {
             </div>
             <BalloonYear />
           </> : <>
-          {!starry && <><Year colours={design === 'lotus-tower' ? LOTUS : COLOURS} /><h1 className="ny-greeting" data-part="greeting"><Words>{words.greeting}</Words></h1></>}
+          {!starry && <>{lanterns ? <img className="ny-year" src="/art/lantern-year.webp" width="620" height="837" alt={String(year)} /> : <Year colours={design === 'lotus-tower' ? LOTUS : COLOURS} />}<h1 className="ny-greeting" data-part="greeting"><Words>{words.greeting}</Words></h1></>}
           {card.to && <p className="ny-name" data-part="name" dir="auto"><Words>{card.to}</Words></p>}
           {starry ? <>
             <h1 className={'glitter ' + lettering(card.message)} data-part="message" dir="auto"><Words>{card.message}</Words></h1>
@@ -177,7 +177,7 @@ export function NewYearCard() {
           <p className="ny-home"><a className="btn" href="/">Wishes</a></p>
         </section>}
       </main>
-      {!starry && !balloons && design !== 'lotus-tower' && <Scene design={design} />}
+      {!starry && !balloons && !lanterns && design !== 'lotus-tower' && <Scene design={design} />}
       </div>
     </div>
   );

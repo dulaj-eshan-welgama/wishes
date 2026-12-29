@@ -149,6 +149,21 @@
   .rose-balloons .ny-tied{transform:scale(.62)!important}
   .rose-balloons #actions{justify-self:start;margin:0}
 }
+/* Lantern sky: the big lantern carries the year, the words are under it in warm light. */
+.lantern-sky{--art:0px}
+.ny-wish.lantern-sky main,.ny-opening.lantern-sky main{padding:12px 20px 24px}
+.lantern-sky:not(.ny-wait) section{font-family:Marcellus,var(--font)}
+.lantern-sky .ny-year{width:auto;max-width:none;height:min(43vh,96vw);margin:0 auto -1.2vh;transform-origin:50% 0;animation:hang 7s ease-in-out infinite alternate}
+@keyframes hang{from{transform:translateY(-5px) rotate(-1.4deg)}to{transform:translateY(7px) rotate(1.6deg)}}
+.ny-opening .ny-year{animation-play-state:paused}
+.ny-wish.lantern-sky .ny-greeting{font:400 38px/1.2 Marcellus,var(--head);color:#ffd48a;letter-spacing:.01em}
+.lantern-sky .ny-name{font:400 25px/1.35 Marcellus,var(--head);margin-top:8px}
+.lantern-sky .msg{max-width:21em;font-size:20px;line-height:1.5;font-weight:400;margin-top:4px}
+.lantern-sky .ny-from{font:400 21px/1.4 Marcellus,var(--head);color:#ffd48a;margin:8px 0 18px}
+.lantern-sky.wordy .ny-year{height:min(27vh,60vw)}.lantern-sky.wordy .msg{font-size:17px;max-width:30em}
+@media (min-width:760px) and (min-height:700px){.ny-wish.lantern-sky .ny-greeting{font-size:54px}.lantern-sky .msg{font-size:24px}}
+@media (max-height:700px){.ny-wish.lantern-sky .ny-greeting{font-size:29px}.lantern-sky .msg{font-size:17px}.lantern-sky .ny-year{height:36vh}.lantern-sky .ny-name,.lantern-sky .ny-from{font-size:19px;margin-bottom:8px}}
+@media (max-height:500px) and (min-width:560px){.lantern-sky:not(.ny-wait) section{max-width:none;display:grid;grid-template-columns:auto 1fr;column-gap:20px;align-content:center;text-align:start}.ny-wish.lantern-sky main,.ny-opening.lantern-sky main{width:100%!important;padding:8px 24px!important}.lantern-sky .ny-year{grid-area:1/1/9/2;height:88vh;margin:0}.lantern-sky .msg{margin-inline:0}.lantern-sky #actions{justify-self:start}}
 /* Starry night: black, with the wish itself in spaced silver glitter capitals. No drawing at the foot. */
 .starry-night{--art:0px}
 .starry-night main{padding-bottom:20px}

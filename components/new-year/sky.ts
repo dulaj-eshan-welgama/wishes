@@ -1,10 +1,11 @@
 // The effects that fill the screen when a New Year wish opens, like the ones in Apple's Messages:
-// glowing fireworks, lanterns, balloons with confetti, or balloons that spell the greeting. Before midnight there are only stars and a few lanterns.
+// glowing fireworks, lanterns, balloons with confetti, balloons that spell the greeting, or a sky of paper lanterns. Before midnight there are only stars and a few lanterns.
 //
 // Three canvases: back (stars, behind the drawing), middle (the effect, over the drawing and behind the words)
 // and front (the first big balloons and confetti, which pass over the words once).
 // Every glow is a small picture made once and stamped many times, which is quick even on cheap phones.
 import { balloonOf, balloonShow, picture } from './balloons';
+import { lanternSky } from './lanterns';
 import { LIGHTS, lotusView } from './lotus';
 import { MUTED, starrySky } from './starry';
 
@@ -56,10 +57,10 @@ export function startSky(canvases: HTMLCanvasElement[], design: string, party: b
   if (pens.some(p => !p)) return { begin() {}, stop() {} };
   const [back, middle, front] = pens as Pen[];
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const clockDesign = design === 'midnight-clock', lanternDesign = design === 'sky-lanterns', starry = design === 'starry-night', lotus = design === 'lotus-tower', letters = design === 'rose-balloons';
+  const clockDesign = design === 'midnight-clock', lanternDesign = design === 'sky-lanterns', starry = design === 'starry-night', lotus = design === 'lotus-tower', letters = design === 'rose-balloons', paperSky = design === 'lantern-sky';
   const soft = starry || lotus;            // lights that open in their own colour, without a white flash
   const colours = starry ? MUTED : lotus ? LIGHTS : COLOURS;
-  const fires = party && !clockDesign && !letters;
+  const fires = party && !clockDesign && !letters && !paperSky;
   let going = !hold;
   let w = 0, h = 0, frame = 0, last = 0, clock = 0, next = 0, shots = 0, frontUsed = false;
   let quality = soft ? .7 : 1, slow = 0;               // goes down when the phone cannot keep up
@@ -68,12 +69,13 @@ export function startSky(canvases: HTMLCanvasElement[], design: string, party: b
   const white = colours.length - 1;
   let night: ReturnType<typeof starrySky> | null = null, view: ReturnType<typeof lotusView> | null = null;
   const show = letters && party ? balloonShow(greeting, lang, still) : null;
-  const stars = clockDesign || soft || letters ? [] : Array.from({ length: 80 }, () => ({ x: Math.random(), y: Math.random() * .7, r: between(.6, 1.7), at: between(0, 6) }));
+  const many = paperSky ? lanternSky(still, () => { if (still || !going) draw(0); }) : null;
+  const stars = clockDesign || soft || letters || paperSky ? [] : Array.from({ length: 80 }, () => ({ x: Math.random(), y: Math.random() * .7, r: between(.6, 1.7), at: between(0, 6) }));
 
   const size = () => {
     // Glows are soft, so the middle canvas can be coarser than the screen.
     canvases.forEach((canvas, i) => {
-      const dpr = Math.min(devicePixelRatio || 1, i === 1 && fires && !lotus ? 1.5 : 2);
+      const dpr = Math.min(devicePixelRatio || 1, paperSky || (i === 1 && fires && !lotus) ? 1.5 : 2);
       w = canvas.clientWidth; h = canvas.clientHeight;
       canvas.width = w * dpr; canvas.height = h * dpr;
       pens[i]!.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -228,6 +230,7 @@ export function startSky(canvases: HTMLCanvasElement[], design: string, party: b
     back.globalAlpha = 1;
     if (view) { middle.save(); middle.beginPath(); middle.rect(0, 0, w, view.horizon); middle.clip(); }
     if (fires && going) fireworks(dt);
+    many?.(back, middle, w, h, clock, quality);
     if (show) { show(back, middle, front, w, h, clock); frontUsed = true; }
     if (view) { view.land(middle, clock); middle.restore(); view.water(back, clock); }
     rise(dt); fallPaper(dt);
