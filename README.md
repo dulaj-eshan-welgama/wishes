@@ -84,6 +84,10 @@ UPDATE users SET reset_code = lower(hex(randomblob(16))), reset_until = unixepoc
 
 Send them `https://your-site/account/?reset=` followed by the code. It works once, for one day. Make sure the request really comes from the owner of that email first.
 
+## Signing in to make a wish
+
+The wish form is locked until someone signs in: `components/SignInGate.tsx`, used by `components/Maker.tsx`, so every occasion has it. People who receive a wish never sign in. The lock is on the page only, because a wish lives inside its link and is not stored on the server.
+
 ## Add another occasion
 
 1. Copy `occasions/birthday.ts`, for example to `occasions/new-year.ts`, and change the words, colours and designs.

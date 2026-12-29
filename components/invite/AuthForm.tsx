@@ -1,6 +1,7 @@
 'use client';
 import { useState, type FormEvent } from 'react';
 import { api, keyFrom, messageOf, type User } from '@/lib/api';
+import './auth.css';
 
 // Sign in, create an account, or set a new password with a link from the site owner.
 export function AuthForm({ first = 'login', reset = '', onDone }: { first?: 'login' | 'signup'; reset?: string; onDone: (user: User) => void }) {

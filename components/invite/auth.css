@@ -1,0 +1,21 @@
+/* The sign-in form and the dialog it opens in. Colours, buttons and fields come from maker.css. */
+input:is([type=email],[type=password]){width:100%;min-height:48px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:400 16px/1.6 var(--font)}
+input:is([type=email],[type=password]):focus{outline:0;border-color:var(--red);box-shadow:0 0 0 .2rem rgba(181,18,47,.2)}
+dialog{width:min(440px,calc(100vw - 32px));max-height:calc(100vh - 32px);padding:20px 24px 24px;border:0;border-radius:16px;color:var(--ink);box-shadow:0 8px 40px rgba(0,0,0,.3)}
+dialog::backdrop{background:rgba(15,29,54,.55)}
+.close{float:right}
+.auth h2{margin-bottom:20px;font-size:24px}.auth .btn{width:100%}.auth>p{margin:12px 0 0}
+.auth .secret{position:relative}.auth .secret input{padding-right:76px}
+.auth .secret button{position:absolute;inset:2px 2px 2px auto;padding:0 14px;border:0;border-radius:8px;background:none;color:var(--red);font:600 14px/1.4 var(--font);cursor:pointer}
+.btn:disabled,.btn[aria-disabled=true]{opacity:.6;cursor:not-allowed}
+.btn:is(:disabled,[aria-disabled=true]):hover{background:var(--red);border-color:var(--red)}.btn.line:disabled:hover{background:#fff}
+
+/* A form that is locked until someone signs in. */
+.gate{margin-top:16px;padding:20px 16px;border:1px solid var(--red);border-radius:16px;background:var(--tint)}
+.gate h2{font-size:20px}.gate p{margin:6px 0 14px}.gate .error{margin:0 0 12px}
+.form{margin:0;padding:0;border:0}
+fieldset:disabled :is(.pick,.field,#starters){opacity:.6}
+fieldset:disabled .field #starters{opacity:1}
+fieldset:disabled :is(input,textarea,select,button){cursor:not-allowed}
+fieldset:disabled .pick input:not(:checked):hover+span,fieldset:disabled #starters button:hover{border-color:var(--line)}
+@media (min-width:900px){.auth h2{font-size:26px}.gate{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:20px 24px}.gate p{margin-bottom:0}.gate .row{flex:none}}
