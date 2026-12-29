@@ -13,3 +13,11 @@ export const cardMeta = (title: string, picture: string): Metadata => {
   const description = 'Open the link to see it.';
   return { title, description, ...(address && { metadataBase: new URL(address), openGraph: { title, description, images: picture } }) };
 };
+
+// The same for the pages where people make a wish, for links shared on Facebook, LinkedIn and WhatsApp.
+export const shareMeta = (title: string, description: string, picture = '/images/share.jpg'): Metadata => (address ? {
+  metadataBase: new URL(address),
+  openGraph: { title, description, siteName: 'Wishes', images: { url: picture, width: 1200, height: 630 } },
+  twitter: { card: 'summary_large_image' }
+} : {});
+export const pictureFor = (occasion: string) => `/images/share-${occasion === 'new-year' ? 'make-new-year' : occasion}.jpg`;
