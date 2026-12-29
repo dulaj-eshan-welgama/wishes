@@ -1,8 +1,10 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
+import { Paused } from '@/components/Paused';
 import { SeasonOver } from '@/components/new-year/SeasonOver';
 import { backdrop, DesignCard, Picture } from '@/components/DesignCard';
 import { isArt, pictureOf } from '@/lib/art';
+import { isPaused } from '@/lib/paused';
 import { occasionPages, occasions, offered } from '@/occasions';
 
 type Props = { params: Promise<{ occasion: string }> };
@@ -10,13 +12,15 @@ export const dynamicParams = false;
 export const generateStaticParams = occasionPages;
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const o = occasions[(await params).occasion];
+  const { occasion } = await params, o = occasions[occasion];
+  if (isPaused(occasion)) return { title: 'Not available right now', robots: { index: false } };
   return { title: o.title, description: `${o.line} Choose a design, write your message and send it as a link.` };
 }
 
 // All the designs for one occasion.
 export default async function Page({ params }: Props) {
   const { occasion } = await params, o = occasions[occasion];
+  if (isPaused(occasion)) return <Paused />;
   const flat = offered(occasion).filter(isArt), deep = offered(occasion).filter(d => !isArt(d));
   const list = (designs: string[]) => <div className="designs">{designs.map(d => <DesignCard key={d} occasion={occasion} design={d} />)}</div>;
   return <>

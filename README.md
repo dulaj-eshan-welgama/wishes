@@ -97,6 +97,10 @@ The wish form is locked until someone signs in: `components/SignInGate.tsx`, use
 4. For a new 2D wish card, draw it in `art/cards.py`, give it a font and style in `lib/lettering.ts` and `art/fonts.py` (run `python3 art/fonts.py` first, then `art/cards.py`), and list the design in `lib/art.ts`. Design names can have up to 20 letters.
 5. For a new 3D design, add a file in `scenes/`, list it in `scenes/index.ts`, in `lib/lettering.ts` and in the occasion's `designs`, and add `<design>.webp` (640 x 640, clear background) and `<design>-small.webp` (400 x 320) to `public/images/`.
 
+## Leave something out for a while
+
+`lib/paused.ts` lists what visitors do not see now: graduation, weddings, invitations and wedding websites. Take a name away to bring it back in the menu, the footer, the home page and on its own pages. Links that were already sent keep opening, guests can still reply, and people can still change an invitation they made.
+
 ## New Year wishes
 
 - `occasions/new-year.ts` holds every wish and word, in 28 languages. Each language has nine wishes: four general ones, then one each for some of the designs. `starter` in `lib/art.ts` says which one a design begins with. The recipient's name is optional. Change them there.
@@ -112,7 +116,6 @@ The wish form is locked until someone signs in: `components/SignInGate.tsx`, use
 - A design marked `retired` in `lib/art.ts` is no longer offered, but wishes already sent with it still open. Do not delete one while its links may still be in use.
 - The list pictures of designs marked `photo` (`public/art/<design>-en.webp`) are screenshots of their own page at 800 by 500, with only the year and greeting showing. Take them again when the year changes.
 - `components/new-year/` is the page the other person opens. `app/(card)/new-year.css` moves the drawings.
-- The top menu leaves out the pages listed under `hidden` in `lib/nav.ts`. The pages still work, and the footer links to them.
 
 ## Fonts
 
