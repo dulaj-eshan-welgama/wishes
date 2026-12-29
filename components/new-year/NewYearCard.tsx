@@ -2,6 +2,7 @@
 import { memo, useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
 import { ends, rightToLeft, starts, year } from '@/lib/new-year';
 import { byLetter, stepOf, timeWords } from '@/lib/motion';
+import { makeNewYear } from '@/lib/site';
 import { decode, known, whatsapp } from '@/lib/wish';
 import { occasions } from '@/occasions';
 import { units } from '@/occasions/new-year';
@@ -152,6 +153,7 @@ export function NewYearCard() {
           </> : <h1 className="ny-sent alone" data-part="message"><Words>{fill(words.sent)}</Words></h1>}
           {left > 0 && left <= 10 ? <p className="ny-last" key={left}>{left}</p> : <Countdown left={left} lang={lang} />}
           <p>{words.wait}</p>
+          <a className="ny-invite" href={makeNewYear} target="_blank" rel="noopener"><span>{words.make}</span><bdi dir="ltr">{new URL(makeNewYear).host}</bdi></a>
         </section>}
         {phase === 'wish' && <section key={'wish' + round} ref={letter} tabIndex={-1} onClick={() => setPlaying(false)} {...anim}>
           {balloons ? <>
