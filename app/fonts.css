@@ -30,6 +30,11 @@
 @font-face{font-family:Philosopher;src:url(./fonts/philosopher-latin-ext.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+100-130,U+132-151,U+154-24F}
 @font-face{font-family:Philosopher;src:url(./fonts/philosopher-cyrillic.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+400-45F,U+490-491,U+2116}
 @font-face{font-family:Philosopher;src:url(./fonts/philosopher-vietnamese.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+1A0-1A1,U+1AF-1B0,U+1EA0-1EF9}
+/* The New Year designs "Winter night", "Japan" and "China". Yuji Syuku also writes 新年快樂. art/new_year_fonts.py makes these files. */
+@font-face{font-family:Cormorant Bold;src:url(./fonts/cormorant-bold-italic.woff2) format("woff2");font-weight:700;font-style:italic;font-display:swap;unicode-range:U+0-24F,U+400-45F,U+490-491,U+1EA0-1EF9,U+2000-206F,U+20AC,U+2116,U+2122}
+@font-face{font-family:Yuji;src:url(./fonts/yuji-syuku-latin.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0-FF,U+2000-206F}
+@font-face{font-family:Yuji Phrase;src:url(./fonts/yuji-syuku-phrases.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Forum;src:url(./fonts/forum.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0-24F,U+400-45F,U+490-491,U+1EA0-1EF9,U+2000-206F,U+20AC,U+2116,U+2122}
 :root{
   --font:Inter,SinhalaSans,TamilSans,system-ui,sans-serif;
   --head:Jakarta,SinhalaSans,TamilSans,system-ui,sans-serif;

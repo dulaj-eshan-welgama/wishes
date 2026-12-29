@@ -103,12 +103,15 @@ The wish form is locked until someone signs in: `components/SignInGate.tsx`, use
 
 ## New Year wishes
 
-- `occasions/new-year.ts` holds every wish and word, in 28 languages. Each language has four wishes: a short one, for everyone, for family, for a friend. `starter` in `lib/art.ts` says which one a design begins with. The recipient's name is optional. Change them there.
+- `occasions/new-year.ts` holds every wish and word, in 28 languages. Each language has nine wishes: four general ones, then one each for some of the designs. `starter` in `lib/art.ts` says which one a design begins with. The recipient's name is optional. Change them there.
 - `lib/new-year.ts` holds the year, when the wish opens, when it all ends, and which languages each country uses. The menu link, the pages and the links people sent all stop at the end of 1 January by the clock of whoever is looking. Nothing has to be put online that day.
 - To use it again next year, change `year` in `lib/new-year.ts`, change the year in the wishes and in `art/new_year.py`, and run `python3 art/new_year.py`.
 - `python3 art/lanterns.py` renders the lanterns of "Lantern sky", with the year on the big one (needs numpy, scipy and Pillow).
 - `python3 art/teal_night.py` paints the background of "Golden mosque". Its lines are in `components/new-year/GoldDrawing.tsx`.
 - `python3 art/london.py` renders the tower and the wheel of "London".
+- `python3 art/winter.py` paints the background of "Winter night".
+- "Japan" and "China" have no picture files: `japan.ts`, `flowers.ts`, `JapanYear.tsx`, `china.ts` and `dragon.ts` in `components/new-year/` draw everything. The phrase with the Japanese or Chinese greeting stays on the card in every language.
+- `python3 art/new_year_fonts.py` makes the fonts of these three designs and the shapes of the flower numbers.
 - `MOTION` in `components/new-year/NewYearCard.tsx` says how the words of each design arrive.
 - A design marked `retired` in `lib/art.ts` is no longer offered, but wishes already sent with it still open. Do not delete one while its links may still be in use.
 - The list pictures of designs marked `photo` (`public/art/<design>-en.webp`) are screenshots of their own page at 800 by 500, with only the year and greeting showing. Take them again when the year changes.
@@ -116,6 +119,6 @@ The wish form is locked until someone signs in: `components/SignInGate.tsx`, use
 
 ## Fonts
 
-Inter (text and buttons), Plus Jakarta Sans (headings), Sacramento (short phrases on the site), Abhaya Libre (invitations), Oswald, Marcellus, Josefin Sans, Aref Ruqaa, Playfair Display and Philosopher (the New Year designs), Noto Sans Sinhala and Noto Sans Tamil, all under the SIL Open Font License (see `app/fonts/`).
+Inter (text and buttons), Plus Jakarta Sans (headings), Sacramento (short phrases on the site), Abhaya Libre (invitations), Oswald, Marcellus, Josefin Sans, Aref Ruqaa, Playfair Display, Philosopher, Cormorant Garamond, Yuji Syuku and Forum (the New Year designs), Noto Sans Sinhala and Noto Sans Tamil, all under the SIL Open Font License (see `app/fonts/`).
 
 Each wish card also has a font of its own, in `app/fonts/cards/`. `art/fonts.py` makes those files and `app/card-fonts.css`. A card downloads only the font it uses. Few fonts hold Sinhala or Tamil, so some designs share those.
