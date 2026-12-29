@@ -41,7 +41,7 @@
 .ny .btn{text-shadow:none}
 
 /* Four white cards: navy numbers, crimson seconds, spaced grey labels. */
-.ny-count{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:420px;margin:0 auto 18px}
+.ny-count{display:grid;width:100%;grid-template-columns:repeat(4,1fr);gap:10px;max-width:420px;margin:0 auto 18px}
 .ny-count div{padding:14px 2px 12px;border-top:3px solid #eef0fa;border-radius:14px;background:#fff;color:var(--navy);box-shadow:0 10px 26px rgba(8,14,32,.28);overflow:hidden;text-shadow:none}
 .ny-count b{display:block;font:700 36px/1.1 var(--head);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .ny-count div:last-child b{color:var(--red)}
@@ -110,12 +110,12 @@
 .lotus-tower{--art:0px}
 .ny-wish.lotus-tower main,.ny-opening.lotus-tower main{padding:20px;align-content:stretch}
 .ny-wish.lotus-tower main,.ny-opening.lotus-tower main{display:flex;align-items:stretch;justify-content:center;min-height:100vh;min-height:100svh}
-.lotus-tower section{display:flex;flex-direction:column;align-items:center}
+.lotus-tower:not(.ny-wait) section{display:flex;flex-direction:column;align-items:center}
 .lotus-tower #actions{margin-top:auto}
 .ny-wish.lotus-tower .ny-year{width:min(230px,56vw)}
 .ny-wish.lotus-tower.wordy .ny-page>canvas{opacity:.5}
 .ny-wish.lotus-tower .msg{max-width:22em;margin-top:2px}
-@media (min-aspect-ratio:1/1){.ny-wish.lotus-tower main,.ny-opening.lotus-tower main{width:54%;padding:20px 0 20px 4%}.lotus-tower section{justify-content:center}.lotus-tower #actions{margin-top:8px}.ny-wish.lotus-tower .ny-year{width:min(340px,26vw)}}
+@media (min-aspect-ratio:1/1){.ny-wish.lotus-tower main,.ny-opening.lotus-tower main{width:54%;padding:20px 0 20px 4%}.lotus-tower:not(.ny-wait) section{justify-content:center}.lotus-tower #actions{margin-top:8px}.ny-wish.lotus-tower .ny-year{width:min(340px,26vw)}}
 /* Balloons: soft pink, the words on the left, the balloons on the right tied to the last digit of the big year.
    --y is the width of the year. Everything is measured by it. The letter balloons are drawn by balloons.ts. */
 .rose-balloons{--art:0px;--y:min(86vw,calc((100vh - 170px)/1.2),720px)}
