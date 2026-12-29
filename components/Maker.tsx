@@ -56,6 +56,8 @@ export function Maker({ occasion }: { occasion: string }) {
   const [status, setStatus] = useState<Status>(null);
   const [link, setLink] = useState('');
   const [tried, setTried] = useState(false);     // someone tried to send, so empty boxes say what they need
+  const [look, setLook] = useState('');           // the list on show, 2d or 3d, once someone picks one
+  const flat = look ? look === '2d' : isArt(known(kind.designs, wish.design));
   const frame = useRef<HTMLIFrameElement>(null);
   const linkBox = useRef<HTMLInputElement>(null);
 
@@ -160,11 +162,11 @@ export function Maker({ occasion }: { occasion: string }) {
       </div>
       <fieldset className="step">
         <legend><span className="num">1</span>Choose a design</legend>
-        <Picks name="design" className="" value={known(kind.designs, wish.design)} label="Design"
+        <Picks name="look" label="2D or 3D" value={flat ? '2d' : '3d'} onPick={id => setLook(id)} options={[{ id: '2d', label: '2D' }, { id: '3d', label: '3D' }]} />
+        <Picks name="design" className={flat ? 'flat' : ''} value={known(kind.designs, wish.design)} label="Design"
           onPick={design => changeAndPlay({ design, theme: kind.designs[design].theme })}
-          options={Object.entries(kind.designs).map(([id, d]) => ({
-            id, group: Object.keys(kind.designs).some(isArt) ? (isArt(id) ? '2D designs' : '3D designs') : undefined,
-            label: <DesignLabel design={id} label={d.label} theme={kind.themes[d.theme]} />
+          options={Object.entries(kind.designs).filter(([id]) => isArt(id) === flat).map(([id, d]) => ({
+            id, label: <DesignLabel design={id} label={d.label} theme={kind.themes[d.theme]} lang={known(kind.words, wish.lang)} />
           }))} />
       </fieldset>
 

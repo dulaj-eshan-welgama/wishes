@@ -1,14 +1,14 @@
 import Image from 'next/image';
-import { backdrop, DesignCard } from '@/components/DesignCard';
-import { pictureOf } from '@/lib/art';
+import { DesignCard, Picture } from '@/components/DesignCard';
+import { cardOf } from '@/lib/art';
 import { occasions } from '@/occasions';
 
 const steps = [
-  ['Choose a design', 'Pick the occasion, then the design that suits them.'],
+  ['Choose a design', 'Pick the occasion, then a 2D or 3D design that suits them.'],
   ['Write your message', 'Use one of our messages or your own, in English, Sinhala or Tamil.'],
   ['Send the link', 'Share it on WhatsApp. They tap it and the design opens on their phone.']
 ];
-const favourites = [['birthday', 'party-balloons'], ['wedding', 'wedding-lamp'], ['graduation', 'graduation-owl'], ['valentine', 'heart-ring'], ['birthday', 'birthday-cake'], ['wedding', 'just-married']];
+const favourites = [['birthday', 'party-balloons'], ['valentine', 'tea-for-two'], ['graduation', 'book-stack'], ['birthday', 'king-coconut'], ['wedding', 'wedding-lamp'], ['valentine', 'elephant-pair']];
 const questions = [
   ['Do they need an app to open it?', 'No. The link opens in the browser that is already on their phone or computer.'],
   ['Will it work on a slow connection?', 'Yes. Each wish is smaller than a typical photo. If a phone can’t show a 3D design, it shows a picture of it with your message.'],
@@ -21,14 +21,12 @@ export default function Page() {
     <section className="hero">
       <div className="wrap">
         <div>
-          <h1>Send a 3D wish on WhatsApp</h1>
+          <h1>Send a wish on WhatsApp</h1>
           <p>Choose a design, write your message and send the link. It opens on their phone, with no app to install.</p>
           <a className="btn" href="#occasions">Make a wish</a>
         </div>
         <div className="group" aria-hidden="true">
-          <Image src="/images/birthday-gift.webp" alt="" width={640} height={640} preload />
-          <Image src="/images/graduation-caps.webp" alt="" width={640} height={640} preload />
-          <Image src="/images/birthday-cake.webp" alt="" width={640} height={640} preload />
+          {['love-letter', 'proud-graduate', 'party-cat'].map(d => <Image key={d} src={cardOf(d)} alt="" width={800} height={500} preload />)}
         </div>
       </div>
     </section>
@@ -37,8 +35,8 @@ export default function Page() {
       <h2>What are you celebrating?</h2>
       <div className="tiles">
         {Object.entries(occasions).map(([id, o]) => (
-          <a className="tile" key={id} href={`/wishes/${id}/`} style={backdrop(id, o.designs[o.cover].theme)}>
-            <Image src={pictureOf(o.cover)} alt="" width={640} height={640} /><span>{o.label}</span>
+          <a className="tile" key={id} href={`/wishes/${id}/`}>
+            <Picture occasion={id} design={o.cover} /><span className="name">{o.label}</span>
           </a>
         ))}
       </div>

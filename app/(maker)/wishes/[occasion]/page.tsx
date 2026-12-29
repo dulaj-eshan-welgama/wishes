@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
-import { backdrop, DesignCard } from '@/components/DesignCard';
+import { backdrop, DesignCard, Picture } from '@/components/DesignCard';
 import { isArt, pictureOf } from '@/lib/art';
 import { occasionPages, occasions } from '@/occasions';
 
@@ -22,7 +22,7 @@ export default async function Page({ params }: Props) {
     <main className="wrap occasion">
       <div className="banner" style={backdrop(occasion, o.designs[o.cover].theme)}>
         <div><h1>{o.title}</h1><p>{o.line}</p></div>
-        <Image src={pictureOf(o.cover)} alt="" width={640} height={640} preload />
+        {isArt(o.cover) ? <Picture occasion={occasion} design={o.cover} /> : <Image src={pictureOf(o.cover)} alt="" width={640} height={640} preload />}
       </div>
       <h2>Choose a design</h2>
       {flat.length ? <><h3>2D designs</h3>{list(flat)}<h3>3D designs</h3>{list(deep)}</> : list(deep)}

@@ -14,9 +14,13 @@
 .top .flap{fill:color-mix(in srgb,var(--paper) 88%,#fff);filter:drop-shadow(0 3px 5px rgba(0,0,0,.2))}
 .seal{fill:var(--button-ink)}
 .heart{fill:var(--button)}
+/* A finished card is wider than it is tall. */
+.art-box .whole{height:auto!important;aspect-ratio:8/5;margin:auto;border-radius:3cqmin;box-shadow:0 8px 24px rgba(15,29,54,.22);transform:translateY(6%) scale(.7)}
+.art.out .whole{transform:none}
 /* The flap lifts, the picture rises and the envelope drops away. */
 .out .top{transform:scaleY(0);transition:transform .3s ease-in}
 .out .back .flap{transform:scaleY(-1);transition:transform .3s .3s ease-out}
 .out img{opacity:1;transform:none;transition:opacity .01s .3s,transform 1.1s .5s cubic-bezier(.2,.8,.25,1)}
 .out .back,.out .front{opacity:0;transform:translateY(22%);transition:opacity .5s .75s,transform .7s .7s ease-in}
+@media (min-width:760px) and (min-aspect-ratio:1/1){.art.out .whole{transform:scale(1.14)}}
 @media (prefers-reduced-motion:reduce){.art *{transition:none!important}}

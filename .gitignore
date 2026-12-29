@@ -7,3 +7,5 @@ next-env.d.ts
 .wrangler/
 .dev.vars*
 worker/worker-configuration.d.ts
+art/.fonts/
+__pycache__/

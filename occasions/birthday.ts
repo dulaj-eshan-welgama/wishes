@@ -1,12 +1,14 @@
+import { birthdayArt } from '@/lib/art';
 import type { Occasion } from './types';
 
 export const birthday: Occasion = {
-  label: 'Birthday', title: 'Birthday wishes', thing: 'birthday wish', cover: 'birthday-cake',
+  label: 'Birthday', title: 'Birthday wishes', thing: 'birthday wish', cover: 'party-cat',
   line: 'Light the candles for them, even when you can’t be at the party.',
   designs: {
     'birthday-cake': { label: 'Cake and candles', theme: 'sky' },
     'party-balloons': { label: 'Party balloons', theme: 'sunny' },
-    'birthday-gift': { label: 'Surprise box', theme: 'mint' }
+    'birthday-gift': { label: 'Surprise box', theme: 'mint' },
+    ...birthdayArt
   },
   sample: {
     to: 'Dilini', from: 'Ruwan', lang: 'en', theme: 'sky', design: 'birthday-cake', motion: 'bounce',
