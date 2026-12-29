@@ -114,6 +114,7 @@
 .ny-last-digit{position:relative}.ny-silver .digit.new{position:absolute;inset:0 auto auto 0}
 .ny-silver .digit.old{animation:fall .5s ease-in .15s both}
 .ny-silver .digit.new{animation:new .7s cubic-bezier(.3,1.6,.5,1) .4s both,sparkle 1.6s steps(1) 1.2s infinite}
+.ny-opening .ny-silver .digit.old{animation:none}.ny-opening .ny-silver .digit.new{animation:none;opacity:0}
 .starry-night .ny-name{margin:0 0 8px}
 .starry-night .ny-from{line-height:1.4}
 .ny h1.ny-sent.alone{font:600 24px/1.35 var(--head);margin:0 auto 22px;max-width:15em;text-wrap:balance}
