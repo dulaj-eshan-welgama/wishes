@@ -43,9 +43,16 @@
 /* Four white cards: navy numbers, crimson seconds, spaced grey labels. */
 .ny-count{display:grid;width:100%;grid-template-columns:repeat(4,1fr);gap:10px;max-width:420px;margin:0 auto 18px}
 .ny-count div{padding:14px 2px 12px;border-top:3px solid #eef0fa;border-radius:14px;background:#fff;color:var(--navy);box-shadow:0 10px 26px rgba(8,14,32,.28);overflow:hidden;text-shadow:none}
-.ny-count b{display:block;font:700 36px/1.1 var(--head);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.ny-count b{display:block;direction:ltr;font:700 36px/1.1 var(--head);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .ny-count div:last-child b{color:var(--red)}
 .ny-count div>span{display:block;margin-top:6px;color:var(--soft);font-size:10px;line-height:1.5;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+/* An invitation to make a wish too. It comes last and stays quiet, so the countdown is seen first. */
+.ny .ny-invite{display:inline-flex;flex-direction:column;gap:1px;margin:20px auto 0;padding:9px 20px 10px;border:1px solid rgba(255,246,234,.34);border-radius:14px;background:rgba(12,19,33,.7);color:#fff6ea;font-size:15px;font-weight:600;line-height:1.35;text-decoration:none}
+.ny .ny-invite bdi{color:#ffc83d;font-size:13px;font-weight:500}
+.ny .ny-invite:hover,.ny .ny-invite:focus-visible{border-color:#ffc83d}
+.ny .play .ny-invite{animation:invite .8s ease 1.4s both}
+@keyframes invite{from{opacity:0;transform:translateY(8px)}}
+@media (max-height:460px){.ny .ny-invite{margin-top:8px;padding:5px 16px}.ny-wait section{padding:14px 0}}
 /* Joined letters come apart when they are spaced. */
 .ny-count:is(:lang(si),:lang(ta),:lang(hi),:lang(ml),:lang(bn),:lang(ur),:lang(ar),:lang(th)) div>span{letter-spacing:0;font-size:11px}
 /* Each digit rolls in its own window, soft at the top and bottom edges. */
@@ -271,7 +278,7 @@
 @media (min-aspect-ratio:1/1){.ny-wish.china main,.ny-opening.china main{width:50%;padding:0 0 20px 5%}.ny-discs span{height:calc(var(--d)*2.1)}.ny-discs span:nth-child(even){height:calc(var(--d)*2.55)}.china #actions{margin-top:12px}}
 @media (min-width:760px) and (min-height:700px){.ny-discs{--d:88px;gap:14px}.china .ny-plain{font-size:128px}.ny-wish.china .ny-greeting{font-size:50px}.china .ny-name,.china .ny-from{font-size:32px}.ny-wish.china .msg{font-size:28px}.ny-wish.china.wordy .msg{font-size:20px}}
 @media (max-height:500px) and (min-width:560px){.ny-discs{--d:36px}.ny-discs span,.ny-discs span:nth-child(even){height:calc(var(--d)*1.4)}.china .ny-plain{font-size:36px}.china #actions{margin-top:4px}}
-@media (prefers-reduced-motion:reduce){.ny-discs *,.play .ny-discs b,.play .ny-discs span::before,.play .ny-plain:where(.ny-discs+*){animation:none}}
+@media (prefers-reduced-motion:reduce){.ny .play .ny-invite,.ny-discs *,.play .ny-discs b,.play .ny-discs span::before,.play .ny-plain:where(.ny-discs+*){animation:none}}
 /* Starry night: black, with the wish itself in spaced silver glitter capitals. No drawing at the foot. */
 .starry-night{--art:0px}
 .starry-night main{padding-bottom:20px}
