@@ -2,36 +2,36 @@ import { artThemes, newYearArt } from '@/lib/art';
 import type { Occasion, Words } from './types';
 
 // Julach's wish for the "Starry night" design, what stands above the sender's name there,
-// and Claude's sample wish for the "Lotus Tower" design.
-const short: Record<string, [string, string, string]> = {
-  English: ['Wishing you a happy New Year!', 'with love', "May your 2027 shine as bright as the lights of Colombo."],
-  සිංහල: ['ඔබට සුභ නව වසරක් වේවා!', 'ආදරයෙන්', "කොළඹ නගරයේ ආලෝකය මෙන් ඔබේ 2027 වසරත් දීප්තිමත් වේවා."],
-  தமிழ்: ['உங்களுக்கு இனிய புத்தாண்டு வாழ்த்துகள்!', 'அன்புடன்', "கொழும்பின் விளக்குகள் போல உங்கள் 2027 ஒளிரட்டும்."],
-  हिन्दी: ['आपको नए साल की हार्दिक शुभकामनाएँ!', 'प्यार सहित', "आपका 2027 कोलंबो की रोशनी की तरह जगमगाए।"],
-  മലയാളം: ['നിങ്ങൾക്ക് പുതുവത്സരാശംസകൾ!', 'സ്നേഹത്തോടെ', "കൊളംബോയിലെ വെളിച്ചം പോലെ നിങ്ങളുടെ 2027 തിളങ്ങട്ടെ."],
-  বাংলা: ['আপনাকে জানাই শুভ নববর্ষ!', 'ভালোবাসাসহ', "আপনার ২০২৭ কলম্বোর আলোর মতো উজ্জ্বল হোক।"],
-  اردو: ['آپ کو نیا سال مبارک ہو!', 'محبت کے ساتھ', "آپ کا 2027 کولمبو کی روشنیوں کی طرح جگمگائے۔"],
-  العربية: ['أتمنى لك سنة جديدة سعيدة!', 'مع الحب', "أتمنى أن يضيء عامك 2027 مثل أضواء كولومبو."],
-  中文: ['祝你新年快乐！', '爱你的', "愿你的2027年像科伦坡的灯火一样璀璨。"],
-  日本語: ['新年おめでとうございます！', '愛をこめて', "2027年がコロンボの灯りのように輝く一年になりますように。"],
-  한국어: ['새해 복 많이 받으세요!', '사랑을 담아', "2027년이 콜롬보의 불빛처럼 환하게 빛나길 바랍니다."],
-  ไทย: ['ขอให้มีความสุขในวันปีใหม่!', 'ด้วยรัก', "ขอให้ปี 2027 ของคุณสว่างไสวเหมือนแสงไฟในโคลัมโบ"],
-  'Tiếng Việt': ['Chúc bạn năm mới hạnh phúc!', 'thân ái', "Chúc năm 2027 của bạn rực rỡ như ánh đèn Colombo."],
-  'Bahasa Indonesia': ['Selamat Tahun Baru untukmu!', 'dengan cinta', "Semoga tahun 2027-mu secerah cahaya lampu Kolombo."],
-  'Bahasa Melayu': ['Selamat Tahun Baru untuk anda!', 'dengan kasih', "Semoga 2027 anda secerah cahaya lampu Colombo."],
-  Filipino: ['Hangad ko ang masaya mong Bagong Taon!', 'nagmamahal', "Nawa'y magningning ang iyong 2027 tulad ng mga ilaw ng Colombo."],
-  Français: ['Je te souhaite une bonne année !', 'avec amour', "Que ton année 2027 brille autant que les lumières de Colombo."],
-  Deutsch: ['Ich wünsche dir ein frohes neues Jahr!', 'in Liebe', "Möge dein Jahr 2027 so hell leuchten wie die Lichter von Colombo."],
-  Español: ['¡Te deseo un feliz Año Nuevo!', 'con cariño', "Que tu 2027 brille tanto como las luces de Colombo."],
-  Português: ['Te desejo um feliz Ano Novo!', 'com carinho', "Que o seu 2027 brilhe tanto quanto as luzes de Colombo."],
-  Italiano: ['Ti auguro un felice anno nuovo!', 'con affetto', "Che il tuo 2027 brilli come le luci di Colombo."],
-  Nederlands: ['Ik wens je een gelukkig nieuwjaar!', 'liefs', "Moge jouw 2027 zo helder stralen als de lichten van Colombo."],
-  Svenska: ['Jag önskar dig ett gott nytt år!', 'med kärlek', "Må ditt 2027 lysa lika starkt som ljusen i Colombo."],
-  Русский: ['Желаю тебе счастливого Нового года!', 'с любовью', "Пусть твой 2027 год сияет так же ярко, как огни Коломбо."],
-  Polski: ['Życzę Ci szczęśliwego Nowego Roku!', 'serdecznie', "Niech Twój rok 2027 lśni jak światła Kolombo."],
-  Türkçe: ['Sana mutlu yıllar dilerim!', 'sevgiyle', "2027 yılın Kolombo'nun ışıkları kadar parlak olsun."],
-  Ελληνικά: ['Σου εύχομαι καλή χρονιά!', 'με αγάπη', "Το 2027 σου να λάμψει σαν τα φώτα του Κολόμπο."],
-  עברית: ['שתהיה לך שנה אזרחית טובה!', 'באהבה', "שתזרח שנת 2027 שלך כמו האורות של קולומבו."]
+// Claude's sample wish for the "Lotus Tower" design, and the wish from Julach's picture for "Balloons".
+const short: Record<string, [string, string, string, string]> = {
+  English: ['Wishing you a happy New Year!', 'with love', "May your 2027 shine as bright as the lights of Colombo.", "Wishing you a year of good surprises."],
+  සිංහල: ['ඔබට සුභ නව වසරක් වේවා!', 'ආදරයෙන්', "කොළඹ නගරයේ ආලෝකය මෙන් ඔබේ 2027 වසරත් දීප්තිමත් වේවා.", "සතුටු පුදුමයන්ගෙන් පිරුණු වසරක් ඔබට වේවා."],
+  தமிழ்: ['உங்களுக்கு இனிய புத்தாண்டு வாழ்த்துகள்!', 'அன்புடன்', "கொழும்பின் விளக்குகள் போல உங்கள் 2027 ஒளிரட்டும்.", "இனிய ஆச்சரியங்கள் நிறைந்த ஆண்டாக அமையட்டும்."],
+  हिन्दी: ['आपको नए साल की हार्दिक शुभकामनाएँ!', 'प्यार सहित', "आपका 2027 कोलंबो की रोशनी की तरह जगमगाए।", "आपका साल प्यारे सरप्राइज़ से भरा रहे।"],
+  മലയാളം: ['നിങ്ങൾക്ക് പുതുവത്സരാശംസകൾ!', 'സ്നേഹത്തോടെ', "കൊളംബോയിലെ വെളിച്ചം പോലെ നിങ്ങളുടെ 2027 തിളങ്ങട്ടെ.", "നല്ല അത്ഭുതങ്ങൾ നിറഞ്ഞ ഒരു വർഷം ആശംസിക്കുന്നു."],
+  বাংলা: ['আপনাকে জানাই শুভ নববর্ষ!', 'ভালোবাসাসহ', "আপনার ২০২৭ কলম্বোর আলোর মতো উজ্জ্বল হোক।", "আপনার বছরটি সুন্দর চমকে ভরে উঠুক।"],
+  اردو: ['آپ کو نیا سال مبارک ہو!', 'محبت کے ساتھ', "آپ کا 2027 کولمبو کی روشنیوں کی طرح جگمگائے۔", "آپ کا سال خوشگوار حیرتوں سے بھرا رہے۔"],
+  العربية: ['أتمنى لك سنة جديدة سعيدة!', 'مع الحب', "أتمنى أن يضيء عامك 2027 مثل أضواء كولومبو.", "أتمنى لك سنة مليئة بالمفاجآت الجميلة."],
+  中文: ['祝你新年快乐！', '爱你的', "愿你的2027年像科伦坡的灯火一样璀璨。", "愿你的一年充满美好的惊喜。"],
+  日本語: ['新年おめでとうございます！', '愛をこめて', "2027年がコロンボの灯りのように輝く一年になりますように。", "うれしい驚きがいっぱいの一年になりますように。"],
+  한국어: ['새해 복 많이 받으세요!', '사랑을 담아', "2027년이 콜롬보의 불빛처럼 환하게 빛나길 바랍니다.", "기분 좋은 놀라움이 가득한 한 해가 되길 바랍니다."],
+  ไทย: ['ขอให้มีความสุขในวันปีใหม่!', 'ด้วยรัก', "ขอให้ปี 2027 ของคุณสว่างไสวเหมือนแสงไฟในโคลัมโบ", "ขอให้ปีนี้ของคุณเต็มไปด้วยเรื่องน่ายินดี"],
+  'Tiếng Việt': ['Chúc bạn năm mới hạnh phúc!', 'thân ái', "Chúc năm 2027 của bạn rực rỡ như ánh đèn Colombo.", "Chúc bạn một năm đầy những bất ngờ tốt đẹp."],
+  'Bahasa Indonesia': ['Selamat Tahun Baru untukmu!', 'dengan cinta', "Semoga tahun 2027-mu secerah cahaya lampu Kolombo.", "Semoga tahunmu penuh kejutan indah."],
+  'Bahasa Melayu': ['Selamat Tahun Baru untuk anda!', 'dengan kasih', "Semoga 2027 anda secerah cahaya lampu Colombo.", "Semoga tahun anda penuh kejutan yang indah."],
+  Filipino: ['Hangad ko ang masaya mong Bagong Taon!', 'nagmamahal', "Nawa'y magningning ang iyong 2027 tulad ng mga ilaw ng Colombo.", "Nawa'y mapuno ng magagandang sorpresa ang iyong taon."],
+  Français: ['Je te souhaite une bonne année !', 'avec amour', "Que ton année 2027 brille autant que les lumières de Colombo.", "Je te souhaite une année pleine de belles surprises."],
+  Deutsch: ['Ich wünsche dir ein frohes neues Jahr!', 'in Liebe', "Möge dein Jahr 2027 so hell leuchten wie die Lichter von Colombo.", "Ich wünsche dir ein Jahr voller schöner Überraschungen."],
+  Español: ['¡Te deseo un feliz Año Nuevo!', 'con cariño', "Que tu 2027 brille tanto como las luces de Colombo.", "Te deseo un año lleno de buenas sorpresas."],
+  Português: ['Te desejo um feliz Ano Novo!', 'com carinho', "Que o seu 2027 brilhe tanto quanto as luzes de Colombo.", "Te desejo um ano cheio de boas surpresas."],
+  Italiano: ['Ti auguro un felice anno nuovo!', 'con affetto', "Che il tuo 2027 brilli come le luci di Colombo.", "Ti auguro un anno pieno di belle sorprese."],
+  Nederlands: ['Ik wens je een gelukkig nieuwjaar!', 'liefs', "Moge jouw 2027 zo helder stralen als de lichten van Colombo.", "Ik wens je een jaar vol mooie verrassingen."],
+  Svenska: ['Jag önskar dig ett gott nytt år!', 'med kärlek', "Må ditt 2027 lysa lika starkt som ljusen i Colombo.", "Jag önskar dig ett år fullt av fina överraskningar."],
+  Русский: ['Желаю тебе счастливого Нового года!', 'с любовью', "Пусть твой 2027 год сияет так же ярко, как огни Коломбо.", "Желаю тебе года, полного приятных сюрпризов."],
+  Polski: ['Życzę Ci szczęśliwego Nowego Roku!', 'serdecznie', "Niech Twój rok 2027 lśni jak światła Kolombo.", "Życzę Ci roku pełnego miłych niespodzianek."],
+  Türkçe: ['Sana mutlu yıllar dilerim!', 'sevgiyle', "2027 yılın Kolombo'nun ışıkları kadar parlak olsun.", "Sana güzel sürprizlerle dolu bir yıl dilerim."],
+  Ελληνικά: ['Σου εύχομαι καλή χρονιά!', 'με αγάπη', "Το 2027 σου να λάμψει σαν τα φώτα του Κολόμπο.", "Σου εύχομαι μια χρονιά γεμάτη όμορφες εκπλήξεις."],
+  עברית: ['שתהיה לך שנה אזרחית טובה!', 'באהבה', "שתזרח שנת 2027 שלך כמו האורות של קולומבו.", "שתהיה לך שנה מלאה בהפתעות טובות."]
 };
 
 // One language, in this order:
@@ -41,7 +41,7 @@ const short: Record<string, [string, string, string]> = {
 const say = (label: string, greeting: string, sent: string, wait: string, reply: string, make: string,
   replyText: string, share: string, over: string, wishes: [string, string, string]): Words => ({
   label, greeting, sent, wait, reply, make, replyText, share, over, love: short[label][1], open: '', sign: '{from}',
-  starters: { 'Short wish': short[label][0], 'Bright lights': short[label][2], 'For everyone': wishes[0], 'For family': wishes[1], 'For a friend': wishes[2] }
+  starters: { 'Short wish': short[label][0], 'Bright lights': short[label][2], 'Good surprises': short[label][3], 'For everyone': wishes[0], 'For family': wishes[1], 'For a friend': wishes[2] }
 });
 
 const words: Record<string, Words> = {
@@ -172,5 +172,5 @@ export const newYear: Occasion = {
     message: words.en.starters['Short wish']
   },
   words,
-  themes: { starry: artThemes.starry, lotus: artThemes.lotus, night: artThemes.night, dusk: artThemes.dusk, party: artThemes.party }
+  themes: { starry: artThemes.starry, lotus: artThemes.lotus, rose: artThemes.rose, night: artThemes.night, dusk: artThemes.dusk, party: artThemes.party }
 };

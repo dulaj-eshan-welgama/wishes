@@ -1,9 +1,10 @@
 // The effects that fill the screen when a New Year wish opens, like the ones in Apple's Messages:
-// glowing fireworks, lanterns, or balloons with confetti. Before midnight there are only stars and a few lanterns.
+// glowing fireworks, lanterns, balloons with confetti, or balloons that spell the greeting. Before midnight there are only stars and a few lanterns.
 //
 // Three canvases: back (stars, behind the drawing), middle (the effect, over the drawing and behind the words)
 // and front (the first big balloons and confetti, which pass over the words once).
 // Every glow is a small picture made once and stamped many times, which is quick even on cheap phones.
+import { balloonOf, balloonShow, picture } from './balloons';
 import { LIGHTS, lotusView } from './lotus';
 import { MUTED, starrySky } from './starry';
 
@@ -20,12 +21,6 @@ type Paper = { x: number; y: number; v: number; size: number; turn: number; spin
 type Riser = { x: number; y: number; v: number; size: number; sway: number; picture: HTMLCanvasElement; near: boolean; stays: boolean };
 type Pen = CanvasRenderingContext2D;
 
-function picture(w: number, h: number, draw: (c: Pen) => void) {
-  const canvas = document.createElement('canvas');
-  canvas.width = w; canvas.height = h;
-  draw(canvas.getContext('2d')!);
-  return canvas;
-}
 const clear = (colour: string) => colour + '00';
 
 // A dot of light: white in the middle, its colour around it.
@@ -38,28 +33,6 @@ const flashOf = (colour: string) => picture(128, 128, c => {
   const g = c.createRadialGradient(64, 64, 0, 64, 64, 64);
   g.addColorStop(0, colour + 'aa'); g.addColorStop(.35, colour + '44'); g.addColorStop(1, clear(colour));
   c.fillStyle = g; c.fillRect(0, 0, 128, 128);
-});
-
-// A shiny balloon: light from the left, two window reflections, and its string. 300 by 560, the balloon 260 wide.
-const balloonOf = (light: string, main: string, deep: string) => picture(300, 560, c => {
-  c.strokeStyle = deep; c.globalAlpha = .7; c.lineWidth = 2.5;
-  c.beginPath(); c.moveTo(150, 330); c.bezierCurveTo(130, 400, 172, 460, 146, 556); c.stroke();
-  c.globalAlpha = .94;
-  const body = () => { c.beginPath(); c.moveTo(150, 324); c.bezierCurveTo(90, 296, 20, 220, 20, 138); c.bezierCurveTo(20, 60, 78, 12, 150, 12); c.bezierCurveTo(222, 12, 280, 60, 280, 138); c.bezierCurveTo(280, 220, 210, 296, 150, 324); c.closePath(); };
-  const g = c.createRadialGradient(120, 120, 10, 150, 150, 190);
-  g.addColorStop(0, light); g.addColorStop(.45, main); g.addColorStop(1, deep);
-  c.fillStyle = g; body(); c.fill();
-  c.beginPath(); c.moveTo(150, 318); c.lineTo(136, 340); c.quadraticCurveTo(150, 334, 164, 340); c.closePath(); c.fill();
-  body(); c.clip();
-  c.lineWidth = 9; c.strokeStyle = light; c.globalAlpha = .55; body(); c.stroke();
-  const shine = (x: number, y: number, r: number, a: number) => {
-    const s = c.createRadialGradient(x, y, 0, x, y, r);
-    s.addColorStop(0, 'rgba(255,255,255,' + a + ')'); s.addColorStop(.5, 'rgba(255,255,255,' + a * .6 + ')'); s.addColorStop(1, 'rgba(255,255,255,0)');
-    c.globalAlpha = 1; c.fillStyle = s; c.fillRect(x - r, y - r, r * 2, r * 2);
-  };
-  shine(108, 104, 40, .85); shine(172, 86, 34, .45);
-  c.lineCap = 'round'; c.lineWidth = 8; c.strokeStyle = 'rgba(255,255,255,.7)';
-  c.beginPath(); c.arc(150, 140, 112, Math.PI * .86, Math.PI * 1.12); c.stroke();
 });
 
 // A paper lantern with the flame inside it, in a wide warm glow. 300 by 300.
@@ -78,15 +51,15 @@ const lanternPicture = () => picture(300, 300, c => {
 
 // party is false once New Year is over. With hold, everything is made ready and drawn once, and nothing moves until begin():
 // the card then slides out of its envelope as one still picture, and no work is left for the moment it fills the screen.
-export function startSky(canvases: HTMLCanvasElement[], design: string, party: boolean, hold: boolean) {
+export function startSky(canvases: HTMLCanvasElement[], design: string, party: boolean, hold: boolean, greeting = '', lang = 'en') {
   const pens = canvases.map(c => c.getContext('2d'));
   if (pens.some(p => !p)) return { begin() {}, stop() {} };
   const [back, middle, front] = pens as Pen[];
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const clockDesign = design === 'midnight-clock', lanternDesign = design === 'sky-lanterns', starry = design === 'starry-night', lotus = design === 'lotus-tower';
+  const clockDesign = design === 'midnight-clock', lanternDesign = design === 'sky-lanterns', starry = design === 'starry-night', lotus = design === 'lotus-tower', letters = design === 'rose-balloons';
   const soft = starry || lotus;            // lights that open in their own colour, without a white flash
   const colours = starry ? MUTED : lotus ? LIGHTS : COLOURS;
-  const fires = party && !clockDesign;
+  const fires = party && !clockDesign && !letters;
   let going = !hold;
   let w = 0, h = 0, frame = 0, last = 0, clock = 0, next = 0, shots = 0, frontUsed = false;
   let quality = soft ? .7 : 1, slow = 0;               // goes down when the phone cannot keep up
@@ -94,7 +67,8 @@ export function startSky(canvases: HTMLCanvasElement[], design: string, party: b
   const glows = fires ? colours.map(c => glowOf(c, soft ? .05 : .16)) : [], lights = fires ? colours.map(flashOf) : [];
   const white = colours.length - 1;
   let night: ReturnType<typeof starrySky> | null = null, view: ReturnType<typeof lotusView> | null = null;
-  const stars = clockDesign || soft ? [] : Array.from({ length: 80 }, () => ({ x: Math.random(), y: Math.random() * .7, r: between(.6, 1.7), at: between(0, 6) }));
+  const show = letters && party ? balloonShow(greeting, lang, still) : null;
+  const stars = clockDesign || soft || letters ? [] : Array.from({ length: 80 }, () => ({ x: Math.random(), y: Math.random() * .7, r: between(.6, 1.7), at: between(0, 6) }));
 
   const size = () => {
     // Glows are soft, so the middle canvas can be coarser than the screen.
@@ -254,6 +228,7 @@ export function startSky(canvases: HTMLCanvasElement[], design: string, party: b
     back.globalAlpha = 1;
     if (view) { middle.save(); middle.beginPath(); middle.rect(0, 0, w, view.horizon); middle.clip(); }
     if (fires && going) fireworks(dt);
+    if (show) { show(back, middle, front, w, h, clock); frontUsed = true; }
     if (view) { view.land(middle, clock); middle.restore(); view.water(back, clock); }
     rise(dt); fallPaper(dt);
   }
