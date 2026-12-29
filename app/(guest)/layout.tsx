@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { icons } from '@/lib/meta';
 import '../fonts.css';
 import './guest.css';
+import '../art.css';
 
 // The Worker replaces the title and adds the names and the photo for WhatsApp.
 export const metadata: Metadata = { title: 'Invitation', robots: { index: false }, icons };

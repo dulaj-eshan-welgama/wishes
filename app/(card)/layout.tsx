@@ -4,6 +4,7 @@ import { icons } from '@/lib/meta';
 import '../fonts.css';
 import '../motion.css';
 import './card.css';
+import '../art.css';
 
 export const metadata: Metadata = { robots: { index: false }, icons };
 export const viewport: Viewport = { themeColor: '#ffffff', viewportFit: 'cover' };

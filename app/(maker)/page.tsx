@@ -1,16 +1,17 @@
 import Image from 'next/image';
 import { backdrop, DesignCard } from '@/components/DesignCard';
+import { pictureOf } from '@/lib/art';
 import { occasions } from '@/occasions';
 
 const steps = [
-  ['Choose a design', 'Pick the occasion, then the 3D design that suits them.'],
+  ['Choose a design', 'Pick the occasion, then the design that suits them.'],
   ['Write your message', 'Use one of our messages or your own, in English, Sinhala or Tamil.'],
   ['Send the link', 'Share it on WhatsApp. They tap it and the design opens on their phone.']
 ];
-const favourites = [['birthday', 'party-balloons'], ['wedding', 'wedding-lamp'], ['graduation', 'graduation-owl'], ['valentine', 'heart-ring'], ['birthday', 'birthday-cake'], ['wedding', 'wedding-cake']];
+const favourites = [['birthday', 'party-balloons'], ['wedding', 'wedding-lamp'], ['graduation', 'graduation-owl'], ['valentine', 'heart-ring'], ['birthday', 'birthday-cake'], ['wedding', 'just-married']];
 const questions = [
   ['Do they need an app to open it?', 'No. The link opens in the browser that is already on their phone or computer.'],
-  ['Will it work on a slow connection?', 'Yes. Each wish is smaller than a typical photo. If a phone can’t show 3D, it shows a picture of the design with your message.'],
+  ['Will it work on a slow connection?', 'Yes. Each wish is smaller than a typical photo. If a phone can’t show a 3D design, it shows a picture of it with your message.'],
   ['Can I change a wish after I send it?', 'No. Your message is stored inside the link, so a sent link stays the same. Make the change here and send the new link.'],
   ['Who can read my message?', 'Anyone who has the link. We don’t keep a copy of the names or the message in a wish.']
 ];
@@ -37,7 +38,7 @@ export default function Page() {
       <div className="tiles">
         {Object.entries(occasions).map(([id, o]) => (
           <a className="tile" key={id} href={`/wishes/${id}/`} style={backdrop(id, o.designs[o.cover].theme)}>
-            <Image src={`/images/${o.cover}.webp`} alt="" width={640} height={640} /><span>{o.label}</span>
+            <Image src={pictureOf(o.cover)} alt="" width={640} height={640} /><span>{o.label}</span>
           </a>
         ))}
       </div>

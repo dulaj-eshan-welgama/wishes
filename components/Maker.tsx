@@ -1,11 +1,12 @@
 'use client';
-import Image from 'next/image';
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type MouseEvent } from 'react';
 import { motionOf, motions, timeWords } from '@/lib/motion';
 import { maxMessage, siteUrl } from '@/lib/site';
 import { known, linkFor, whatsapp } from '@/lib/wish';
+import { isArt } from '@/lib/art';
 import { occasions } from '@/occasions';
 import type { Occasion, Wish } from '@/occasions/types';
+import { DesignLabel } from './DesignLabel';
 import { Picks } from './Picks';
 import { Words } from './Words';
 
@@ -162,7 +163,8 @@ export function Maker({ occasion }: { occasion: string }) {
         <Picks name="design" className="" value={known(kind.designs, wish.design)} label="Design"
           onPick={design => changeAndPlay({ design, theme: kind.designs[design].theme })}
           options={Object.entries(kind.designs).map(([id, d]) => ({
-            id, label: <><Image src={`/images/${id}-small.webp`} alt="" width={200} height={160} />{d.label}</>
+            id, group: Object.keys(kind.designs).some(isArt) ? (isArt(id) ? '2D designs' : '3D designs') : undefined,
+            label: <DesignLabel design={id} label={d.label} theme={kind.themes[d.theme]} />
           }))} />
       </fieldset>
 

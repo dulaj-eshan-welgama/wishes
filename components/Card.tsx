@@ -4,7 +4,7 @@ import { motionOf, timeWords } from '@/lib/motion';
 import { decode, known, whatsapp } from '@/lib/wish';
 import { occasions } from '@/occasions';
 import type { Wish } from '@/occasions/types';
-import { SceneView } from './SceneView';
+import { DesignView } from './DesignView';
 import { Words } from './Words';
 
 type Shown = { occasion: string; card: Wish; damaged?: boolean };
@@ -96,11 +96,11 @@ export function Card({ occasion: fallback }: { occasion: string }) {
     <div className={`card${open ? ' open' : ''}${embedded ? ' embedded' : ''}`} style={colours as CSSProperties}>
       <div id="bg" />
       <main ref={page}>
-        <SceneView design={design} theme={theme} open={open}>
+        <DesignView design={design} theme={theme} open={open}>
           {kind.designs[design].caption && (
             <div className="caption"><p {...anim} data-part="caption" key={round}><Words>{words.greeting}</Words></p></div>
           )}
-        </SceneView>
+        </DesignView>
         {!open ? (
           <section id="closed" key={'closed' + round} {...anim}>
             {shown.damaged && <p id="note" className="note">This link is incomplete, so here is a sample. Ask the sender for the full link.</p>}

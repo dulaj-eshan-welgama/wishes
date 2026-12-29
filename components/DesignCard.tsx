@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import type { CSSProperties } from 'react';
+import { pictureOf } from '@/lib/art';
 import { occasions } from '@/occasions';
 
 export const backdrop = (occasion: string, theme: string) => {
@@ -12,7 +13,7 @@ export function DesignCard({ occasion, design }: { occasion: string; design: str
   const d = occasions[occasion].designs[design];
   return (
     <a className="design" href={`/make/${occasion}/#${design}`}>
-      <span className="picture" style={backdrop(occasion, d.theme)}><Image src={`/images/${design}.webp`} alt="" width={640} height={640} /></span>
+      <span className="picture" style={backdrop(occasion, d.theme)}><Image src={pictureOf(design)} alt="" width={640} height={640} /></span>
       <span className="name">{d.label}</span>
     </a>
   );
