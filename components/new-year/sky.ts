@@ -1,102 +1,258 @@
-// What moves in the sky behind a New Year wish, on one canvas: fireworks, lanterns or confetti.
-const COLOURS = ['#ffc83d', '#ff6f86', '#5fd0d6', '#fff6ea', '#a893f5', '#8bd07a'];
-const pick = () => COLOURS[Math.floor(Math.random() * COLOURS.length)];
+// The effects that fill the screen when a New Year wish opens, like the ones in Apple's Messages:
+// glowing fireworks, lanterns, or balloons with confetti. Before midnight there are only stars and a few lanterns.
+//
+// Three canvases: back (stars, behind the drawing), middle (the effect, over the drawing and behind the words)
+// and front (the first big balloons and confetti, which pass over the words once).
+// Every glow is a small picture made once and stamped many times, which is quick even on cheap phones.
+const COLOURS = ['#ff3d6e', '#ffb52e', '#4fc3ff', '#8dff5a', '#b06bff', '#ff7a2e', '#ffffff'];
+const PAPER = ['#ff3b30', '#ffc21f', '#3fc1ff', '#8b3dff', '#ff5c93', '#4b7bff', '#ff8a1f', '#ffffff', '#58d68d'];
 const between = (a: number, b: number) => a + Math.random() * (b - a);
+const from = <T,>(list: T[]) => list[Math.floor(Math.random() * list.length)];
+const TURN = Math.PI * 2;
 
-type Dot = { x: number; y: number; vx: number; vy: number; life: number; age: number; colour: string; size: number };
-type Rocket = { x: number; y: number; to: number; colour: string };
-type Floater = { x: number; y: number; v: number; size: number; turn: number; colour: string };
+type Spark = { x: number; y: number; vx: number; vy: number; age: number; life: number; size: number; glow: HTMLCanvasElement; tail: number; fall: number; drag: number; twinkle: boolean };
+type Rocket = { x: number; y: number; to: number };
+type Flash = { x: number; y: number; r: number; age: number; glow: HTMLCanvasElement };
+type Paper = { x: number; y: number; v: number; size: number; turn: number; spin: number; colour: string; round: boolean; near: boolean; stays: boolean };
+type Riser = { x: number; y: number; v: number; size: number; sway: number; picture: HTMLCanvasElement; near: boolean; stays: boolean };
+type Pen = CanvasRenderingContext2D;
 
-// party is false while the countdown runs: a quiet sky. Returns a function that stops it.
-export function startSky(canvas: HTMLCanvasElement, design: string, party: boolean) {
-  const c = canvas.getContext('2d');
-  if (!c) return () => {};
+function picture(w: number, h: number, draw: (c: Pen) => void) {
+  const canvas = document.createElement('canvas');
+  canvas.width = w; canvas.height = h;
+  draw(canvas.getContext('2d')!);
+  return canvas;
+}
+const clear = (colour: string) => colour + '00';
+
+// A dot of light: white in the middle, its colour around it.
+const glowOf = (colour: string, core = .16) => picture(64, 64, c => {
+  const g = c.createRadialGradient(32, 32, 0, 32, 32, 32);
+  g.addColorStop(0, '#fff'); g.addColorStop(core, '#fff'); g.addColorStop(core + .14, colour); g.addColorStop(.5, colour + '55'); g.addColorStop(1, clear(colour));
+  c.fillStyle = g; c.fillRect(0, 0, 64, 64);
+});
+const flashOf = (colour: string) => picture(128, 128, c => {
+  const g = c.createRadialGradient(64, 64, 0, 64, 64, 64);
+  g.addColorStop(0, colour + 'aa'); g.addColorStop(.35, colour + '44'); g.addColorStop(1, clear(colour));
+  c.fillStyle = g; c.fillRect(0, 0, 128, 128);
+});
+
+// A shiny balloon: light from the left, two window reflections, and its string. 300 by 560, the balloon 260 wide.
+const balloonOf = (light: string, main: string, deep: string) => picture(300, 560, c => {
+  c.strokeStyle = deep; c.globalAlpha = .7; c.lineWidth = 2.5;
+  c.beginPath(); c.moveTo(150, 330); c.bezierCurveTo(130, 400, 172, 460, 146, 556); c.stroke();
+  c.globalAlpha = .94;
+  const body = () => { c.beginPath(); c.moveTo(150, 324); c.bezierCurveTo(90, 296, 20, 220, 20, 138); c.bezierCurveTo(20, 60, 78, 12, 150, 12); c.bezierCurveTo(222, 12, 280, 60, 280, 138); c.bezierCurveTo(280, 220, 210, 296, 150, 324); c.closePath(); };
+  const g = c.createRadialGradient(120, 120, 10, 150, 150, 190);
+  g.addColorStop(0, light); g.addColorStop(.45, main); g.addColorStop(1, deep);
+  c.fillStyle = g; body(); c.fill();
+  c.beginPath(); c.moveTo(150, 318); c.lineTo(136, 340); c.quadraticCurveTo(150, 334, 164, 340); c.closePath(); c.fill();
+  body(); c.clip();
+  c.lineWidth = 9; c.strokeStyle = light; c.globalAlpha = .55; body(); c.stroke();
+  const shine = (x: number, y: number, r: number, a: number) => {
+    const s = c.createRadialGradient(x, y, 0, x, y, r);
+    s.addColorStop(0, 'rgba(255,255,255,' + a + ')'); s.addColorStop(.5, 'rgba(255,255,255,' + a * .6 + ')'); s.addColorStop(1, 'rgba(255,255,255,0)');
+    c.globalAlpha = 1; c.fillStyle = s; c.fillRect(x - r, y - r, r * 2, r * 2);
+  };
+  shine(108, 104, 40, .85); shine(172, 86, 34, .45);
+  c.lineCap = 'round'; c.lineWidth = 8; c.strokeStyle = 'rgba(255,255,255,.7)';
+  c.beginPath(); c.arc(150, 140, 112, Math.PI * .86, Math.PI * 1.12); c.stroke();
+});
+
+// A paper lantern with the flame inside it, in a wide warm glow. 300 by 300.
+const lanternPicture = () => picture(300, 300, c => {
+  const halo = c.createRadialGradient(150, 160, 20, 150, 160, 150);
+  halo.addColorStop(0, 'rgba(255,186,84,.75)'); halo.addColorStop(.5, 'rgba(255,150,60,.24)'); halo.addColorStop(1, 'rgba(255,140,60,0)');
+  c.fillStyle = halo; c.fillRect(0, 0, 300, 300);
+  const g = c.createRadialGradient(150, 208, 6, 150, 170, 100);
+  g.addColorStop(0, '#fffbe0'); g.addColorStop(.3, '#ffdf86'); g.addColorStop(.7, '#ff9d3c'); g.addColorStop(1, '#e8622a');
+  c.fillStyle = g;
+  c.beginPath(); c.moveTo(112, 92); c.quadraticCurveTo(150, 72, 188, 92); c.quadraticCurveTo(206, 150, 196, 212); c.quadraticCurveTo(150, 232, 104, 212); c.quadraticCurveTo(94, 150, 112, 92); c.fill();
+  c.strokeStyle = 'rgba(150,50,20,.4)'; c.lineWidth = 3;
+  c.beginPath(); c.moveTo(134, 84); c.quadraticCurveTo(126, 150, 134, 221); c.moveTo(166, 84); c.quadraticCurveTo(174, 150, 166, 221); c.stroke();
+  c.strokeStyle = '#8a3218'; c.lineWidth = 5; c.beginPath(); c.moveTo(104, 212); c.quadraticCurveTo(150, 232, 196, 212); c.stroke();
+});
+
+// party is false while the countdown runs. Returns a function that stops everything.
+export function startSky(canvases: HTMLCanvasElement[], design: string, party: boolean) {
+  const pens = canvases.map(c => c.getContext('2d'));
+  if (pens.some(p => !p)) return () => {};
+  const [back, middle, front] = pens as Pen[];
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let w = 0, h = 0, frame = 0, last = 0, next = 0, clock = 0;
-  let dots: Dot[] = [], rockets: Rocket[] = [];
-  const stars = design === 'midnight-clock' ? [] : Array.from({ length: 70 }, () => ({ x: Math.random(), y: Math.random() * .6, r: between(.6, 1.7), at: between(0, 6) }));
-  const count = design === 'sky-lanterns' ? (party ? 16 : 4) : design === 'midnight-clock' && party ? 50 : 0;
-  // Lanterns start below the hills at midnight, so they are seen going up. Confetti starts above the page.
-  const floaters: Floater[] = Array.from({ length: count }, (_, i) => design === 'sky-lanterns'
-    ? { x: (i + between(.2, .8)) / count, y: party && !still ? between(.75, 1.7) : between(.08, .6), v: -between(.035, .06), size: between(13, 27), turn: between(0, 6), colour: '' }
-    : { x: Math.random(), y: still ? Math.random() : between(-1.1, 0), v: between(.12, .24), size: between(7, 12), turn: between(0, 6), colour: COLOURS[i % COLOURS.length] });
+  const clockDesign = design === 'midnight-clock', lanternDesign = design === 'sky-lanterns';
+  const fires = party && !clockDesign;
+  let w = 0, h = 0, frame = 0, last = 0, clock = 0, next = 0, shots = 0, frontUsed = false;
+  let quality = 1, slow = 0;               // goes down when the phone cannot keep up
+  let sparks: Spark[] = [], rockets: Rocket[] = [], flashes: Flash[] = [], papers: Paper[] = [], risers: Riser[] = [];
+  const glows = fires ? COLOURS.map(c => glowOf(c)) : [], lights = fires ? COLOURS.map(flashOf) : [];
+  const white = COLOURS.length - 1;
+  const stars = clockDesign ? [] : Array.from({ length: 80 }, () => ({ x: Math.random(), y: Math.random() * .7, r: between(.6, 1.7), at: between(0, 6) }));
 
   const size = () => {
-    const dpr = Math.min(devicePixelRatio || 1, 2);
-    w = canvas.clientWidth; h = canvas.clientHeight;
-    canvas.width = w * dpr; canvas.height = h * dpr;
-    c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    // Glows are soft, so the middle canvas can be coarser than the screen.
+    canvases.forEach((canvas, i) => {
+      const dpr = Math.min(devicePixelRatio || 1, i === 1 && fires ? 1.5 : 2);
+      w = canvas.clientWidth; h = canvas.clientHeight;
+      canvas.width = w * dpr; canvas.height = h * dpr;
+      pens[i]!.setTransform(dpr, 0, 0, dpr, 0, 0);
+    });
     if (still) draw(0);
   };
-  const burst = (x: number, y: number, colour: string) => {
-    const power = between(.75, 1.2) * Math.min(230, w * .42), second = pick(), n = 52;
-    for (let i = 0; i < n; i++) {
-      const a = i / n * Math.PI * 2, speed = power * (i % 2 ? 1 : .6) * between(.93, 1.07);
-      dots.push({ x, y, vx: Math.cos(a) * speed, vy: Math.sin(a) * speed, age: 0, life: between(1.3, 1.9), colour: i % 2 ? colour : second, size: i % 2 ? 2.6 : 2 });
-    }
-  };
-  // Mostly beside the words on a wide screen, and near the top on a phone.
-  const place = () => ({ x: w * (Math.random() < .5 ? between(.08, .3) : between(.7, .92)), y: h * between(.08, .42) });
 
-  function lantern(f: Floater) {
-    const s = f.size, x = f.x * w + Math.sin(clock * .5 + f.turn) * 12, y = f.y * h, g = c!.createRadialGradient(x, y, 0, x, y, s * 2.6);
-    g.addColorStop(0, 'rgba(255,190,90,.5)'); g.addColorStop(1, 'rgba(255,170,80,0)');
-    c!.fillStyle = g; c!.fillRect(x - s * 3, y - s * 3, s * 6, s * 6);
-    c!.beginPath(); c!.moveTo(x - s * .7, y - s); c!.quadraticCurveTo(x, y - s * 1.35, x + s * .7, y - s); c!.lineTo(x + s * .95, y + s * .7); c!.quadraticCurveTo(x, y + s, x - s * .95, y + s * .7); c!.closePath();
-    c!.fillStyle = '#ff9d3c'; c!.fill(); c!.lineWidth = Math.max(1.5, s * .11); c!.strokeStyle = '#3b1c2c'; c!.lineJoin = 'round'; c!.stroke();
-    c!.beginPath(); c!.moveTo(x - s * .28, y - s); c!.lineTo(x + s * .28, y - s); c!.lineTo(x + s * .38, y + s * .75); c!.lineTo(x - s * .38, y + s * .75); c!.closePath();
-    c!.fillStyle = '#ffd98a'; c!.fill();
+  function burst(x: number, y: number, kind = Math.random()) {
+    const i = Math.floor(Math.random() * white), j = Math.floor(Math.random() * white);
+    const far = lanternDesign ? .6 : 1, power = between(.8, 1.25) * Math.min(420, Math.max(w * .62, h * .3)) * far;
+    flashes.push({ x, y, r: power * .8, age: 0, glow: lights[i] });
+    const add = (speed: number, a: number, o: Partial<Spark>) => sparks.push({
+      x, y, vx: Math.cos(a) * speed, vy: Math.sin(a) * speed, age: 0, life: between(1.2, 2), size: between(6, 13) * far, glow: glows[i], tail: 0, fall: 46, drag: 1.7, twinkle: false, ...o
+    });
+    if (kind < .4) {                        // a ball of coloured lights, as if seen from outside
+      for (let n = Math.round(170 * quality); n--;) {
+        const depth = Math.sqrt(1 - between(-1, 1) ** 2) * (n % 4 ? 1 : Math.random());
+        add(power * depth * between(.92, 1.08), Math.random() * TURN, { glow: glows[n % 3 ? i : j] });
+      }
+    } else if (kind < .75) {                // streaks that bend down, around a bright heart
+      const n = Math.round(46 * quality), streak = glows[shots % 3 ? j : white];
+      for (let k = 0; k < n; k++) add(power * between(1, 1.15), k / n * TURN + between(-.03, .03), { glow: streak, tail: 5, size: between(7, 11) * far, fall: 95, life: between(1.5, 2.1) });
+      for (let k = Math.round(90 * quality); k--;) add(power * Math.sqrt(Math.random()) * .62, Math.random() * TURN, { size: between(6, 13) * far, life: between(.8, 1.3), glow: glows[k % 2 ? i : white] });
+    } else {                                // two rings with glitter that lingers
+      const n = Math.round(44 * quality);
+      for (let k = 0; k < n; k++) { add(power, k / n * TURN, { tail: 3 }); if (k % 2) add(power * .58, k / n * TURN, { glow: glows[j] }); }
+      for (let k = Math.round(70 * quality); k--;) add(power * Math.sqrt(Math.random()) * 1.05, Math.random() * TURN, { size: between(4, 8) * far, life: between(1.8, 2.9), twinkle: true, glow: glows[j], fall: 30 });
+    }
   }
+  // One shot in each part of the screen in turn, so they come from everywhere.
+  const spots = [[.5, .3], [.18, .2], [.82, .26], [.24, .56], [.78, .6], [.5, .12], [.12, .38], [.9, .44], [.5, .68]];
+  const place = () => { const [x, y] = spots[shots++ % spots.length]; return { x: w * (x + between(-.08, .08)), y: h * (y + between(-.06, .06)) * (lanternDesign ? .7 : 1) }; };
+
+  function fireworks(dt: number) {
+    next -= dt;
+    if (next <= 0 && !still && sparks.length < 850 * quality) {
+      const p = place();
+      if (shots <= 2) burst(p.x, p.y, shots === 1 ? .5 : .1);     // the first two open at once, at midnight itself
+      else rockets.push({ x: p.x, y: h * .92, to: p.y });
+      // A big opening, then steady, then calmer to spare the battery. Never more than three flashes a second.
+      next = lanternDesign ? between(1.4, 2.4) : clock < 6 ? between(.36, .5) : clock < 40 ? between(.55, 1) : between(1, 1.9);
+    }
+    middle.globalCompositeOperation = 'lighter';
+    flashes = flashes.filter(f => {
+      f.age += dt;
+      if (f.age > .7) return false;
+      middle.globalAlpha = (1 - f.age / .7) ** 2;
+      middle.drawImage(f.glow, f.x - f.r, f.y - f.r, f.r * 2, f.r * 2);
+      return true;
+    });
+    middle.globalAlpha = 1;
+    rockets = rockets.filter(r => {
+      r.y -= h * 1.15 * dt;
+      if (r.y <= r.to) { burst(r.x, r.y); return false; }
+      for (let k = 0; k < 5; k++) { middle.globalAlpha = 1 - k * .19; middle.drawImage(glows[white], r.x - 5 + k * .8, r.y + k * 8 - 5, 10 - k * 1.6, 10 - k * 1.6); }
+      return true;
+    });
+    sparks = sparks.filter(s => {
+      s.age += dt;
+      if (s.age >= s.life) return false;
+      const drag = Math.exp(-s.drag * dt);
+      s.vx *= drag; s.vy = s.vy * drag + s.fall * dt; s.x += s.vx * dt; s.y += s.vy * dt;
+      const left = 1 - s.age / s.life, bright = s.twinkle ? (Math.random() < .5 ? .15 : 1) : 1;
+      const r = s.size * (s.age < .25 ? 1.5 : .55 + left * .6);
+      middle.globalAlpha = Math.min(1, left * 1.9) * bright;
+      middle.drawImage(s.age < .22 ? glows[white] : s.glow, s.x - r, s.y - r, r * 2, r * 2);
+      for (let k = 1; k <= s.tail; k++) {
+        const b = r * (1 - k / (s.tail + 2)) * .75, back = k * .035;
+        middle.globalAlpha *= .72;
+        middle.drawImage(s.glow, s.x - s.vx * back - b, s.y - s.vy * back - b, b * 2, b * 2);
+      }
+      return true;
+    });
+    middle.globalCompositeOperation = 'source-over'; middle.globalAlpha = 1;
+  }
+
+  function fillParty() {
+    const wide = Math.min(1.8, Math.max(1, w / 500)), many = Math.round(360 * wide);
+    papers = Array.from({ length: many }, (_, i) => ({
+      x: Math.random(), y: still ? Math.random() : -between(.02, 1.5), v: between(.16, .34), size: between(7, 15), turn: between(0, TURN), spin: between(-3, 3),
+      colour: from(PAPER), round: i % 4 === 0, near: !still && i % 7 === 0, stays: i % 5 === 1
+    }));
+    const kinds = [['#ffd0a0', '#ff7a1a', '#d84a00'], ['#ffe9a0', '#ffb300', '#d98200'], ['#dcff9e', '#86c81e', '#4f8a08'], ['#a9dcff', '#1f8fe0', '#0b57a6'], ['#ffb3cd', '#ff3d78', '#c00f4a'], ['#dcc2ff', '#8a49e8', '#5a1fb0']]
+      .map(([a, b, c]) => balloonOf(a, b, c));
+    const unit = Math.min(w, h * .8);
+    risers = still ? [[.1, .3, .1], [.9, .22, .12], [.14, .62, .07]].map(([x, y, s], i) => ({ x, y, v: 0, size: unit * s, sway: 0, picture: kinds[i], near: false, stays: true }))
+      : Array.from({ length: Math.round(13 * wide) }, (_, i) => ({
+        // The first two are huge and pass over the words. The small ones keep coming, at the sides.
+        x: i === 0 ? .66 : i === 1 ? .2 : i % 2 ? between(.02, .24) : between(.76, .98), y: i === 0 ? 1.1 : i === 1 ? 1.75 : 1.05 + between(0, 1.3), v: i < 2 ? .42 : between(.13, .24),
+        size: unit * (i === 0 ? .42 : i === 1 ? .27 : between(.06, .13)), sway: between(0, TURN), picture: kinds[i % kinds.length], near: i < 2, stays: i > 5
+      }));
+  }
+  function fillLanterns() {
+    const one = lanternPicture(), n = party ? 20 : 4, unit = Math.min(w, h * .7);
+    risers = Array.from({ length: n }, (_, i) => ({
+      x: (i * 7 % n + between(.2, .8)) / n, y: !party || still ? between(.08, .6) : between(.8, 2), v: between(.035, .06) * (party ? 2 : 1), sway: between(0, TURN), picture: one,
+      size: unit * (party && i % 5 === 0 ? between(.2, .3) : between(.07, .13)), near: false, stays: true
+    })).sort((a, b) => a.size - b.size);     // the nearest are drawn last
+  }
+
+  function rise(dt: number) {
+    risers = risers.filter(r => {
+      r.y -= r.v * dt;
+      const tall = r.size * (lanternDesign ? 2 : 4.4) / h;
+      if (r.y < -tall) { if (!r.stays) return false; r.y = 1.08; }
+      const pen = r.near ? front : middle, x = r.x * w + Math.sin(clock * .8 + r.sway) * r.size * .16, y = r.y * h;
+      if (r.near) frontUsed = true;
+      if (lanternDesign) {                   // fainter while they pass behind the words
+        pen.globalAlpha = party ? Math.max(.34, Math.min(1, (r.y - .35) * 2.6)) : .9;
+        pen.drawImage(r.picture, x - r.size, y - r.size, r.size * 2, r.size * 2);
+      } else {
+        pen.save(); pen.translate(x, y); pen.rotate(Math.sin(clock * .9 + r.sway) * .05);
+        pen.drawImage(r.picture, -r.size * 1.15, 0, r.size * 2.3, r.size * 4.3); pen.restore();
+      }
+      pen.globalAlpha = 1;
+      return true;
+    });
+  }
+  function fallPaper(dt: number) {
+    papers = papers.filter(p => {
+      p.y += p.v * dt;
+      if (p.y > 1.04) { if (!p.stays) return false; p.y = -.04; p.x = Math.random(); p.near = false; }
+      if (p.y < -.05) return true;
+      const pen = p.near ? front : middle, a = p.turn + clock * p.spin, flip = Math.cos(clock * 4 + p.turn) || .01, cos = Math.cos(a), sin = Math.sin(a);
+      if (p.near) frontUsed = true;
+      const x = p.x * w + Math.sin(clock * 1.3 + p.turn) * 18, y = p.y * h, r = p.size / 2, q = r * .62 * flip;
+      pen.fillStyle = p.colour; pen.beginPath();
+      if (p.round) pen.ellipse(x, y, r * .8, Math.abs(r * .8 * flip), a, 0, TURN);
+      else { pen.moveTo(x - r * cos + q * sin, y - r * sin - q * cos); pen.lineTo(x + r * cos + q * sin, y + r * sin - q * cos); pen.lineTo(x + r * cos - q * sin, y + r * sin + q * cos); pen.lineTo(x - r * cos - q * sin, y - r * sin + q * cos); }
+      pen.fill();
+      return true;
+    });
+  }
+
   function draw(dt: number) {
     clock += dt;
-    c!.clearRect(0, 0, w, h);
-    c!.fillStyle = '#fff6ea';
-    for (const s of stars) { c!.globalAlpha = .45 + .35 * Math.sin(clock * 1.4 + s.at); c!.beginPath(); c!.arc(s.x * w, s.y * h, s.r, 0, 7); c!.fill(); }
-    c!.globalAlpha = 1;
-    for (const f of floaters) {         // lanterns fade as they climb behind the words
-      f.y += f.v * dt;
-      if (design === 'sky-lanterns') { if (f.y < -.1) f.y = 1; c!.globalAlpha = Math.max(.3, Math.min(1, f.y * 1.5)); lantern(f); continue; }
-      if (f.y > 1.03) { f.y = -.04; f.x = Math.random(); }
-      c!.save(); c!.globalAlpha = .7; c!.translate(f.x * w + Math.sin(clock + f.turn) * 16, f.y * h); c!.rotate(f.turn + clock); c!.scale(1, Math.cos(clock * 3 + f.turn));
-      c!.fillStyle = f.colour; c!.fillRect(-f.size / 2, -f.size * .3, f.size, f.size * .6); c!.restore();
-    }
-    c!.globalAlpha = 1;
-    if (party && design !== 'midnight-clock' && !still) {
-      next -= dt;
-      if (next <= 0 && rockets.length < 3) { const p = place(); rockets.push({ x: p.x, y: h * .8, to: p.y, colour: pick() }); next = design === 'sky-lanterns' ? between(1.6, 2.8) : between(.35, .85); }
-    }
-    c!.lineCap = 'round';
-    rockets = rockets.filter(r => {
-      r.y -= h * .75 * dt;
-      if (r.y <= r.to) { burst(r.x, r.y, r.colour); return false; }
-      c!.strokeStyle = '#ffe9a8'; c!.lineWidth = 2.5; c!.beginPath(); c!.moveTo(r.x, r.y); c!.lineTo(r.x, r.y + 18); c!.stroke();
-      return true;
-    });
-    dots = dots.filter(d => {
-      d.age += dt;
-      if (d.age >= d.life) return false;
-      const slow = Math.exp(-1.9 * dt);
-      d.vx *= slow; d.vy = d.vy * slow + 34 * dt;
-      d.x += d.vx * dt; d.y += d.vy * dt;
-      c!.globalAlpha = Math.min(1, (1 - d.age / d.life) * 1.6);
-      c!.strokeStyle = d.colour; c!.lineWidth = d.size; c!.beginPath(); c!.moveTo(d.x, d.y); c!.lineTo(d.x - d.vx * .09, d.y - d.vy * .09); c!.stroke();
-      return true;
-    });
-    c!.globalAlpha = 1;
+    back.clearRect(0, 0, w, h); middle.clearRect(0, 0, w, h);
+    if (frontUsed) { front.clearRect(0, 0, w, h); frontUsed = false; }
+    back.fillStyle = '#fff6ea';
+    for (const s of stars) { back.globalAlpha = .45 + .35 * Math.sin(clock * 1.4 + s.at); back.beginPath(); back.arc(s.x * w, s.y * h, s.r, 0, 7); back.fill(); }
+    back.globalAlpha = 1;
+    if (fires) fireworks(dt);
+    rise(dt); fallPaper(dt);
   }
-  // Someone who asked for less movement gets one picture of fireworks instead.
-  const picture = () => {
-    if (!still || !party || design === 'midnight-clock') return;
-    for (const [x, y] of [[.16, .14], [.86, .2], [.12, .42], [.9, .46]]) burst(w * x, h * y, pick());
-    for (let i = 0; i < 30; i++) dots.forEach(d => { d.vx *= .97; d.vy *= .97; d.x += d.vx / 60; d.y += d.vy / 60; });
-  };
   const loop = (now: number) => {
-    draw(Math.min(.05, (now - last) / 1000)); last = now;
+    const took = now - last; last = now;
+    // Several slow frames in a row: draw fewer lights from the next firework on.
+    slow = took > 30 && took < 400 ? slow + 1 : Math.max(0, slow - 1);
+    if (slow > 14 && quality > .4) { quality -= .2; slow = 0; }
+    draw(Math.min(.05, took / 1000));
     frame = requestAnimationFrame(loop);
   };
-  size(); picture();
-  if (still) draw(0);
-  else frame = requestAnimationFrame(t => { last = t; loop(t); });
+
+  size();
+  if (party && clockDesign) fillParty();
+  if (lanternDesign) fillLanterns();
+  if (still) {                               // for someone who asked for less movement: one picture, no flashes
+    if (fires) { for (const [x, y, k] of [[.18, .16, .1], [.84, .22, .9], [.16, .62, .5]]) burst(w * x, h * y, k); flashes = []; }
+    for (const s of sparks) { s.x += s.vx * .4; s.y += s.vy * .4; s.age = .4; s.twinkle = false; }
+    draw(0);
+  } else frame = requestAnimationFrame(t => { last = t; loop(t); });
   addEventListener('resize', size);
-  return () => { cancelAnimationFrame(frame); removeEventListener('resize', size); };
+  return () => { cancelAnimationFrame(frame); removeEventListener('resize', size); pens.forEach(p => p!.clearRect(0, 0, w, h)); };
 }

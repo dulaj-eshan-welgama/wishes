@@ -8,6 +8,7 @@ import { units } from '@/occasions/new-year';
 import type { Wish } from '@/occasions/types';
 import { Words } from '../Words';
 import { digits } from './digits';
+import { Envelope } from './Envelope';
 import { startSky } from './sky';
 
 const kind = occasions['new-year'];
@@ -25,8 +26,10 @@ export function NewYearCard() {
   const [now, setNow] = useState(0);
   const [round, setRound] = useState(0);
   const [playing, setPlaying] = useState(true);
+  const [opened, setOpened] = useState(false);              // the card is out of its envelope
+  const [still, setStill] = useState(false);                // the person asked their device for less movement
   const current = useRef<Wish | null>(null);
-  const page = useRef<HTMLElement>(null), sky = useRef<HTMLCanvasElement>(null), letter = useRef<HTMLElement>(null);
+  const page = useRef<HTMLElement>(null), sky = useRef<HTMLDivElement>(null), letter = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const read = () => {
@@ -34,6 +37,7 @@ export function NewYearCard() {
       const mine = occasion === ID;
       current.current = { ...kind.sample, ...(mine && wish) };
       setCard(current.current); setDamaged(!!damaged || !mine); setNow(Date.now()); setRound(n => n + 1);
+      setOpened(false); setStill(matchMedia('(prefers-reduced-motion: reduce)').matches);
     };
     read();
     addEventListener('hashchange', read);
@@ -69,10 +73,13 @@ export function NewYearCard() {
   const design = known(kind.designs, card?.design || ''), lang = known(kind.words, card?.lang || '');
   const theme = kind.themes[kind.designs[design].theme], words = kind.words[lang];
   const ready = !!card;
+  const opening = phase === 'wish' && !opened && !still;
 
   // Midnight, or a change of what the preview shows, starts the words again.
-  useEffect(() => { setPlaying(true); if (phase === 'wish' && parent === self) letter.current?.focus({ preventScroll: true }); }, [phase]);
-  useEffect(() => (ready && sky.current ? startSky(sky.current, design, phase === 'wish') : undefined), [ready, design, phase, round]);
+  // The preview opens the envelope again each time it comes back from the countdown, but not for every change in the form.
+  useEffect(() => { setPlaying(true); if (phase !== 'wish') setOpened(false); }, [phase]);
+  useEffect(() => { if (phase === 'wish' && !opening && parent === self) letter.current?.focus({ preventScroll: true }); }, [phase, opening]);
+  useEffect(() => (ready && sky.current ? startSky([...sky.current.querySelectorAll<HTMLCanvasElement>(':scope>canvas')], design, phase === 'wish' && !opening) : undefined), [ready, design, phase, opening, round]);
   useEffect(() => {
     const root = document.documentElement;
     root.lang = lang; root.dir = rightToLeft.includes(lang) ? 'rtl' : 'ltr';
@@ -82,9 +89,9 @@ export function NewYearCard() {
 
   useLayoutEffect(() => {
     const root = page.current;
-    if (!root || !playing) return;
+    if (!root || !playing || opening) return;
     const part = (name: string) => root.querySelector<HTMLElement>(`[data-part=${name}]`);
-    let t = phase === 'wish' ? 1.5 : .1;       // the year comes first
+    let t = phase === 'wish' ? 1 : .1;       // the year comes first
     for (const name of ['greeting', 'name', 'message', 'sign']) {
       const el = part(name);
       if (el) t = timeWords(el, 'bounce', t, Math.min(.12, 2.4 / Math.max(1, el.querySelectorAll('.w').length))) + .3;
@@ -92,7 +99,7 @@ export function NewYearCard() {
     part('actions')?.style.setProperty('--at', t.toFixed(2) + 's');
     const done = setTimeout(() => setPlaying(false), t * 1000 + 1500);
     return () => clearTimeout(done);
-  }, [round, playing, phase, ready]);
+  }, [round, playing, phase, ready, opening]);
 
   if (!card) return <div className="wait" role="status" aria-label="Opening" style={{ background: '#0f1d36' }} />;
 
@@ -102,8 +109,10 @@ export function NewYearCard() {
   const left = Math.max(0, Math.ceil((starts() - now) / 1000));
 
   return (
-    <div className={`card ny ny-${phase} ${design}${embedded ? ' embedded' : ''}`} style={colours as CSSProperties}>
-      <div className="ny-sky"><canvas ref={sky} aria-hidden="true" /></div>
+    <div className={`card ny ny-${opening ? 'opening' : phase} ${design}${embedded ? ' embedded' : ''}`} style={colours as CSSProperties} onClick={opening ? () => setOpened(true) : undefined}>
+      {opening && <Envelope name={card.to} card={sky} onOpen={() => setOpened(true)} />}
+      <div className="ny-page" ref={sky}>
+      {['back', 'middle', 'front'].map(layer => <canvas key={layer} className={'ny-' + layer} aria-hidden="true" />)}
       <main ref={page}>
         {phase === 'wait' && <section key={'wait' + round} {...anim}>
           {damaged && <p className="note" dir="ltr">This link is incomplete, so here is a sample. Ask the sender for the full link.</p>}
@@ -129,6 +138,7 @@ export function NewYearCard() {
         </section>}
       </main>
       <Scene design={design} time={phase === 'wait' ? new Date(now) : null} />
+      </div>
     </div>
   );
 }
@@ -150,7 +160,7 @@ function Countdown({ left, lang }: { left: number; lang: string }) {
 // The old year, whose last digit falls away as the new one drops in.
 function Year() {
   const digit = (d: string, i: number, cls = '') => (
-    <g transform={`translate(${i * 92} 0)`} key={d + i + cls}><g className={'digit ' + cls} style={{ '--i': i } as CSSProperties}>
+    <g transform={`translate(${i * 92} 0)`} key={d + i + cls}><g className={'digit ' + cls}>
       <path d={digits[d]} fill="none" stroke="#3b1c2c" strokeWidth="16" strokeLinejoin="round" /><path d={digits[d]} fill={COLOURS[i]} />
     </g></g>
   );

@@ -1,14 +1,28 @@
 /* The New Year page: words over the sky, and a drawing standing at the foot of the page. */
-.ny{--art:min(42vh,64vw);position:relative;min-height:100vh;min-height:100svh;overflow:hidden;background:linear-gradient(var(--bg),var(--glow))}
-.ny-sky{position:fixed;inset:0}
-.ny-sky canvas{display:block;width:100%;height:100%}
-.ny main{position:relative;z-index:2;display:grid;grid-template:none;place-items:center;align-content:center;padding:20px 20px calc(var(--art) + 12px);text-align:center}
+.ny{--art:min(42vh,64vw);position:relative;overflow:hidden}
+.ny-page{position:relative;min-height:100vh;min-height:100svh;overflow:hidden;background:linear-gradient(var(--bg),var(--glow))}
+/* The envelope, and the page as the card inside it. Envelope.tsx moves them. */
+.ny-opening{height:100vh;height:100svh;background:radial-gradient(circle at 50% 60%,#fff3dc,#f2c9a0 75%)}
+.ny-opening .ny-page{z-index:2;height:100%;transform-origin:0 0;will-change:transform,clip-path}
+.ny-opening main{visibility:hidden}.ny-opening .ny-year{visibility:visible}
+.env{position:absolute;height:auto;overflow:visible}
+.env-behind{z-index:1;filter:drop-shadow(0 14px 22px rgba(59,28,44,.3))}.env-before{z-index:3}
+.env text{font-family:var(--script)}
+.env-flap{transform-origin:320px 212px}
+/* Stars, then the drawing, then the effect, then the words. The first balloons and confetti pass over the words. */
+.ny-page>canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+.ny-middle{z-index:2}.ny-front{z-index:4}
+/* The night gets darker when the wish opens, so the fireworks glow. */
+.ny-page::before{content:"";position:absolute;inset:0;background:linear-gradient(#05070f,#141d3d);opacity:0;transition:opacity .8s}
+.ny-wish.city-fireworks .ny-page::before{opacity:.9}
+.ny-wish.sky-lanterns .ny-page::before{opacity:.35}
+.ny-wish main{text-shadow:0 0 3px rgba(10,8,24,.75),0 1px 12px rgba(10,8,24,.75)}
+.ny main{position:relative;z-index:3;display:grid;grid-template:none;place-items:center;align-content:center;padding:20px 20px calc(var(--art) + 12px);text-align:center}
 .ny section{width:100%;max-width:640px;outline:0}
 .ny h1{font-size:44px}
 .ny .msg{margin-inline:auto;font-weight:500;text-wrap:balance}
 .ny .play .w>span{will-change:transform}
 .ny-sent{margin:2px 0 20px;font-weight:500}
-.ny.sky-lanterns main{text-shadow:0 1px 6px rgba(44,27,77,.6)}
 .ny .btn{text-shadow:none}
 
 /* Four white cards: navy numbers, crimson seconds, spaced grey labels. */
@@ -24,11 +38,12 @@
 @keyframes last{from{transform:scale(1.7);opacity:0}30%{opacity:1}}
 
 .ny-year{display:block;width:min(280px,66vw);margin:0 auto 6px;overflow:visible}
-.digit{transform-box:fill-box;transform-origin:50% 100%;animation:digit .6s cubic-bezier(.3,1.5,.5,1) calc(var(--i)*.09s) both}
-@keyframes digit{from{transform:translateY(-60px) scale(.6);opacity:0}}
-.digit.old{animation:digit .6s cubic-bezier(.3,1.5,.5,1) .27s both,fall .5s ease-in 1s forwards}
+.digit{transform-box:fill-box;transform-origin:50% 100%}
+/* The card comes out with the old year on it. Once it fills the screen, the last digit falls and the new one drops in. */
+.digit.old{animation:fall .5s ease-in .15s both}
 @keyframes fall{to{transform:translateY(90px) rotate(38deg);opacity:0}}
-.digit.new{animation:new .7s cubic-bezier(.3,1.6,.5,1) 1.2s both}
+.digit.new{animation:new .7s cubic-bezier(.3,1.6,.5,1) .4s both}
+.ny-opening .digit.old{animation:none}.ny-opening .digit.new{animation:none;opacity:0}
 @keyframes new{from{transform:translateY(-110px) rotate(-24deg);opacity:0}}
 .ny .ny-greeting{font:700 28px/1.3 var(--head)}
 .ny-name{margin-top:10px;font:400 34px/1.3 var(--script);overflow-wrap:anywhere}
