@@ -58,7 +58,7 @@ export const artThemes: Record<string, Theme> = {
   london: { label: 'London night', bg: '#02030c', glow: '#141a4c', ink: '#ffffff', button: '#ffc27a', buttonInk: '#1a1030', petal: '#ffffff', core: '#ffc27a', blush: '#7a5cff', shade: '#141a4c', inner: '#02030c' },
   winter: { label: 'Winter blue', bg: '#030926', glow: '#183a8a', ink: '#fff3d9', button: '#f3cf86', buttonInk: '#14204a', petal: '#ffffff', core: '#f3cf86', blush: '#ff9d7a', shade: '#183a8a', inner: '#030926' },
   japan: { label: 'Washi cream', bg: '#fbeedb', glow: '#fbeedb', ink: '#2b2030', button: '#b3203a', buttonInk: '#ffffff', petal: '#ffffff', core: '#c9a24a', blush: '#d8475a', shade: '#e7d2b4', inner: '#f3dfc2' },
-  china: { label: 'Lucky red', bg: '#6d0612', glow: '#9c0f1c', ink: '#ffe3a3', button: '#f0b93e', buttonInk: '#5a0610', petal: '#fff3d6', core: '#f0b93e', blush: '#ff5a45', shade: '#5a0610', inner: '#4a040c' },
+  china: { label: 'Red and night blue', bg: '#1b172d', glow: '#541c2f', ink: '#ffe3ce', button: '#fe9331', buttonInk: '#1b172d', petal: '#ffe3ce', core: '#fe9331', blush: '#c53239', shade: '#1b172d', inner: '#3a1a2e' },
   night: { label: 'Night blue', bg: '#0f1d36', glow: '#3b4f94', ink: '#fff6ea', button: '#ffc83d', buttonInk: '#3b1c2c', petal: '#fff6ea', core: '#ffc83d', blush: '#ff6f86', shade: '#1d3466', inner: '#0a1428' },
   dusk: { label: 'Dusk', bg: '#2c1b4d', glow: '#e0785a', ink: '#fff6ea', button: '#ffc83d', buttonInk: '#3b1c2c', petal: '#fff6ea', core: '#ffc83d', blush: '#ff6f86', shade: '#4c2a59', inner: '#1c1033' },
   party: { label: 'Party red', bg: '#8f1431', glow: '#c8264a', ink: '#fff6ea', button: '#ffc83d', buttonInk: '#3b1c2c', petal: '#fff6ea', core: '#ffc83d', blush: '#ff6f86', shade: '#7b1230', inner: '#5c0c22' },
