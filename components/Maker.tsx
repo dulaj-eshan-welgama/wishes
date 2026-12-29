@@ -5,7 +5,7 @@ import { maxMessage, siteUrl } from '@/lib/site';
 import { known, linkFor, whatsapp } from '@/lib/wish';
 import { isArt } from '@/lib/art';
 import { countries } from '@/lib/new-year';
-import { occasions } from '@/occasions';
+import { occasions, offered } from '@/occasions';
 import type { Occasion, Wish } from '@/occasions/types';
 import { DesignLabel } from './DesignLabel';
 import { Picks } from './Picks';
@@ -63,10 +63,13 @@ export function Maker({ occasion }: { occasion: string }) {
     try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch { /* storage is off: start fresh */ }
     // The design chosen on the page before arrives after the # sign. It wins over the draft once, not on a reload.
     const design = location.hash.slice(1), chosen: Partial<Draft> = {};
-    if (Object.keys(kind.designs).includes(design)) {
+    if (offered(occasion).includes(design)) {
       if (saved.design !== design) Object.assign(chosen, { design, theme: kind.designs[design].theme });
       history.replaceState(null, '', location.pathname + location.search);
     }
+    // A draft may hold a design that is no longer offered.
+    const now = chosen.design || saved.design;
+    if (now && kind.designs[now]?.retired) { const first = offered(occasion)[0]; Object.assign(chosen, { design: first, theme: kind.designs[first].theme }); }
     setWish(w => { const next = { ...w, ...saved, ...chosen }; return { ...next, ...(chosen.design && starterFor(kind, next, chosen.design)) }; });
     const listen = (e: globalThis.MessageEvent) => {
       if (e.source === frame.current?.contentWindow && e.data?.app === 'wishes' && e.data.ready) setReady(n => n + 1);
@@ -170,7 +173,7 @@ export function Maker({ occasion }: { occasion: string }) {
         {!drawn && <Picks name="look" label="2D or 3D" value={flat ? '2d' : '3d'} onPick={id => setLook(id)} options={[{ id: '2d', label: '2D' }, { id: '3d', label: '3D' }]} />}
         <Picks name="design" className={flat ? 'flat' : ''} value={known(kind.designs, wish.design)} label="Design"
           onPick={design => changeAndPlay({ design, theme: kind.designs[design].theme, ...starterFor(kind, wish, design) })}
-          options={Object.entries(kind.designs).filter(([id]) => isArt(id) === flat).map(([id, d]) => ({
+          options={Object.entries(kind.designs).filter(([id, d]) => !d.retired && isArt(id) === flat).map(([id, d]) => ({
             id, label: <DesignLabel design={id} label={d.label} theme={kind.themes[d.theme]} lang={known(kind.words, wish.lang)} />
           }))} />
       </fieldset>
