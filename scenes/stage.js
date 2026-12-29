@@ -68,6 +68,7 @@ export const stage = (canvas, slot, theme, onFail, look, build) => {
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
 
     const box = slot.getBoundingClientRect();
+    if (box.bottom < 0 || box.top > H) return;      // scrolled away: the canvas is clear, and a scroll wakes it
     const tx = (box.left + box.width / 2) / W * 2 - 1, ty = 1 - (box.top + box.height / 2) / H * 2;
     const wanted = Math.min(box.width / fit[0], box.height / fit[1]);
     const ease = size && !calm && !drag ? 1 - Math.exp(-dt * 7) : 1;

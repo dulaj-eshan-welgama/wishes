@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "dev:api": "npm --prefix worker run dev",
     "build": "next build",
     "preview": "npx serve out",
     "typecheck": "tsc --noEmit"

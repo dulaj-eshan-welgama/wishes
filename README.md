@@ -1,6 +1,6 @@
 # Wishes
 
-A Next.js site for making 3D Valentine cards and sending them as a link.
+A Next.js site for making 3D wishes (Valentine, birthday, graduation, wedding) and sending them as a link.
 
 ## Run it
 
@@ -17,12 +17,15 @@ Open http://localhost:3000. To try it on a phone on the same Wi-Fi, open the "Ne
 
 | Path | What it is |
 | --- | --- |
-| `app/(maker)/` | The form page, `/` |
-| `app/(card)/wish/` | The page the other person opens, `/wish` |
+| `app/(maker)/page.tsx` | The home page, `/` |
+| `app/(maker)/wishes/[occasion]/` | All designs for one occasion, `/wishes/birthday/` |
+| `app/(maker)/make/[occasion]/` | The form, `/make/birthday/` |
+| `app/(card)/wish/[occasion]/` | The page the other person opens, `/wish/birthday/`. `/wish/` keeps older Valentine links working |
+| `components/SiteHeader.tsx`, `SiteFooter.tsx` | The top and bottom of every page. The menu is in `lib/nav.ts` |
 | `components/Maker.tsx` | The form and its live preview |
 | `components/Card.tsx` | The card: name, message, buttons |
 | `components/SceneView.tsx` | Shows a 3D design, or its picture where 3D is not available |
-| `occasions/valentine.ts` | All Valentine words (English, Sinhala, Tamil), message ideas, colours and designs |
+| `occasions/` | One file for each occasion: words (English, Sinhala, Tamil), message ideas, colours and designs |
 | `scenes/` | One file for each 3D design, plus `stage.js` and `kit.js`, which they share |
 | `lib/motion.ts`, `app/motion.css` | The five text animations |
 | `lib/wish.ts` | Turns a wish into a link and back |
@@ -39,13 +42,52 @@ On any other host:
 
 Links made on `localhost` open only on that computer.
 
-## Add another occasion later
+## Invitations, wedding websites and accounts
 
-1. Copy `occasions/valentine.ts`, for example to `occasions/wedding.ts`, and change the words and colours.
-2. Add it to the list in `occasions/index.ts`.
-3. For a new 3D design, add a file in `scenes/`, list it in `scenes/index.ts` and in the occasion's `designs`, and add its two pictures to `public/images/`.
+| Path | What it is |
+| --- | --- |
+| `app/(maker)/invitations/`, `app/(maker)/wedding-website/` | The two forms |
+| `app/(maker)/account/` | Sign in, my invitations, guest replies |
+| `app/(guest)/invite/` | The page guests open, as `/i/<name>/` |
+| `components/invite/` | The forms, the guest page and the account page |
+| `lib/invite.ts` | What an invitation holds, its colours and event types |
+| `lib/invite-words.ts` | Every word guests see (English, Sinhala, Tamil) |
+| `worker/` | The server part. It runs on Cloudflare and keeps accounts, invitations and replies in a D1 database, and photos in KV |
+| `vercel.json` | Sends `/api/` and `/i/` on this site to the Cloudflare Worker |
 
-The form always makes the first occasion in the list, so a second one also needs a way to choose between them. Page titles in the two `layout.tsx` files still say Valentine.
+### Run it on this computer
+
+```
+npm install --prefix worker
+npm run dev:api
+```
+
+Leave that open, and run `npm run dev` in a second terminal. The database on this computer is separate from the real one.
+
+### The server part online
+
+The Worker `wishes-api` runs at https://wishes-api.jesrilanka.workers.dev. Its database is `wishes-db`. It creates its tables by itself, and there are no passwords or keys to set.
+
+After a change in `worker/` or `lib/invite.ts`, put it online with `npm --prefix worker run deploy`. The first time, `npm --prefix worker exec wrangler login` asks you to sign in to Cloudflare.
+
+If the site moves to another address, change `SITE_URL` in `worker/wrangler.jsonc` and deploy the Worker again. If the Worker's address changes, change both lines of `vercel.json`.
+
+### When someone forgets their password
+
+The site cannot send emails yet, so make them a link. In Cloudflare open the `wishes-db` database, then Console, and run this with their email:
+
+```
+UPDATE users SET reset_code = lower(hex(randomblob(16))), reset_until = unixepoch() + 86400 WHERE email = 'name@example.com' RETURNING reset_code;
+```
+
+Send them `https://your-site/account/?reset=` followed by the code. It works once, for one day. Make sure the request really comes from the owner of that email first.
+
+## Add another occasion
+
+1. Copy `occasions/birthday.ts`, for example to `occasions/new-year.ts`, and change the words, colours and designs.
+2. Add it to the list in `occasions/index.ts`. The menu, home page and its own pages follow from that.
+3. Add `public/images/share-<occasion>.jpg` (1200 x 630), the picture WhatsApp shows with the link.
+4. For a new 3D design, add a file in `scenes/`, list it in `scenes/index.ts` and in the occasion's `designs`, and add `<design>.webp` (640 x 640, clear background) and `<design>-small.webp` (400 x 320) to `public/images/`.
 
 ## Fonts
 

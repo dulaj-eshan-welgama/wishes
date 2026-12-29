@@ -17,9 +17,9 @@ export function encode(occasion: string, wish: Wish) {
 }
 
 // wish is null when the link holds none or is damaged.
-export function decode(hash: string): { occasion: string; wish: Wish | null; damaged?: boolean } {
+export function decode(hash: string, fallback = firstOccasion): { occasion: string; wish: Wish | null; damaged?: boolean } {
   const [id, data] = hash.replace(/^#/, '').split('/');
-  const occasion = Object.keys(occasions).includes(id) ? id : firstOccasion;
+  const occasion = Object.keys(occasions).includes(id) ? id : fallback;
   if (!data) return { occasion, wish: null };
   try {
     const bin = atob(data.replace(/-/g, '+').replace(/_/g, '/'));
@@ -33,8 +33,9 @@ export function decode(hash: string): { occasion: string; wish: Wish | null; dam
 }
 
 export function linkFor(occasion: string, wish: Wish) {
-  const base = siteUrl ? siteUrl + '/' : location.href.split(/[?#]/)[0].replace(/[^/]*$/, '');
-  return base + 'wish/#' + encode(occasion, wish);
+  // The form is at /make/<occasion>/, two folders below the site's own address.
+  const base = siteUrl ? siteUrl + '/' : new URL('../../', location.href).href;
+  return `${base}wish/${occasion}/#${encode(occasion, wish)}`;
 }
 
 // The key if the list has it, otherwise the first one. Links can hold anything, so this checks own keys only.

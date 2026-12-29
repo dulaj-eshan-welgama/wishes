@@ -1,0 +1,11 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "wishes-api",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-28",
+  // The address people see. The Worker reads the invitation page from here.
+  "vars": { "SITE_URL": "https://wishes-tawny-sigma.vercel.app" },
+  "d1_databases": [{ "binding": "DB", "database_name": "wishes-db", "database_id": "f2b10ee6-2edf-458d-9b7d-a48b79ff2c1c" }],
+  "kv_namespaces": [{ "binding": "PHOTOS", "id": "2f0d4ddeee4c4e5582e9fe98ae7a426d" }],
+  "observability": { "enabled": true, "traces": { "enabled": true, "head_sampling_rate": 0.05 } }
+}

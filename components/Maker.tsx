@@ -4,32 +4,30 @@ import { useCallback, useEffect, useRef, useState, type CSSProperties, type Mous
 import { motionOf, motions, timeWords } from '@/lib/motion';
 import { maxMessage, siteUrl } from '@/lib/site';
 import { known, linkFor, whatsapp } from '@/lib/wish';
-import { firstOccasion as occasion, occasions } from '@/occasions';
-import type { Wish } from '@/occasions/types';
+import { occasions } from '@/occasions';
+import type { Occasion, Wish } from '@/occasions/types';
 import { Picks } from './Picks';
 import { Words } from './Words';
 
 type Draft = Wish & { note?: string | null; noteLang?: string };
 type Status = { text: string; undo?: Partial<Draft>; link?: string } | null;
 
-const kind = occasions[occasion], KEY = 'wishes-draft-' + occasion;
 // What to say under a box that is still empty when someone tries to send.
-const ASK = { to: 'Add their name to send this.', from: 'Add your name to send this.', message: 'Write a message to send this.' };
+const ASK = { to: 'Add a name here to send this.', from: 'Add your name to send this.', message: 'Write a message to send this.' };
 type Required = keyof typeof ASK;
-const languages = Object.entries(kind.words).map(([id, w]) => ({ id, label: w.label }));
-const starterName = (text: string) => {
+const starterName = (kind: Occasion, text: string) => {
   for (const w of Object.values(kind.words)) for (const [name, t] of Object.entries(w.starters)) if (t === text) return name;
 };
 const Plane = () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z" /></svg>;
 
 // What goes on the card and into its link.
-const cardOf = (d: Draft): Wish => ({
+const cardOf = (kind: Occasion, d: Draft): Wish => ({
   to: d.to.trim() || kind.sample.to, from: d.from.trim() || kind.sample.from,
   message: d.message, lang: d.lang, theme: d.theme, design: d.design, motion: d.motion
 });
 
 // On a slow phone people can fill in the form before its code has arrived. Reads what they entered.
-function readEarly(): Partial<Draft> {
+function readEarly(kind: Occasion): Partial<Draft> {
   if (typeof document === 'undefined') return {};
   const early: Partial<Draft> = {};
   for (const k of ['to', 'from', 'message', 'note'] as const) {
@@ -45,10 +43,12 @@ function readEarly(): Partial<Draft> {
 }
 
 // The form that makes a wish. Designs, languages, colours and message ideas come from the occasion file.
-export function Maker() {
+export function Maker({ occasion }: { occasion: string }) {
+  const kind = occasions[occasion], KEY = 'wishes-draft-' + occasion;
+  const languages = Object.entries(kind.words).map(([id, w]) => ({ id, label: w.label }));
   // The names start empty, so nobody sends the sample names by mistake. The preview shows the sample until then.
   const [wish, setWish] = useState<Draft>({ ...kind.sample, to: '', from: '' });
-  const [early] = useState(readEarly);
+  const [early] = useState(() => readEarly(kind));
   const [opened, setOpened] = useState(true);
   const [ready, setReady] = useState(0);          // goes up when the preview has loaded
   const [full, setFull] = useState(false);
@@ -62,20 +62,26 @@ export function Maker() {
   const show = (open: boolean) => { setOpened(open); post({ open }); };
 
   useEffect(() => {
-    let saved = {};
+    let saved: Partial<Draft> = {};
     try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch { /* storage is off: start fresh */ }
-    setWish(w => ({ ...w, ...saved, ...early }));
+    // The design chosen on the page before arrives after the # sign. It wins over the draft once, not on a reload.
+    const design = location.hash.slice(1), chosen: Partial<Draft> = {};
+    if (Object.keys(kind.designs).includes(design)) {
+      if (saved.design !== design) Object.assign(chosen, { design, theme: kind.designs[design].theme });
+      history.replaceState(null, '', location.pathname + location.search);
+    }
+    setWish(w => ({ ...w, ...saved, ...chosen, ...early }));
     const listen = (e: globalThis.MessageEvent) => {
       if (e.source === frame.current?.contentWindow && e.data?.app === 'wishes' && e.data.ready) setReady(n => n + 1);
     };
     addEventListener('message', listen);
     // The preview may have loaded before this page was ready to listen.
-    if (frame.current) frame.current.src = 'wish/#' + occasion;
+    if (frame.current) frame.current.src = `../../wish/${occasion}/#${occasion}`;
     return () => removeEventListener('message', listen);
-  }, [early]);
+  }, [early, occasion, KEY, kind]);
 
-  const cardKey = JSON.stringify(cardOf(wish));
-  useEffect(() => { setLink(linkFor(occasion, JSON.parse(cardKey))); post({ wish: JSON.parse(cardKey) }); }, [cardKey, ready, post]);
+  const cardKey = JSON.stringify(cardOf(kind, wish));
+  useEffect(() => { setLink(linkFor(occasion, JSON.parse(cardKey))); post({ wish: JSON.parse(cardKey) }); }, [cardKey, ready, post, occasion]);
   useEffect(() => { if (ready) { setOpened(true); post({ open: true }); } }, [ready, post]);
 
   function change(part: Partial<Draft>, next: Status = null) {
@@ -86,7 +92,7 @@ export function Maker() {
   // Changes the card and plays its opening again with the change in place.
   const changeAndPlay = (part: Partial<Draft>, open = true, next: Status = null) => {
     change(part, next);
-    post({ wish: cardOf({ ...wish, ...part }) });
+    post({ wish: cardOf(kind, { ...wish, ...part }) });
     show(open);
   };
 
@@ -97,12 +103,12 @@ export function Maker() {
   const sendHref = whatsapp((note.trim() + '\n' + link).trim());
 
   function pickLanguage(lang: string) {
-    const name = starterName(wish.message);     // an untouched message idea changes language too
+    const name = starterName(kind, wish.message);     // an untouched message idea changes language too
     change(name ? { lang, message: kind.words[lang].starters[name] } : { lang });
   }
   function pickStarter(name: string) {
     const old = wish.message, text = kind.words[known(kind.words, wish.lang)].starters[name];
-    const replaced = old.trim() && !starterName(old);
+    const replaced = old.trim() && !starterName(kind, old);
     changeAndPlay({ message: text }, true, replaced ? { text: 'Your message was replaced.', undo: { message: old } } : null);
   }
 
@@ -147,6 +153,10 @@ export function Maker() {
 
   return <>
     <main className="wrap" id="make">
+      <div className="top">
+        <a href={`/wishes/${occasion}/`}>{kind.title}</a>
+        <h1>Make a {kind.thing}</h1>
+      </div>
       <fieldset className="step">
         <legend><span className="num">1</span>Choose a design</legend>
         <Picks name="design" className="" value={known(kind.designs, wish.design)} label="Design"
@@ -163,7 +173,7 @@ export function Maker() {
             <button id="replay" type="button" onClick={() => show(!opened)}>{opened ? 'Close it' : 'Open it'}</button>
             <button id="full" type="button" onClick={() => setFull(!full)}>{full ? 'Back to editing' : 'Full screen'}</button>
           </div>
-          <div id="stage"><iframe id="preview" ref={frame} title="Preview of your Valentine" /></div>
+          <div id="stage"><iframe id="preview" ref={frame} title={'Preview of your ' + kind.thing} /></div>
         </div>
       </section>
 
@@ -171,7 +181,7 @@ export function Maker() {
         <section className="step">
           <h2><span className="num">2</span>Write your message</h2>
           <div className="two">
-            <div className="field"><label htmlFor="to">Their name</label>
+            <div className="field"><label htmlFor="to">{kind.toLabel || 'Their name'}</label>
               <input type="text" id="to" maxLength={40} autoComplete="off" placeholder={'e.g. ' + kind.sample.to} value={wish.to}
                 onChange={e => { if (opened) changeAndPlay({ to: e.target.value }, false); else change({ to: e.target.value }); }} {...invalid('to')} />{error('to')}</div>
             <div className="field"><label htmlFor="from">Your name</label>

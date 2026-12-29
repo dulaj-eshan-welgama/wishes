@@ -1,0 +1,16 @@
+import { account, inviteLinks, wishLinks } from '@/lib/nav';
+
+// The top of every page except the cards themselves.
+export function SiteHeader() {
+  return (
+    <header className="site-header">
+      <div className="wrap">
+        <a className="logo" href="/"><img src="/images/icon.svg" alt="" width={34} height={34} />Wishes</a>
+        <nav aria-label="Main">
+          {[...wishLinks, ...inviteLinks].map(l => <a key={l.href} href={l.href}>{l.label}</a>)}
+        </nav>
+        {account && <a className="btn small" href={account.href}>{account.label}</a>}
+      </div>
+    </header>
+  );
+}

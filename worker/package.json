@@ -1,0 +1,17 @@
+{
+  "name": "wishes-api",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --port 8787 --var SITE_URL:http://localhost:3000",
+    "deploy": "wrangler deploy",
+    "test": "node test.mjs",
+    "types": "wrangler types",
+    "typecheck": "wrangler types && tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "^7.1.2",
+    "wrangler": "^4.177.0"
+  }
+}

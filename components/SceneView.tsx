@@ -41,7 +41,7 @@ export function SceneView({ design, theme, open, children }: { design: string; t
     <div ref={host} className="host" />
     <div ref={slot} id="slot">
       {/* No 3D on this device: show a picture of the same design. */}
-      {failed === design && <img src={`../images/${design}.webp`} alt="" />}
+      {failed === design && <img src={`/images/${design}.webp`} alt="" />}
       {children}
     </div>
   </>;

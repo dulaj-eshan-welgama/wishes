@@ -2,6 +2,8 @@ import type { Occasion } from './types';
 
 // Everything that belongs to the Valentine occasion: words, colours and 3D designs.
 export const valentine: Occasion = {
+  label: 'Valentine', title: 'Valentine wishes', thing: 'Valentine', cover: 'flower-heart',
+  line: 'Six designs for the person you love, or the one you have been meaning to tell.',
   // 3D designs. Each name is listed in scenes/index.ts. The first is used when a link names none.
   // theme is the colour picked with it; caption puts the greeting in the middle of the design.
   designs: {

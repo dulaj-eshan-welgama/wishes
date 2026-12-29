@@ -10,5 +10,14 @@ export const scenes: Record<string, () => Promise<{ default: StartScene }>> = {
   'heart-ring': () => import('./heart-ring'),
   'gift-box': () => import('./gift-box'),
   couple: () => import('./couple'),
-  'popup-card': () => import('./popup-card')
+  'popup-card': () => import('./popup-card'),
+  'birthday-cake': () => import('./birthday-cake'),
+  'party-balloons': () => import('./party-balloons'),
+  'birthday-gift': () => import('./birthday-gift'),
+  'graduation-caps': () => import('./graduation-caps'),
+  diploma: () => import('./diploma'),
+  'graduation-owl': () => import('./graduation-owl'),
+  'wedding-rings': () => import('./wedding-rings'),
+  'wedding-cake': () => import('./wedding-cake'),
+  'wedding-lamp': () => import('./wedding-lamp')
 };

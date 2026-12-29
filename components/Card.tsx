@@ -9,9 +9,8 @@ import { Words } from './Words';
 
 type Shown = { occasion: string; card: Wish; damaged?: boolean };
 
-// The page a recipient opens. It knows nothing about Valentine's Day:
-// the words, colours and designs all come from the occasion named in the link.
-export function Card() {
+// The page a recipient opens. It knows nothing about any one occasion: the words, colours and designs all come from the occasion named in the link.
+export function Card({ occasion: fallback }: { occasion: string }) {
   const [shown, setShown] = useState<Shown | null>(null);
   const [embedded, setEmbedded] = useState(false);
   const [open, setOpen] = useState(false);
@@ -23,7 +22,7 @@ export function Card() {
   // The wish is in the link, which only the browser can read.
   useEffect(() => {
     const read = () => {
-      const { occasion, wish, damaged } = decode(location.hash);
+      const { occasion, wish, damaged } = decode(location.hash, fallback);
       current.current = { ...occasions[occasion].sample, ...wish };
       setShown({ occasion, damaged, card: current.current });
       setOpen(false); setPlaying(true); setRound(n => n + 1);
@@ -31,7 +30,7 @@ export function Card() {
     read();
     addEventListener('hashchange', read);
     return () => removeEventListener('hashchange', read);
-  }, []);
+  }, [fallback]);
 
   // The form shows this page as its live preview and sends changes here.
   useEffect(() => {
@@ -79,11 +78,15 @@ export function Card() {
   useEffect(() => {
     if (!theme) return;
     document.documentElement.lang = lang;
+    document.documentElement.style.background = theme.bg;
     document.querySelector('meta[name=theme-color]')?.setAttribute('content', theme.bg);
   }, [lang, theme]);
 
   // Shown straight from the server while the rest downloads.
-  if (!shown || !card || !kind || !theme) return <div className="wait" role="status" aria-label="Opening"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 15 2 11.5 2 8a5 5 0 0 1 10-1.5A5 5 0 0 1 22 8c0 3.5-3 7-10 13z" /></svg></div>;
+  if (!shown || !card || !kind || !theme) {
+    const first = occasions[fallback], start = first.themes[first.sample.theme];
+    return <div className="wait" role="status" aria-label="Opening" style={{ background: start.bg, color: start.ink }}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 15 2 11.5 2 8a5 5 0 0 1 10-1.5A5 5 0 0 1 22 8c0 3.5-3 7-10 13z" /></svg></div>;
+  }
   const words = kind.words[lang], fill = (text: string) => text.replace(/\{(to|from)\}/g, (_, k: 'to' | 'from') => card[k]);
   const design = known(kind.designs, card.design);
   const anim = { className: playing ? 'play' : undefined, 'data-motion': motion };
@@ -116,7 +119,7 @@ export function Card() {
             <p className="sign" data-part="sign"><Words>{fill(words.sign)}</Words></p>
             <div id="actions" data-part="actions">
               <a id="reply" className="btn" href={whatsapp(fill(words.replyText))} target="_blank" rel="noopener">{words.reply}</a>
-              {!embedded && <a id="make" className="more" href="../">{words.make}</a>}
+              {!embedded && <a id="make" className="more" href={`/wishes/${shown.occasion}/`}>{words.make}</a>}
             </div>
           </section>
         )}

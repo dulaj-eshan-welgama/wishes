@@ -13,6 +13,12 @@ export type Wish = {
   lang: string; theme: string; design: string; motion: string;
 };
 export type Occasion = {
+  label: string;                 // in the menu: "Birthday"
+  title: string; line: string;   // heading and sentence on the occasion's own page
+  thing: string;                 // "Make a ...", "Someone sent you a ..."
+  cover: string;                 // the design shown for the whole occasion
+  toLabel?: string;              // the first name box, when it is not "Their name"
+
   designs: Record<string, Design>;
   sample: Wish;
   words: Record<string, Words>;
