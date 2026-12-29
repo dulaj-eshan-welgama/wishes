@@ -127,3 +127,32 @@ footer{padding-top:48px;text-align:center}
   .backdrop{background:radial-gradient(circle at 32% 48%,var(--glow),var(--bg) 60%)}
 }
 @media (prefers-reduced-motion:reduce){.wait i{animation:none}}
+
+/* Wedding websites with a drawn cover */
+.site{position:relative;background:var(--bg)}
+.site .backdrop{background:var(--bg)}
+.site .cover{gap:20px;grid-template-rows:auto minmax(0,1fr);align-items:end;padding:40px 0 0}
+.site .cover-text{order:-1;padding:0 24px}
+.site .cover .btn{margin-top:24px}
+.letters-script h1{margin-top:14px;line-height:1.5}
+.letters-script h1 small{margin:6px 0 10px}
+.site .countdown{margin-top:4px}
+.scene{display:block;width:min(100%,520px);height:auto;max-height:62vh;margin:0 auto;object-fit:contain;object-position:bottom}
+.site .words::before,.site .programme::before,.line-art{content:"";display:block;width:min(100%,300px);aspect-ratio:5;margin:0 auto 32px;background:var(--line-art) center/contain no-repeat}
+.site .words{padding-top:72px}
+.site .details h2,.site .story p,.site .reply>p{text-align:center}
+@media (min-width:760px) and (min-aspect-ratio:1/1){
+  .site .cover{grid-template:minmax(0,1fr)/minmax(0,1fr) minmax(0,1.05fr);gap:2vw;padding:0 4vw 0 7vw}
+  .site .cover-text{align-self:center;padding:24px 0}
+  .scene{align-self:end;width:100%;height:calc(100vh - 32px);max-height:none}
+  .site .cover h1{font-size:clamp(46px,5.4vw,84px)}
+  .site.letters-script .cover h1{font-size:clamp(48px,5.8vw,86px);line-height:1.4}
+}
+@media (min-width:1000px){
+  .flower-arch::before{content:"";position:absolute;inset:0 auto 0 0;width:130px;background:url(/images/flower-arch-edge.svg) 0 0/130px repeat-y;pointer-events:none}
+  .flower-arch .cover{padding-left:170px}
+  .flower-arch .details{padding-left:130px}
+}
+/* These two couples are drawn to the waist, so on an invitation card they fade out at the bottom. */
+.art img{object-position:bottom}
+.art img:is([src*=orange-bouquet],[src*=kandyan-couple]){-webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent)}

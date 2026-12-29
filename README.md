@@ -26,6 +26,8 @@ Open http://localhost:3000. To try it on a phone on the same Wi-Fi, open the "Ne
 | `components/Card.tsx` | The card: name, message, buttons |
 | `components/SceneView.tsx` | Shows a 3D design, or its picture where 3D is not available |
 | `occasions/` | One file for each occasion: words (English, Sinhala, Tamil), message ideas, colours and designs |
+| `components/DesignView.tsx`, `lib/art.ts` | Shows a 3D design or a 2D one in its envelope. `lib/art.ts` lists the 2D designs |
+| `art/` | Draws the 2D pictures into `public/images/`. Run `npm run art` after a change |
 | `scenes/` | One file for each 3D design, plus `stage.js` and `kit.js`, which they share |
 | `lib/motion.ts`, `app/motion.css` | The five text animations |
 | `lib/wish.ts` | Turns a wish into a link and back |
@@ -49,7 +51,7 @@ Links made on `localhost` open only on that computer.
 | `app/(maker)/invitations/`, `app/(maker)/wedding-website/` | The two forms |
 | `app/(maker)/account/` | Sign in, my invitations, guest replies |
 | `app/(guest)/invite/` | The page guests open, as `/i/<name>/` |
-| `components/invite/` | The forms, the guest page and the account page |
+| `components/invite/` | The forms, the guest page and the account page. Wedding websites use the 2D designs. Older ones made with a 3D design still show it |
 | `lib/invite.ts` | What an invitation holds, its colours and event types |
 | `lib/invite-words.ts` | Every word guests see (English, Sinhala, Tamil) |
 | `worker/` | The server part. It runs on Cloudflare and keeps accounts, invitations and replies in a D1 database, and photos in KV |

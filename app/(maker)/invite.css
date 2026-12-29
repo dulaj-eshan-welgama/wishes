@@ -75,3 +75,5 @@ dialog::backdrop{background:rgba(15,29,54,.55)}
   .guests li{grid-template-columns:minmax(0,1fr) 190px 236px;align-items:center}
   .acts{justify-content:flex-end}
 }
+/* A drawn wedding website is shown smaller, so its picture fits in the preview. */
+@media (min-width:900px){#stage.small iframe{width:166.67%;height:166.67%;transform:scale(.6);transform-origin:0 0}}
