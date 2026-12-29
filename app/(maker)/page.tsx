@@ -22,7 +22,7 @@ export default function Page() {
         <div>
           <h1>Send a 3D wish on WhatsApp</h1>
           <p>Choose a design, write your message and send the link. It opens on their phone, with no app to install.</p>
-          <a className="btn gold" href="#occasions">Make a wish</a>
+          <a className="btn" href="#occasions">Make a wish</a>
         </div>
         <div className="group" aria-hidden="true">
           <Image src="/images/birthday-gift.webp" alt="" width={640} height={640} preload />

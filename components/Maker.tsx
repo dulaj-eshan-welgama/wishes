@@ -223,7 +223,7 @@ export function Maker({ occasion }: { occasion: string }) {
             <div className="under"><span>They see this in the chat. The link is added below it.</span></div>
           </div>
           <div className="send">
-            <a id="whatsapp" className="btn whatsapp" data-send href={sendHref} onClick={send} target="_blank" rel="noopener"><Plane />Send on WhatsApp</a>
+            <a id="whatsapp" className="btn" data-send href={sendHref} onClick={send} target="_blank" rel="noopener"><Plane />Send on WhatsApp</a>
             <button id="copy" className="btn line" type="button" onClick={copy}>Copy link</button>
           </div>
           <div id="status" role="status">{status && <>
@@ -238,7 +238,7 @@ export function Maker({ occasion }: { occasion: string }) {
 
     <div className="bar">
       <button id="see" className="btn line" type="button" onClick={() => { setFull(true); show(true); }}>Preview</button>
-      <a className="btn whatsapp" data-send href={sendHref} onClick={send} target="_blank" rel="noopener">Send on WhatsApp</a>
+      <a className="btn" data-send href={sendHref} onClick={send} target="_blank" rel="noopener">Send on WhatsApp</a>
     </div>
   </>;
 }

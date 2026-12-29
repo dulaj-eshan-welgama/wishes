@@ -91,4 +91,4 @@ Send them `https://your-site/account/?reset=` followed by the code. It works onc
 
 ## Fonts
 
-Poppins, Noto Sans Sinhala and Noto Sans Tamil, all under the SIL Open Font License (see `app/fonts/`).
+Inter (text and buttons), Plus Jakarta Sans (headings), Sacramento (names on cards), Abhaya Libre (invitations), Noto Sans Sinhala and Noto Sans Tamil, all under the SIL Open Font License (see `app/fonts/`).

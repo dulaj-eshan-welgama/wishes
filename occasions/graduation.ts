@@ -48,9 +48,9 @@ export const graduation: Occasion = {
     }
   },
   themes: {
-    green: { label: 'Green', bg: '#1f5c4d', glow: '#2f7a67', ink: '#fdf4dd', button: '#f4bd3c', buttonInk: '#1f2438', petal: '#fffaf2', core: '#ffb914', blush: '#ffd6b0', shade: '#5f9a88', inner: '#0f352c' },
-    burgundy: { label: 'Burgundy', bg: '#6e1c33', glow: '#8f2d47', ink: '#fff0dc', button: '#f4bd3c', buttonInk: '#3d0a1a', petal: '#fffaf2', core: '#ffb914', blush: '#ffb3b0', shade: '#b0566b', inner: '#3d0a1a' },
-    blue: { label: 'Blue', bg: '#2c5a9e', glow: '#3b6cb4', ink: '#ffffff', button: '#ffd04a', buttonInk: '#172a4c', petal: '#ffffff', core: '#ffb914', blush: '#ffc9c0', shade: '#6d93cb', inner: '#15305c' },
+    green: { label: 'Green', bg: '#1f5c4d', glow: '#2f7a67', ink: '#fdf4dd', button: '#d99b26', buttonInk: '#1f2438', petal: '#fffaf2', core: '#ffb914', blush: '#ffd6b0', shade: '#5f9a88', inner: '#0f352c' },
+    burgundy: { label: 'Burgundy', bg: '#6e1c33', glow: '#8f2d47', ink: '#fff0dc', button: '#d99b26', buttonInk: '#3d0a1a', petal: '#fffaf2', core: '#ffb914', blush: '#ffb3b0', shade: '#b0566b', inner: '#3d0a1a' },
+    blue: { label: 'Blue', bg: '#2c5a9e', glow: '#3b6cb4', ink: '#ffffff', button: '#d99b26', buttonInk: '#172a4c', petal: '#ffffff', core: '#ffb914', blush: '#ffc9c0', shade: '#6d93cb', inner: '#15305c' },
     cream: { label: 'Cream', bg: '#f1dfba', glow: '#fbf0d8', ink: '#3a2410', button: '#7c1f35', buttonInk: '#fff5e6', petal: '#ffffff', core: '#f5a01c', blush: '#f7c3a4', shade: '#c0a06a', inner: '#6b4a1e' }
   }
 };

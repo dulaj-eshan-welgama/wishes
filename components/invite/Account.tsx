@@ -130,7 +130,7 @@ function Replies({ id, fresh }: { id: string; fresh: boolean }) {
         <h2>{fresh ? 'It is online. Send the link to your guests.' : 'Send it'}</h2>
         <p className="address">{link}</p>
         <div className="row">
-          <a className="btn whatsapp" href={whatsapp(text())} target="_blank" rel="noopener">Send on WhatsApp</a>
+          <a className="btn" href={whatsapp(text())} target="_blank" rel="noopener">Send on WhatsApp</a>
           <button type="button" className="btn line" onClick={() => copy(link, 'Link copied.')}>Copy link</button>
         </div>
         <p role="status">{said}</p>

@@ -48,8 +48,8 @@ export const birthday: Occasion = {
     }
   },
   themes: {
-    sky: { label: 'Sky blue', bg: '#7cc4ea', glow: '#a5daf5', ink: '#0c2c49', button: '#c81f45', buttonInk: '#ffffff', petal: '#ffffff', core: '#ffb914', blush: '#ffb1c1', shade: '#5b93b5', inner: '#1d4a6b' },
-    sunny: { label: 'Yellow', bg: '#ffd257', glow: '#ffe28c', ink: '#452705', button: '#c22038', buttonInk: '#ffffff', petal: '#ffffff', core: '#ff9a1f', blush: '#ffb59a', shade: '#c98f2b', inner: '#6b4207' },
+    sky: { label: 'Sky blue', bg: '#7cc4ea', glow: '#a5daf5', ink: '#0c2c49', button: '#b5122f', buttonInk: '#ffffff', petal: '#ffffff', core: '#ffb914', blush: '#ffb1c1', shade: '#5b93b5', inner: '#1d4a6b' },
+    sunny: { label: 'Yellow', bg: '#ffd257', glow: '#ffe28c', ink: '#452705', button: '#b5122f', buttonInk: '#ffffff', petal: '#ffffff', core: '#ff9a1f', blush: '#ffb59a', shade: '#c98f2b', inner: '#6b4207' },
     mint: { label: 'Mint', bg: '#a4dcc3', glow: '#c4ecd9', ink: '#0b3629', button: '#0e6249', buttonInk: '#ffffff', petal: '#ffffff', core: '#ffb914', blush: '#ffc4c4', shade: '#6aa58c', inner: '#1b5241' },
     coral: { label: 'Coral', bg: '#ff917c', glow: '#ffb29c', ink: '#430b16', button: '#7d1230', buttonInk: '#fff1ec', petal: '#fff6f0', core: '#ffb914', blush: '#ffa9a0', shade: '#c45a52', inner: '#7c1d2c' }
   }

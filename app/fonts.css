@@ -1,7 +1,17 @@
-/* Each file downloads only when the page shows letters from its range. */
-@font-face{font-family:Poppins;src:url(./fonts/poppins-400.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0-FF,U+2000-200B,U+200E-206F,U+20AC}
-@font-face{font-family:Poppins;src:url(./fonts/poppins-600.woff2) format("woff2");font-weight:600;font-display:swap;unicode-range:U+0-FF,U+2000-200B,U+200E-206F,U+20AC}
-@font-face{font-family:Poppins;src:url(./fonts/poppins-700.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+0-FF,U+2000-200B,U+200E-206F,U+20AC}
+/* Each file downloads only when the page shows letters from its range.
+   Inter: text and buttons. Plus Jakarta Sans: headings. Sacramento: names on cards and very short phrases, never text or buttons.
+   None of the three has Sinhala or Tamil letters, so those come from Noto. */
+@font-face{font-family:Inter;src:url(./fonts/inter.woff2) format("woff2");font-weight:400 600;font-display:swap;unicode-range:U+0-FF,U+2000-200B,U+200E-206F,U+20AC}
+@font-face{font-family:Jakarta;src:url(./fonts/plus-jakarta-sans.woff2) format("woff2");font-weight:600 700;font-display:swap;unicode-range:U+0-FF,U+2000-200B,U+200E-206F,U+20AC}
+/* Sacramento is drawn small. This makes it match the size of Sinhala and Tamil names in the same place. */
+@font-face{font-family:Sacramento;src:url(./fonts/sacramento.woff2) format("woff2");font-weight:400;font-display:swap;size-adjust:145%;unicode-range:U+0-FF,U+2000-200B,U+200E-206F,U+20AC}
 @font-face{font-family:SinhalaSans;src:url(./fonts/noto-sinhala.woff2) format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+0D80-0DFF,U+200C-200D,U+25CC}
 @font-face{font-family:TamilSans;src:url(./fonts/noto-tamil.woff2) format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+0B80-0BFF,U+25CC}
-:root{--font:Poppins,SinhalaSans,TamilSans,system-ui,sans-serif}
+:root{
+  --font:Inter,SinhalaSans,TamilSans,system-ui,sans-serif;
+  --head:Jakarta,SinhalaSans,TamilSans,system-ui,sans-serif;
+  --script:Sacramento,SinhalaSans,TamilSans,cursive;
+  /* The site's colours. Card and invitation backgrounds are in occasions/ and lib/invite.ts. */
+  --red:#b5122f;--red-dark:#940d25;--navy:#0f1d36;--page:#f8f9fb;--card:#fff;
+  --text:#2a3447;--soft:#64748b;--line:#e2e8f0;--tint:#fdf2f4;--gold:#d99b26
+}
