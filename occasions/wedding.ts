@@ -15,7 +15,7 @@ export const wedding: Occasion = {
     'heart-ring': { label: 'Heart ring', theme: 'ivory', caption: true }
   },
   sample: {
-    to: 'Nethmi & Kasun', from: 'The Perera family', lang: 'en', theme: 'maroon', design: 'wedding-rings', motion: 'glide',
+    to: 'Nethmi & Kasun', from: 'The Perera family', lang: 'en', theme: 'maroon', design: 'wedding-rings', motion: 'fade',
     message: 'Congratulations on your wedding day. May your home always be full of laughter, good food and people who love you.'
   },
   words: {

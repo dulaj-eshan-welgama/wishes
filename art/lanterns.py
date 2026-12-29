@@ -4,7 +4,7 @@ import os
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 from scipy.ndimage import gaussian_filter, map_coordinates, zoom
-from lettering import F, FROM, fetch
+from fonts import load
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, '../public/art/')
@@ -115,7 +115,7 @@ def lantern(seed, size, tall, wide_top, square, tilt, roll, year=False, S=2):
 
 if __name__ == '__main__':
     import sys
-    FROM["Kalam-Bold"] = "ofl/kalam/Kalam-Bold.ttf"; fetch("Kalam-Bold"); font = F + "Kalam-Bold.ttf"
+    font = load("kalam/Kalam-Bold.ttf")
     for i, a in enumerate(((3, 200, 1.35, 1.02, .035, .42, .05), (8, 200, 1.5, .98, .05, .16, -.10), (12, 200, 1.25, 1.06, .02, .62, .16), (21, 200, 1.42, 1.0, .06, .3, -.03)), 1):
         lantern(*a).save(f'{OUT}lantern-{i}.webp', quality=80)
     lantern(5, 620, 1.28, 1.12, .025, .27, .04, year=font).save(f'{OUT}lantern-year.webp', quality=82)

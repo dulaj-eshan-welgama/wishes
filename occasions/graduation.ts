@@ -11,7 +11,7 @@ export const graduation: Occasion = {
     ...graduationArt
   },
   sample: {
-    to: 'Sanduni', from: 'Amma', lang: 'en', theme: 'green', design: 'graduation-caps', motion: 'slide',
+    to: 'Sanduni', from: 'Amma', lang: 'en', theme: 'green', design: 'graduation-caps', motion: 'rise',
     message: 'You did it! Every late night and early bus was worth it. We are so proud of you. Congratulations, graduate.'
   },
   words: {

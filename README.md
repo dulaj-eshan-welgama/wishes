@@ -29,7 +29,8 @@ Open http://localhost:3000. To try it on a phone on the same Wi-Fi, open the "Ne
 | `components/DesignView.tsx`, `lib/art.ts` | Shows a 3D design or a 2D one in its envelope. `lib/art.ts` lists the 2D designs |
 | `art/` | Draws the 2D pictures. `npm run art` makes the cut-out pictures in `public/images/`. `python3 art/cards.py` makes the wish cards in `public/art/`, with the greeting in three languages. `python3 art/new_year.py` makes the New Year drawings |
 | `scenes/` | One file for each 3D design, plus `stage.js` and `kit.js`, which they share |
-| `lib/motion.ts`, `app/motion.css` | The five text animations |
+| `lib/motion.ts`, `app/motion.css` | The nine text animations. Rise up, Fade in, One by one and From the front move letter by letter. Sinhala, Tamil and joined handwriting move as whole words |
+| `lib/lettering.ts`, `app/(card)/lettering.css` | The font, text style and first animation of every card design |
 | `lib/wish.ts` | Turns a wish into a link and back |
 | `public/images/` | A picture of each design |
 
@@ -93,8 +94,8 @@ The wish form is locked until someone signs in: `components/SignInGate.tsx`, use
 1. Copy `occasions/birthday.ts`, for example to `occasions/new-year.ts`, and change the words, colours and designs.
 2. Add it to the list in `occasions/index.ts`. The menu, home page and its own pages follow from that.
 3. Add `public/images/share-<occasion>.jpg` (1200 x 630), the picture WhatsApp shows with the link.
-4. For a new 2D wish card, draw it in `art/cards.py`, run that file, and list the design in `lib/art.ts`. Design names can have up to 20 letters.
-5. For a new 3D design, add a file in `scenes/`, list it in `scenes/index.ts` and in the occasion's `designs`, and add `<design>.webp` (640 x 640, clear background) and `<design>-small.webp` (400 x 320) to `public/images/`.
+4. For a new 2D wish card, draw it in `art/cards.py`, give it a font and style in `lib/lettering.ts` and `art/fonts.py` (run `python3 art/fonts.py` first, then `art/cards.py`), and list the design in `lib/art.ts`. Design names can have up to 20 letters.
+5. For a new 3D design, add a file in `scenes/`, list it in `scenes/index.ts`, in `lib/lettering.ts` and in the occasion's `designs`, and add `<design>.webp` (640 x 640, clear background) and `<design>-small.webp` (400 x 320) to `public/images/`.
 
 ## New Year wishes
 
@@ -110,4 +111,6 @@ The wish form is locked until someone signs in: `components/SignInGate.tsx`, use
 
 ## Fonts
 
-Inter (text and buttons), Plus Jakarta Sans (headings), Sacramento (names on cards), Abhaya Libre (invitations), Oswald, Marcellus, Josefin Sans and Aref Ruqaa (the New Year designs "Starry night", "Lantern sky" and "Golden mosque"), Noto Sans Sinhala and Noto Sans Tamil, all under the SIL Open Font License (see `app/fonts/`).
+Inter (text and buttons), Plus Jakarta Sans (headings), Sacramento (short phrases on the site), Abhaya Libre (invitations), Oswald, Marcellus, Josefin Sans and Aref Ruqaa (the New Year designs "Starry night", "Lantern sky" and "Golden mosque"), Noto Sans Sinhala and Noto Sans Tamil, all under the SIL Open Font License (see `app/fonts/`).
+
+Each wish card also has a font of its own, in `app/fonts/cards/`. `art/fonts.py` makes those files and `app/card-fonts.css`. A card downloads only the font it uses. Few fonts hold Sinhala or Tamil, so some designs share those.

@@ -11,7 +11,7 @@ export const birthday: Occasion = {
     ...birthdayArt
   },
   sample: {
-    to: 'Dilini', from: 'Ruwan', lang: 'en', theme: 'sky', design: 'birthday-cake', motion: 'bounce',
+    to: 'Dilini', from: 'Ruwan', lang: 'en', theme: 'sky', design: 'birthday-cake', motion: 'rise',
     message: 'Happy birthday! I hope today brings good food, loud laughter and no work at all. Keep a slice of cake for me.'
   },
   words: {

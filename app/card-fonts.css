@@ -1,0 +1,45 @@
+/* Made by art/fonts.py. Each design of a wish has its own font (lib/lettering.ts). A card downloads only the one it uses. */
+@font-face{font-family:"Great Vibes";src:url(./fonts/cards/great-vibes.woff2) format("woff2");font-display:swap;size-adjust:118%;unicode-range:U+20-7E,U+A0-17F,U+2010-2015,U+2018-201E,U+2022,U+2026,U+2032,U+20AC,U+2122}
+@font-face{font-family:"Fredoka";src:url(./fonts/cards/fredoka.woff2) format("woff2");font-display:swap;size-adjust:96%;unicode-range:U+20-7E,U+A0-17F,U+2010-2015,U+2018-201E,U+2022,U+2026,U+2032,U+20AC,U+2122}
+@font-face{font-family:"Parisienne";src:url(./fonts/cards/parisienne.woff2) format("woff2");font-display:swap;size-adjust:112%;unicode-range:U+20-7E,U+A0-17F,U+2010-2015,U+2018-201E,U+2022,U+2026,U+2032,U+20AC,U+2122}
+@font-face{font-family:"Lobster Two";src:url(./fonts/cards/lobster-two.woff2) format("woff2");font-display:swap;size-adjust:108%;unicode-range:U+20-7E,U+A0-17F,U+2010-2015,U+2018-201E,U+2022,U+2026,U+2032,U+20AC,U+2122}
+@font-face{font-family:"Caveat";src:url(./fonts/cards/caveat.woff2) format("woff2");font-display:swap;size-adjust:124%;unicode-range:U+20-7E,U+A0-17F,U+2010-2015,U+2018-201E,U+2022,U+2026,U+2032,U+20AC,U+2122}
+@font-face{font-family:"Cormorant";src:url(./fonts/cards/cormorant.woff2) format("woff2");font-display:swap;size-adjust:116%;unicode-range:U+20-7E,U+A0-17F,U+2010-2015,U+2018-201E,U+2022,U+2026,U+2032,U+20AC,U+2122}
+@font-face{font-family:"Lilita One";src:url(./fonts/cards/lilita-one.woff2) format("woff2");font-display:swap;size-adjust:100%;unicode-range:U+20-7E,U+A0-17F,U+2010-2015,U+2018-201E,U+2022,U+2026,U+2032,U+20AC,U+2122}
+@font-face{font-family:"Bubblegum Sans";src:url(./fonts/cards/bubblegum-sans.woff2) format("woff2");font-display:swap;size-adjust:110%;unicode-range:U+20-7E,U+A0-17F,U+2010-2015,U+2018-201E,U+2022,U+2026,U+2032,U+20AC,U+2122}
+@font-face{font-family:"Boogaloo";src:url(./fonts/cards/boogaloo.woff2) format("woff2");font-display:swap;size-adjust:114%;unicode-range:U+20-7E,U+A0-17F,U+2010-2015,U+2018-201E,U+2022,U+2026,U+2032,U+20AC,U+2122}
+@font-face{font-family:"Alfa Slab One";src:url(./fonts/cards/alfa-slab-one.woff2) format("woff2");font-display:swap;size-adjust:84%;unicode-range:U+20-7E,U+A0-17F,U+2010-2015,U+2018-201E,U+2022,U+2026,U+2032,U+20AC,U+2122}
+@font-face{font-family:"Grenze Gotisch";src:url(./fonts/cards/grenze-gotisch.woff2) format("woff2");font-display:swap;size-adjust:116%;unicode-range:U+20-7E,U+A0-17F,U+2010-2015,U+2018-201E,U+2022,U+2026,U+2032,U+20AC,U+2122}
+@font-face{font-family:"Gochi Hand";src:url(./fonts/cards/gochi-hand.woff2) format("woff2");font-display:swap;size-adjust:114%;unicode-range:U+20-7E,U+A0-17F,U+2010-2015,U+2018-201E,U+2022,U+2026,U+2032,U+20AC,U+2122}
+@font-face{font-family:"Cinzel";src:url(./fonts/cards/cinzel.woff2) format("woff2");font-display:swap;size-adjust:84%;unicode-range:U+20-7E,U+A0-17F,U+2010-2015,U+2018-201E,U+2022,U+2026,U+2032,U+20AC,U+2122}
+@font-face{font-family:"Yeseva One";src:url(./fonts/cards/yeseva-one.woff2) format("woff2");font-display:swap;size-adjust:96%;unicode-range:U+20-7E,U+A0-17F,U+2010-2015,U+2018-201E,U+2022,U+2026,U+2032,U+20AC,U+2122}
+@font-face{font-family:"Allura";src:url(./fonts/cards/allura.woff2) format("woff2");font-display:swap;size-adjust:128%;unicode-range:U+20-7E,U+A0-17F,U+2010-2015,U+2018-201E,U+2022,U+2026,U+2032,U+20AC,U+2122}
+@font-face{font-family:"Kalam";src:url(./fonts/cards/kalam.woff2) format("woff2");font-display:swap;size-adjust:98%;unicode-range:U+20-7E,U+A0-17F,U+2010-2015,U+2018-201E,U+2022,U+2026,U+2032,U+20AC,U+2122}
+@font-face{font-family:"Sniglet";src:url(./fonts/cards/sniglet.woff2) format("woff2");font-display:swap;size-adjust:92%;unicode-range:U+20-7E,U+A0-17F,U+2010-2015,U+2018-201E,U+2022,U+2026,U+2032,U+20AC,U+2122}
+@font-face{font-family:"Titan One";src:url(./fonts/cards/titan-one.woff2) format("woff2");font-display:swap;size-adjust:88%;unicode-range:U+20-7E,U+A0-17F,U+2010-2015,U+2018-201E,U+2022,U+2026,U+2032,U+20AC,U+2122}
+@font-face{font-family:"Pacifico";src:url(./fonts/cards/pacifico.woff2) format("woff2");font-display:swap;size-adjust:94%;unicode-range:U+20-7E,U+A0-17F,U+2010-2015,U+2018-201E,U+2022,U+2026,U+2032,U+20AC,U+2122}
+@font-face{font-family:"Grandstander";src:url(./fonts/cards/grandstander.woff2) format("woff2");font-display:swap;size-adjust:96%;unicode-range:U+20-7E,U+A0-17F,U+2010-2015,U+2018-201E,U+2022,U+2026,U+2032,U+20AC,U+2122}
+@font-face{font-family:"Bangers";src:url(./fonts/cards/bangers.woff2) format("woff2");font-display:swap;size-adjust:112%;unicode-range:U+20-7E,U+A0-17F,U+2010-2015,U+2018-201E,U+2022,U+2026,U+2032,U+20AC,U+2122}
+@font-face{font-family:"Cherry Bomb One";src:url(./fonts/cards/cherry-bomb-one.woff2) format("woff2");font-display:swap;size-adjust:98%;unicode-range:U+20-7E,U+A0-17F,U+2010-2015,U+2018-201E,U+2022,U+2026,U+2032,U+20AC,U+2122}
+@font-face{font-family:"Bowlby One";src:url(./fonts/cards/bowlby-one.woff2) format("woff2");font-display:swap;size-adjust:78%;unicode-range:U+20-7E,U+A0-17F,U+2010-2015,U+2018-201E,U+2022,U+2026,U+2032,U+20AC,U+2122}
+@font-face{font-family:"Concert One";src:url(./fonts/cards/concert-one.woff2) format("woff2");font-display:swap;size-adjust:102%;unicode-range:U+20-7E,U+A0-17F,U+2010-2015,U+2018-201E,U+2022,U+2026,U+2032,U+20AC,U+2122}
+@font-face{font-family:"Abril Fatface";src:url(./fonts/cards/abril-fatface.woff2) format("woff2");font-display:swap;size-adjust:98%;unicode-range:U+20-7E,U+A0-17F,U+2010-2015,U+2018-201E,U+2022,U+2026,U+2032,U+20AC,U+2122}
+@font-face{font-family:"Mali";src:url(./fonts/cards/mali.woff2) format("woff2");font-display:swap;size-adjust:92%;unicode-range:U+20-7E,U+A0-17F,U+2010-2015,U+2018-201E,U+2022,U+2026,U+2032,U+20AC,U+2122}
+@font-face{font-family:"Graduate";src:url(./fonts/cards/graduate.woff2) format("woff2");font-display:swap;size-adjust:88%;unicode-range:U+20-7E,U+A0-17F,U+2010-2015,U+2018-201E,U+2022,U+2026,U+2032,U+20AC,U+2122}
+@font-face{font-family:"Alex Brush";src:url(./fonts/cards/alex-brush.woff2) format("woff2");font-display:swap;size-adjust:128%;unicode-range:U+20-7E,U+A0-17F,U+2010-2015,U+2018-201E,U+2022,U+2026,U+2032,U+20AC,U+2122}
+@font-face{font-family:"DM Serif Display";src:url(./fonts/cards/dm-serif-display.woff2) format("woff2");font-display:swap;size-adjust:100%;unicode-range:U+20-7E,U+A0-17F,U+2010-2015,U+2018-201E,U+2022,U+2026,U+2032,U+20AC,U+2122}
+@font-face{font-family:"Kaushan Script";src:url(./fonts/cards/kaushan-script.woff2) format("woff2");font-display:swap;size-adjust:102%;unicode-range:U+20-7E,U+A0-17F,U+2010-2015,U+2018-201E,U+2022,U+2026,U+2032,U+20AC,U+2122}
+@font-face{font-family:"Berkshire Swash";src:url(./fonts/cards/berkshire-swash.woff2) format("woff2");font-display:swap;size-adjust:98%;unicode-range:U+20-7E,U+A0-17F,U+2010-2015,U+2018-201E,U+2022,U+2026,U+2032,U+20AC,U+2122}
+@font-face{font-family:"Si Serif";src:url(./fonts/cards/si-serif.woff2) format("woff2");font-display:swap;size-adjust:92%;unicode-range:U+0D80-0DFF,U+200C-200D,U+25CC}
+@font-face{font-family:"Si Abhaya";src:url(./fonts/cards/si-abhaya.woff2) format("woff2");font-display:swap;size-adjust:112%;unicode-range:U+0D80-0DFF,U+200C-200D,U+25CC}
+@font-face{font-family:"Si Gemunu";src:url(./fonts/cards/si-gemunu.woff2) format("woff2");font-display:swap;size-adjust:116%;unicode-range:U+0D80-0DFF,U+200C-200D,U+25CC}
+@font-face{font-family:"Si Yaldevi";src:url(./fonts/cards/si-yaldevi.woff2) format("woff2");font-display:swap;size-adjust:100%;unicode-range:U+0D80-0DFF,U+200C-200D,U+25CC}
+@font-face{font-family:"Si Maname";src:url(./fonts/cards/si-maname.woff2) format("woff2");font-display:swap;size-adjust:104%;unicode-range:U+0D80-0DFF,U+200C-200D,U+25CC}
+@font-face{font-family:"Ta Serif";src:url(./fonts/cards/ta-serif.woff2) format("woff2");font-display:swap;size-adjust:90%;unicode-range:U+0B80-0BFF,U+200C-200D,U+25CC}
+@font-face{font-family:"Ta Baloo";src:url(./fonts/cards/ta-baloo.woff2) format("woff2");font-display:swap;size-adjust:98%;unicode-range:U+0B80-0BFF,U+200C-200D,U+25CC}
+@font-face{font-family:"Ta Kavivanar";src:url(./fonts/cards/ta-kavivanar.woff2) format("woff2");font-display:swap;size-adjust:100%;unicode-range:U+0B80-0BFF,U+200C-200D,U+25CC}
+@font-face{font-family:"Ta Catamaran";src:url(./fonts/cards/ta-catamaran.woff2) format("woff2");font-display:swap;size-adjust:98%;unicode-range:U+0B80-0BFF,U+200C-200D,U+25CC}
+@font-face{font-family:"Ta Mukta";src:url(./fonts/cards/ta-mukta.woff2) format("woff2");font-display:swap;size-adjust:98%;unicode-range:U+0B80-0BFF,U+200C-200D,U+25CC}
+@font-face{font-family:"Ta Meera";src:url(./fonts/cards/ta-meera.woff2) format("woff2");font-display:swap;size-adjust:96%;unicode-range:U+0B80-0BFF,U+200C-200D,U+25CC}
+@font-face{font-family:"Ta Coiny";src:url(./fonts/cards/ta-coiny.woff2) format("woff2");font-display:swap;size-adjust:88%;unicode-range:U+0B80-0BFF,U+200C-200D,U+25CC}
+@font-face{font-family:"Ta Arima";src:url(./fonts/cards/ta-arima.woff2) format("woff2");font-display:swap;size-adjust:98%;unicode-range:U+0B80-0BFF,U+200C-200D,U+25CC}
