@@ -4,6 +4,7 @@ import { Paused } from '@/components/Paused';
 import { SeasonOver } from '@/components/new-year/SeasonOver';
 import { backdrop, DesignCard, Picture } from '@/components/DesignCard';
 import { isArt, pictureOf } from '@/lib/art';
+import { pictureFor, shareMeta } from '@/lib/meta';
 import { isPaused } from '@/lib/paused';
 import { occasionPages, occasions, offered } from '@/occasions';
 
@@ -14,7 +15,8 @@ export const generateStaticParams = occasionPages;
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { occasion } = await params, o = occasions[occasion];
   if (isPaused(occasion)) return { title: 'Not available right now', robots: { index: false } };
-  return { title: o.title, description: `${o.line} Choose a design, write your message and send it as a link.` };
+  const description = `${o.line} Choose a design, write your message and send it as a link.`;
+  return { title: o.title, description, ...shareMeta(o.title, description, pictureFor(occasion)) };
 }
 
 // All the designs for one occasion.

@@ -1,3 +1,4 @@
+import { pictureFor, shareMeta } from '@/lib/meta';
 import type { Metadata } from 'next';
 import { Paused } from '@/components/Paused';
 import { SeasonOver } from '@/components/new-year/SeasonOver';
@@ -12,7 +13,8 @@ export const generateStaticParams = occasionPages;
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { occasion } = await params, o = occasions[occasion];
   if (isPaused(occasion)) return { title: 'Not available right now', robots: { index: false } };
-  return { title: `Make a ${o.thing}`, description: `Write your message, see how it looks and send your ${o.thing} as a link.` };
+  const title = `Make a ${o.thing}`, description = `Write your message, see how it looks and send your ${o.thing} as a link.`;
+  return { title, description, ...shareMeta(title, description, pictureFor(occasion)) };
 }
 
 export default async function Page({ params }: Props) {
