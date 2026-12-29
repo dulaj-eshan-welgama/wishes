@@ -101,6 +101,7 @@ The wish form is locked until someone signs in: `components/SignInGate.tsx`, use
 - `occasions/new-year.ts` holds every wish and word, in 28 languages. Each language has four wishes: a short one, for everyone, for family, for a friend. `starter` in `lib/art.ts` says which one a design begins with. The recipient's name is optional. Change them there.
 - `lib/new-year.ts` holds the year, when the wish opens, when it all ends, and which languages each country uses. The menu link, the pages and the links people sent all stop at the end of 1 January by the clock of whoever is looking. Nothing has to be put online that day.
 - To use it again next year, change `year` in `lib/new-year.ts`, change the year in the wishes and in `art/new_year.py`, and run `python3 art/new_year.py`.
+- A design marked `retired` in `lib/art.ts` is no longer offered, but wishes already sent with it still open. Do not delete one while its links may still be in use.
 - The list picture of "Lotus Tower" (`public/art/lotus-tower-en.webp`) is a screenshot of its own page at 800 by 500, with only the year and greeting showing. Take it again when the year changes.
 - `components/new-year/` is the page the other person opens. `app/(card)/new-year.css` moves the drawings.
 - The top menu leaves out the pages listed under `hidden` in `lib/nav.ts`. The pages still work, and the footer links to them.

@@ -1,6 +1,6 @@
 import type { Theme } from '@/occasions/types';
 
-type Art = { label: string; theme: string; letters?: string; starter?: string; photo?: boolean };
+type Art = { label: string; theme: string; letters?: string; starter?: string; photo?: boolean; retired?: boolean };
 
 // The 2D designs of the wishes. art/cards.py draws them into public/art/<design>-<language>.svg, greeting included.
 export const valentineArt: Record<string, Art> = {
@@ -25,9 +25,10 @@ export const graduationArt: Record<string, Art> = {
 export const newYearArt: Record<string, Art> = {
   'starry-night': { label: 'Starry night', theme: 'starry', starter: 'Short wish' },
   'lotus-tower': { label: 'Lotus Tower', theme: 'lotus', starter: 'Bright lights', photo: true },     // photo: its picture is a .webp taken from the page itself
-  'city-fireworks': { label: 'City fireworks', theme: 'night', starter: 'For everyone' },
-  'sky-lanterns': { label: 'Sky lanterns', theme: 'dusk', starter: 'For everyone' },
-  'midnight-clock': { label: 'Midnight party', theme: 'party', starter: 'For everyone' }
+  // Retired: no longer offered, but wishes already sent with them still open.
+  'city-fireworks': { label: 'City fireworks', theme: 'night', starter: 'For everyone', retired: true },
+  'sky-lanterns': { label: 'Sky lanterns', theme: 'dusk', starter: 'For everyone', retired: true },
+  'midnight-clock': { label: 'Midnight party', theme: 'party', starter: 'For everyone', retired: true }
 };
 // The 2D designs for weddings. art/draw.mjs draws their cut-out pictures into public/images/<design>.svg.
 // Picking one also picks the colour it was drawn for, and on invitations the lettering. People can change both.

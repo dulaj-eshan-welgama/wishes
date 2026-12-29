@@ -8,7 +8,7 @@ export type Theme = {
   label: string; bg: string; glow: string; ink: string; button: string; buttonInk: string;
   petal: string; core: string; blush: string; shade: string; inner: string;
 };
-export type Design = { label: string; theme: string; caption?: boolean; starter?: string };  // starter: the message idea it begins with
+export type Design = { label: string; theme: string; caption?: boolean; starter?: string; retired?: boolean };  // starter: the message idea it begins with. retired: not offered any more, but sent wishes still open
 export type Wish = {
   to: string; from: string; message: string;
   lang: string; theme: string; design: string; motion: string;

@@ -3,7 +3,7 @@ import Image from 'next/image';
 import { SeasonOver } from '@/components/new-year/SeasonOver';
 import { backdrop, DesignCard, Picture } from '@/components/DesignCard';
 import { isArt, pictureOf } from '@/lib/art';
-import { occasionPages, occasions } from '@/occasions';
+import { occasionPages, occasions, offered } from '@/occasions';
 
 type Props = { params: Promise<{ occasion: string }> };
 export const dynamicParams = false;
@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 // All the designs for one occasion.
 export default async function Page({ params }: Props) {
   const { occasion } = await params, o = occasions[occasion];
-  const flat = Object.keys(o.designs).filter(isArt), deep = Object.keys(o.designs).filter(d => !isArt(d));
+  const flat = offered(occasion).filter(isArt), deep = offered(occasion).filter(d => !isArt(d));
   const list = (designs: string[]) => <div className="designs">{designs.map(d => <DesignCard key={d} occasion={occasion} design={d} />)}</div>;
   return <>
     {o.season && <SeasonOver />}
