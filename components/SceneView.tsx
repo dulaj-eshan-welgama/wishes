@@ -19,8 +19,8 @@ export function SceneView({ design, theme, open, children }: { design: string; t
     const fail = () => { if (!gone) { canvas.remove(); setFailed(design); } };
     host.current!.append(canvas);
     scenes[design]().then(({ default: start }) => {
-      if (gone) return;
-      scene.current = start(canvas, slot.current!, latest.current.theme, fail);
+      if (gone || !slot.current) return;    // another design was picked meanwhile
+      scene.current = start(canvas, slot.current, latest.current.theme, fail);
       if (latest.current.open) scene.current.open();
     }).catch(fail);
     return () => {

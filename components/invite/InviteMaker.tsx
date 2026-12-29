@@ -1,30 +1,34 @@
 'use client';
-import Image from 'next/image';
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { api, ApiError, messageOf, photoUrl, shrink, type Saved } from '@/lib/api';
+import { isArt, weddingArt } from '@/lib/art';
 import { blank, clean, eventOf, events, hasCouple, letterings, limits, missing, themes, type Invite, type Kind, type Part } from '@/lib/invite';
 import { inviteWords } from '@/lib/invite-words';
 import { known } from '@/lib/wish';
 import { scenes } from '@/scenes';
+import { DesignLabel } from '../DesignLabel';
 import { Picks } from '../Picks';
 import { AuthForm } from './AuthForm';
 
 type Pic = { id?: string; url: string; blob?: Blob };
 type Field = keyof Invite;
 
-// 3D designs for invitations, and which of them suit each event, best first.
+// Designs for invitations, and which of them suit each event, best first. Wedding websites use the 2D ones only.
 const DESIGNS: Record<string, string> = {
   'flower-heart': 'Araliya heart', 'wedding-lamp': 'Oil lamp', 'wedding-rings': 'Rings', 'popup-card': 'Pop-up card', 'wedding-cake': 'Wedding cake',
   'heart-ring': 'Heart ring', couple: 'Couple', 'birthday-cake': 'Birthday cake', 'party-balloons': 'Balloons', 'birthday-gift': 'Gift',
   'graduation-caps': 'Graduation caps', diploma: 'Diploma', 'graduation-owl': 'Owl'
 };
-const COUPLE = ['flower-heart', 'wedding-lamp', 'wedding-rings', 'popup-card', 'wedding-cake', 'heart-ring', 'couple'];
+const FLAT = Object.keys(weddingArt);
+const COUPLE = [...FLAT, 'flower-heart', 'wedding-lamp', 'wedding-rings', 'popup-card', 'wedding-cake', 'heart-ring', 'couple'];
 const PARTY = ['birthday-cake', 'party-balloons', 'birthday-gift', 'flower-heart'];
 const FOR: Record<string, string[]> = {
   birthday: PARTY, party: ['party-balloons', 'birthday-gift', 'flower-heart'], house: ['wedding-lamp', 'flower-heart', 'party-balloons'],
   graduation: ['graduation-caps', 'diploma', 'graduation-owl', 'party-balloons']
 };
-const designsFor = (event: string) => (FOR[event] || COUPLE).filter(id => Object.hasOwn(scenes, id)).map(id => [id, DESIGNS[id]]);
+const designsFor = (event: string) => FOR[event] || COUPLE;
+// A 2D design brings the colour and lettering it was drawn for.
+const wear = (design: string): Partial<Invite> => (isArt(design) ? { design, theme: weddingArt[design].theme, letters: weddingArt[design].letters } : { design });
 
 // What the preview shows until people write their own.
 const sample: Partial<Invite> = {
@@ -34,8 +38,9 @@ const firstParts: Part[] = [{ name: 'Poruwa ceremony', time: '09:30', place: '' 
 
 export function InviteMaker({ kind }: { kind: Kind }) {
   const KEY = 'invite-draft-' + kind, wedding = kind === 'wedding';
-  const [invite, setInvite] = useState<Invite>({ ...blank, kind, parts: wedding ? firstParts : [] });
+  const [invite, setInvite] = useState<Invite>({ ...blank, kind, ...wear(FLAT[0]), parts: wedding ? firstParts : [] });
   const [pics, setPics] = useState<Pic[]>([]);
+  const [old, setOld] = useState('');              // the 3D design of a wedding website made before they were 2D
   const [id, setId] = useState('');                // set when changing an invitation that is already online
   const [opened, setOpened] = useState(false);
   const [ready, setReady] = useState(0);
@@ -58,14 +63,14 @@ export function InviteMaker({ kind }: { kind: Kind }) {
     const wanted = new URLSearchParams(location.search).get('id') || '';
     if (wanted) {
       api<Saved>('invites/' + wanted).then(s => {
-        setId(wanted); setInvite(s.invite); setPics(s.invite.photos.map(p => ({ id: p, url: photoUrl(p) }))); setLoading(false);
+        setId(wanted); setInvite(s.invite); if (wedding && !isArt(s.invite.design)) setOld(known(scenes, s.invite.design)); setPics(s.invite.photos.map(p => ({ id: p, url: photoUrl(p) }))); setLoading(false);
       }).catch(e => { if (e instanceof ApiError && e.status === 401) location.href = '/account/?next=' + encodeURIComponent(location.pathname + location.search); else { setProblem(messageOf(e)); setLoading(false); } });
     } else {
-      try { const saved = localStorage.getItem(KEY); if (saved) setInvite({ ...clean(JSON.parse(saved)), kind, photos: [] }); } catch { /* start fresh */ }
+      try { const saved = localStorage.getItem(KEY); if (saved) { const draft = clean(JSON.parse(saved)); setInvite({ ...draft, ...(wedding && !isArt(draft.design) && wear(FLAT[0])), kind, photos: [] }); } } catch { /* start fresh */ }
       setLoading(false);
     }
     return () => removeEventListener('message', listen);
-  }, [KEY, kind]);
+  }, [KEY, kind, wedding]);
 
   const previewKey = JSON.stringify([invite, pics.map(p => p.url)]);
   useEffect(() => {
@@ -141,7 +146,7 @@ export function InviteMaker({ kind }: { kind: Kind }) {
     return () => { removeEventListener('keydown', key); document.body.style.overflow = ''; };
   }, [full]);
 
-  const couple = hasCouple(invite), designs = designsFor(wedding ? 'wedding' : eventOf(invite));
+  const couple = hasCouple(invite), designs = !wedding ? designsFor(eventOf(invite)) : old ? [...FLAT, old] : FLAT, flat = wedding && isArt(invite.design), mixed = designs.some(isArt) && designs.some(d => !isArt(d));
   const go = id ? 'Save changes' : wedding ? 'Publish the website' : 'Create the invitation';
   let step = 0;
   const heading = (s: string) => <h2><span className="num">{++step}</span>{s}</h2>;
@@ -154,10 +159,10 @@ export function InviteMaker({ kind }: { kind: Kind }) {
         <div className={full ? 'sticky full' : 'sticky'}>
           <div className="tools">
             <h2>Preview</h2>
-            <button type="button" onClick={() => show(!opened)}>{opened ? 'Show the cover' : 'Open it'}</button>
+            {!flat && <button type="button" onClick={() => show(!opened)}>{opened ? 'Show the cover' : 'Open it'}</button>}
             <button type="button" onClick={() => setFull(!full)}>{full ? 'Back to editing' : 'Full screen'}</button>
           </div>
-          <div id="stage"><iframe ref={frame} title="Preview of your invitation" /></div>
+          <div id="stage" className={flat && !full ? 'small' : undefined}><iframe ref={frame} title="Preview of your invitation" /></div>
         </div>
       </section>
 
@@ -168,7 +173,7 @@ export function InviteMaker({ kind }: { kind: Kind }) {
             <Picks name="event" labelledBy="event-label" value={eventOf(invite)} options={Object.entries(events).map(([k, e]) => ({ id: k, label: e.label }))}
               onPick={event => {
                 const fits = designsFor(event);
-                change({ event, design: fits.some(([d]) => d === invite.design) ? invite.design : fits[0][0] }, 'cover');
+                change({ event, ...(!fits.includes(invite.design) && wear(fits[0])) }, 'cover');
               }} /></div>}
           {couple
             ? <div className="two">{box('one', 'First name', 'names', { placeholder: 'e.g. Nethmi' })}{box('two', 'Second name', 'names', { placeholder: 'e.g. Kasun' })}</div>
@@ -210,8 +215,11 @@ export function InviteMaker({ kind }: { kind: Kind }) {
 
         <section className="step">
           {heading('Design')}
-          <Picks name="design" className="designs" label="3D design" value={known(Object.fromEntries(designs), invite.design)} onPick={design => change({ design }, 'cover')}
-            options={designs.map(([d, label]) => ({ id: d, label: <><Image src={`/images/${d}-small.webp`} alt="" width={200} height={160} />{label}</> }))} />
+          <Picks name="design" className="designs" label="Design" value={designs.includes(invite.design) ? invite.design : designs[0]} onPick={design => change(wear(design), 'cover')}
+            options={designs.map(d => ({
+              id: d, group: mixed ? (isArt(d) ? '2D designs' : wedding ? 'Your design until now' : '3D designs') : undefined,
+              label: <DesignLabel design={d} label={isArt(d) ? weddingArt[d].label : DESIGNS[d]} theme={isArt(d) ? themes[weddingArt[d].theme] : undefined} />
+            }))} />
           <div className="field"><span className="label" id="theme-label">Colour</span>
             <Picks name="theme" labelledBy="theme-label" value={known(themes, invite.theme)} onPick={theme => change({ theme })}
               options={Object.entries(themes).map(([t, { label, bg, button }]) => ({ id: t, label: <><i style={{ '--a': bg, '--b': button } as CSSProperties} />{label}</> }))} /></div>

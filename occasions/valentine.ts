@@ -1,10 +1,11 @@
+import { valentineArt } from '@/lib/art';
 import type { Occasion } from './types';
 
-// Everything that belongs to the Valentine occasion: words, colours and 3D designs.
+// Everything that belongs to the Valentine occasion: words, colours and designs.
 export const valentine: Occasion = {
-  label: 'Valentine', title: 'Valentine wishes', thing: 'Valentine', cover: 'flower-heart',
-  line: 'Six designs for the person you love, or the one you have been meaning to tell.',
-  // 3D designs. Each name is listed in scenes/index.ts. The first is used when a link names none.
+  label: 'Valentine', title: 'Valentine wishes', thing: 'Valentine', cover: 'love-letter',
+  line: 'For the person you love, or the one you have been meaning to tell.',
+  // 3D designs are listed in scenes/index.ts, 2D ones in lib/art.ts. The first is used when a link names none.
   // theme is the colour picked with it; caption puts the greeting in the middle of the design.
   designs: {
     'flower-heart': { label: 'Flowers', theme: 'crimson' },
@@ -12,7 +13,8 @@ export const valentine: Occasion = {
     'heart-ring': { label: 'Heart ring', theme: 'rose', caption: true },
     'gift-box': { label: 'Gift box', theme: 'rose' },
     couple: { label: 'Couple', theme: 'coral' },
-    'popup-card': { label: 'Pop-up card', theme: 'rose' }
+    'popup-card': { label: 'Pop-up card', theme: 'rose' },
+    ...valentineArt
   },
   sample: {
     to: 'Nethmi', from: 'Kasun', lang: 'en', theme: 'crimson', design: 'flower-heart', motion: 'bounce',

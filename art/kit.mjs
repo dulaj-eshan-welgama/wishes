@@ -83,5 +83,5 @@ export function shapes() {
   return { use, defs: () => [...made].map(([shape, id]) => `<g id="${id}">${shape}</g>`).join('') };
 }
 
-// top cuts empty space above the picture.
-export const svg = (w, h, body, defs = '', style = '', top = 0) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 ${top} ${w} ${h - top}" width="${w}" height="${h - top}">${style && `<style>${style}@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>`}${defs && `<defs>${defs}</defs>`}${body}</svg>\n`;
+// top cuts empty space above the picture. side adds room on both sides.
+export const svg = (w, h, body, defs = '', style = '', top = 0, side = 0) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${-side} ${top} ${w + side * 2} ${h - top}" width="${w + side * 2}" height="${h - top}">${style && `<style>${style}@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>`}${defs && `<defs>${defs}</defs>`}${body}</svg>\n`;

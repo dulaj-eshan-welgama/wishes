@@ -1,3 +1,4 @@
+import { isArt } from '../../lib/art';
 import { clean, eventOf, hasCouple, missing, nameOf, repliesClosed, limits, type Invite } from '../../lib/invite';
 import { schema } from './schema';
 
@@ -249,7 +250,7 @@ async function guestPage(env: Env, slug: string, url: URL) {
   const { invite } = found.out;
   const day = invite.date && new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(invite.date));
   const title = nameOf(invite), about = [day, invite.place].filter(Boolean).join(', ');
-  const event = eventOf(invite), share = hasCouple(invite) ? '-wedding' : event === 'graduation' ? '-graduation' : event === 'house' ? '' : '-birthday';
+  const event = eventOf(invite), share = hasCouple(invite) ? (isArt(invite.design) ? '-' + invite.design : '-wedding') : event === 'graduation' ? '-graduation' : event === 'house' ? '' : '-birthday';
   const picture = env.SITE_URL + (invite.photos[0] ? `/api/photos/${invite.photos[0]}/` : `/images/share${share}.jpg`);
   const safe = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
   const meta = Object.entries({ 'og:title': title, 'og:description': about, 'og:image': picture, 'og:type': 'website' })

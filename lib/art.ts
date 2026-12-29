@@ -2,7 +2,26 @@ import type { Theme } from '@/occasions/types';
 
 type Art = { label: string; theme: string; letters?: string };
 
-// The 2D designs. art/draw.mjs draws them into public/images/<design>.svg.
+// The 2D designs of the wishes. art/cards.py draws them into public/art/<design>-<language>.svg, greeting included.
+export const valentineArt: Record<string, Art> = {
+  'love-letter': { label: 'Love letter', theme: 'rose' },
+  'elephant-pair': { label: 'Elephant pair', theme: 'rose' },
+  'tea-for-two': { label: 'Tea for two', theme: 'coral' },
+  'love-words': { label: 'Big words', theme: 'crimson' }
+};
+export const birthdayArt: Record<string, Art> = {
+  'party-cat': { label: 'Party cat', theme: 'mint' },
+  'king-coconut': { label: 'King coconut', theme: 'sunny' },
+  cupcakes: { label: 'Cupcakes', theme: 'coral' },
+  'birthday-words': { label: 'Big words', theme: 'sky' }
+};
+export const graduationArt: Record<string, Art> = {
+  'proud-graduate': { label: 'Proud graduate', theme: 'blue' },
+  'book-stack': { label: 'Book stack', theme: 'cream' },
+  'proud-pencil': { label: 'Proud pencil', theme: 'green' },
+  'graduation-words': { label: 'Big words', theme: 'burgundy' }
+};
+// The 2D designs for weddings. art/draw.mjs draws their cut-out pictures into public/images/<design>.svg.
 // Picking one also picks the colour it was drawn for, and on invitations the lettering. People can change both.
 export const weddingArt: Record<string, Art> = {
   'flower-arch': { label: 'Flower arch', theme: 'cream', letters: 'script' },
@@ -11,7 +30,7 @@ export const weddingArt: Record<string, Art> = {
   'kandyan-couple': { label: 'Kandyan couple', theme: 'sand', letters: 'classic' }
 };
 // Every 2D design of every occasion. A design that is not here is a 3D one from scenes/.
-export const art: Record<string, Art> = { ...weddingArt };
+export const art: Record<string, Art> = { ...valentineArt, ...birthdayArt, ...graduationArt, ...weddingArt };
 export const isArt = (design: string) => Object.hasOwn(art, design);
 
 export const artThemes: Record<string, Theme> = {
@@ -22,3 +41,6 @@ export const artThemes: Record<string, Theme> = {
 
 // The picture of any design, 2D or 3D.
 export const pictureOf = (design: string, small = false) => `/images/${design}${isArt(design) ? '.svg' : small ? '-small.webp' : '.webp'}`;
+
+// A 2D design as a finished card with its greeting, 800 by 500.
+export const cardOf = (design: string, lang = 'en') => `/art/${design}-${lang}.svg`;

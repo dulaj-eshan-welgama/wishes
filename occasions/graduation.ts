@@ -1,12 +1,14 @@
+import { graduationArt } from '@/lib/art';
 import type { Occasion } from './types';
 
 export const graduation: Occasion = {
-  label: 'Graduation', title: 'Graduation wishes', thing: 'graduation wish', cover: 'graduation-caps',
+  label: 'Graduation', title: 'Graduation wishes', thing: 'graduation wish', cover: 'proud-graduate',
   line: 'For the late nights, the exams and the day the cap finally goes up.',
   designs: {
     'graduation-caps': { label: 'Caps in the air', theme: 'green' },
     diploma: { label: 'Certificate', theme: 'burgundy' },
-    'graduation-owl': { label: 'Wise owl', theme: 'blue' }
+    'graduation-owl': { label: 'Wise owl', theme: 'blue' },
+    ...graduationArt
   },
   sample: {
     to: 'Sanduni', from: 'Amma', lang: 'en', theme: 'green', design: 'graduation-caps', motion: 'slide',

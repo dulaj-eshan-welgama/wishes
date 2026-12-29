@@ -96,7 +96,7 @@ export function Card({ occasion: fallback }: { occasion: string }) {
     <div className={`card${open ? ' open' : ''}${embedded ? ' embedded' : ''}`} style={colours as CSSProperties}>
       <div id="bg" />
       <main ref={page}>
-        <DesignView design={design} theme={theme} open={open}>
+        <DesignView design={design} theme={theme} open={open} lang={lang}>
           {kind.designs[design].caption && (
             <div className="caption"><p {...anim} data-part="caption" key={round}><Words>{words.greeting}</Words></p></div>
           )}
