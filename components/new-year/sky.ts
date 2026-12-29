@@ -80,9 +80,9 @@ export function startSky(canvases: HTMLCanvasElement[], design: string, party: b
 
   const size = () => {
     // Glows are soft, so the middle canvas can be coarser than the screen.
+    w = canvases[0].clientWidth; h = canvases[0].clientHeight;     // the front one may be hidden
     canvases.forEach((canvas, i) => {
       const dpr = Math.min(devicePixelRatio || 1, paperSky || (i && design === 'china') || (i === 1 && fires && !lotus && !london) ? 1.5 : 2);
-      w = canvas.clientWidth; h = canvas.clientHeight;
       canvas.width = w * dpr; canvas.height = h * dpr;
       pens[i]!.setTransform(dpr, 0, 0, dpr, 0, 0);
     });
@@ -240,6 +240,7 @@ export function startSky(canvases: HTMLCanvasElement[], design: string, party: b
 
   function draw(dt: number) {
     clock += dt;
+    if (world) { if (w && h) world(back, middle, front, w, h, clock); return; }     // it clears what it needs to
     back.clearRect(0, 0, w, h); middle.clearRect(0, 0, w, h);
     if (frontUsed) { front.clearRect(0, 0, w, h); frontUsed = false; }
     night?.(back, clock); view?.behind(back, clock);
@@ -250,7 +251,6 @@ export function startSky(canvases: HTMLCanvasElement[], design: string, party: b
     if (fires && going) fireworks(dt);
     many?.(back, middle, w, h, clock, quality);
     if (show) { show(back, middle, front, w, h, clock); frontUsed = true; }
-    if (world) { world(back, middle, front, w, h, clock); frontUsed = true; }
     if (city) { city.sky(back, w, h); city.land(middle, w, h, middle.canvas.width / Math.max(1, w)); }
     if (view) { view.land(middle, clock); middle.restore(); view.water(back, clock); }
     rise(dt); fallPaper(dt);

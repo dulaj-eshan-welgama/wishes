@@ -242,36 +242,35 @@
 @media (max-height:700px){.ny-wish.japan main,.ny-opening.japan main{padding-top:9vh}.ny .ny-bloom{width:min(86%,42vh)}.ny-wish .ny-phrase,.ny-opening .ny-phrase{font-size:19px}.japan .ny-greeting,.japan .ny-name,.japan .ny-from{margin:2px 0 0;font-size:18px}.ny-wish.japan .msg{margin:0;font-size:17px}}
 @media (min-width:760px) and (min-height:700px){.ny .ny-bloom{width:min(100%,56vh)}.ny-wish .ny-phrase,.ny-opening .ny-phrase{font-size:38px}.japan .ny-greeting{font-size:32px}.japan .ny-name,.japan .ny-from{font-size:29px}.ny-wish.japan .msg{font-size:27px}.ny-wish.japan.wordy .msg{font-size:20px}}
 @media (max-height:500px) and (min-width:560px){.ny-wish.japan main,.ny-opening.japan main{width:100%;padding:12px 20px}.ny .ny-bloom{width:200px;margin-bottom:0}.japan #actions{margin-top:8px}}
-/* China: four white discs with 新年快樂 drop in on strings, then the year and the words. china.ts draws the dragon and everything around it. */
+/* China: the dragon is above the words on a tall screen and beside them on a wide one. 新年快樂 stands on four discs. china.ts draws the rest. */
 .china{--art:0px;--forum:Forum}
 :lang(vi) .china{--forum:Jakarta}
-.ny-wish.china main,.ny-opening.china main{display:flex;align-items:stretch;justify-content:center;min-height:100vh;min-height:100svh;padding:0 20px 22px;text-shadow:0 1px 3px #4a030f,0 0 14px rgba(74,3,15,.8)}
+.ny-wish.china main,.ny-opening.china main{display:flex;align-items:stretch;justify-content:center;min-height:100vh;min-height:100svh;padding:min(50vw,38vh) 20px 22px;text-shadow:0 1px 3px #1b172d}
 .china:not(.ny-wait) section{display:flex;flex-direction:column;align-items:center}
 .china #actions{margin-top:auto}
-.ny-discs{--d:54px;display:flex;gap:8px;margin:0 0 10px}
-.ny-discs span{position:relative;display:block;width:var(--d);height:calc(var(--d)*2.1);transform-origin:50% 0;animation:hang 4s ease-in-out calc(var(--i)*-.7s) infinite alternate}
-.ny-discs span:nth-child(even){height:calc(var(--d)*2.55)}
-.ny-discs span::before{content:"";position:absolute;left:50%;top:0;bottom:var(--d);width:1.5px;background:#f0b93e}
-.ny-discs b{position:absolute;inset:auto 0 0;height:var(--d);border-radius:50%;background:radial-gradient(circle,#fffdf6 60%,#ffe9bd);box-shadow:0 0 0 2px #f0b93e,0 0 0 5px #b5122f,0 0 0 6px #f0b93e,0 6px 16px rgba(50,0,8,.5);font:400 calc(var(--d)*.66)/var(--d) Yuji Phrase,serif;color:#b5122f;text-shadow:none;text-align:center}
-.play .ny-discs b{animation:drop 1s cubic-bezier(.3,1.5,.5,1) calc(2.2s + var(--i)*.16s) both}
-.play .ny-discs span::before{animation:grow .5s ease-out calc(2.1s + var(--i)*.16s) both;transform-origin:50% 0}
+.ny-discs{--d:48px;display:flex;gap:8px;margin:0 0 10px}
+.ny-discs span{position:relative;display:block;width:var(--d);height:var(--d)}
+.ny-discs span::before{content:"";position:absolute;left:50%;top:0;bottom:var(--d);width:1.5px;background:#fe9331}
+.ny-discs b{position:absolute;inset:auto 0 0;height:var(--d);border-radius:50%;background:#ffe3ce;box-shadow:0 0 0 3px #c53239;font:400 calc(var(--d)*.66)/var(--d) Yuji Phrase,serif;color:#b62e37;text-shadow:none;text-align:center}
+.play .ny-discs b{animation:drop 1s cubic-bezier(.3,1.5,.5,1) calc(.9s + var(--i)*.13s) both}
+.play .ny-discs span::before{animation:grow .5s ease-out calc(.8s + var(--i)*.13s) both;transform-origin:50% 0}
 .ny-opening .ny-discs{visibility:hidden}
-@keyframes hang{from{transform:rotate(-2.5deg)}to{transform:rotate(2.5deg)}}
-@keyframes drop{from{transform:translateY(-160px) rotate(-40deg);opacity:0}}
+@keyframes drop{from{transform:translateY(-60px);opacity:0}}
 @keyframes grow{from{transform:scaleY(0)}}
-.china .ny-plain{font:400 74px/1 Forum,serif;letter-spacing:.05em;color:#ffd67a}
-.play .ny-plain:where(.ny-discs+*){animation:fade-in .9s ease 2.6s both}
+.china .ny-plain{font:400 66px/1 Forum,serif;letter-spacing:.05em;color:#ffb066}
+.play .ny-plain:where(.ny-discs+*){animation:fade-in .9s ease 1.4s both}
 @keyframes fade-in{from{opacity:0;transform:scale(.8)}}
-.ny-wish.china .ny-greeting{margin:0;font:400 31px/1.2 var(--forum),var(--head);color:#fff3d6}
-.china .ny-name,.china .ny-from{margin:4px 0;font:400 23px/1.3 var(--forum),var(--head);color:#ffd67a}
-.ny-wish.china .msg{max-width:17em;margin-top:2px;font:400 20px/1.35 var(--forum),var(--font);color:#fff3d6}
+.ny-wish.china .ny-greeting{margin:0;font:400 31px/1.2 var(--forum),var(--head);color:#ffe3ce}
+.china .ny-name,.china .ny-from{margin:4px 0;font:400 23px/1.3 var(--forum),var(--head);color:#ffb066}
+.ny-wish.china .msg{max-width:17em;margin-top:2px;font:400 20px/1.35 var(--forum),var(--font);color:#ffe3ce}
 .ny-wish.china.wordy .msg{max-width:24em;font-size:16px}
-.ny-wish.china.wordy .ny-middle{opacity:.3}
-.ny-wish.china .more{padding:3px 12px;border-radius:99px;background:rgba(74,3,15,.85)}
-@media (max-height:700px){.ny-discs{--d:42px}.china .ny-plain{font-size:46px}.ny-wish.china .ny-greeting{font-size:23px}.china .ny-name,.china .ny-from{margin:1px 0;font-size:18px}.ny-wish.china .msg{font-size:17px}}
-@media (min-aspect-ratio:1/1){.ny-wish.china main,.ny-opening.china main{width:50%;padding:0 0 20px 7%}.china #actions{margin-top:12px}}
+:is(.china,.japan) .ny-front{display:none}
+.ny-wish.china.wordy main{padding-top:min(48vw,30vh)}
+.ny-wish.china .more{padding:3px 12px;border-radius:99px;background:rgba(27,23,45,.85)}
+@media (max-height:700px){.ny-discs{--d:34px;margin-bottom:6px}.china .ny-plain{font-size:46px}.ny-wish.china .ny-greeting{font-size:23px}.china .ny-name,.china .ny-from{margin:1px 0;font-size:18px}.ny-wish.china .msg{font-size:17px}}
+@media (min-aspect-ratio:1/1){.ny-wish.china main,.ny-opening.china main{width:50%;padding:0 0 20px 5%}.ny-discs span{height:calc(var(--d)*2.1)}.ny-discs span:nth-child(even){height:calc(var(--d)*2.55)}.china #actions{margin-top:12px}}
 @media (min-width:760px) and (min-height:700px){.ny-discs{--d:88px;gap:14px}.china .ny-plain{font-size:128px}.ny-wish.china .ny-greeting{font-size:50px}.china .ny-name,.china .ny-from{font-size:32px}.ny-wish.china .msg{font-size:28px}.ny-wish.china.wordy .msg{font-size:20px}}
-@media (max-height:500px) and (min-width:560px){.ny-discs{--d:36px}.ny-discs span,.ny-discs span:nth-child(even){height:calc(var(--d)*1.5)}.china .ny-plain{font-size:36px}.china #actions{margin-top:4px}}
+@media (max-height:500px) and (min-width:560px){.ny-discs{--d:36px}.ny-discs span,.ny-discs span:nth-child(even){height:calc(var(--d)*1.4)}.china .ny-plain{font-size:36px}.china #actions{margin-top:4px}}
 @media (prefers-reduced-motion:reduce){.ny-discs *,.play .ny-discs b,.play .ny-discs span::before,.play .ny-plain:where(.ny-discs+*){animation:none}}
 /* Starry night: black, with the wish itself in spaced silver glitter capitals. No drawing at the foot. */
 .starry-night{--art:0px}

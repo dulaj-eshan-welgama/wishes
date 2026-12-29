@@ -32,6 +32,7 @@ export function winterNight(still: boolean) {
   };
 
   return (back: Pen, middle: Pen, front: Pen, w: number, h: number, clock: number) => {
+    back.clearRect(0, 0, w, h); middle.clearRect(0, 0, w, h); front.clearRect(0, 0, w, h);
     const dt = Math.min(.05, Math.max(0, clock - last)); last = clock;
     const unit = Math.min(w, h) / 390;
     for (const s of stars) {
