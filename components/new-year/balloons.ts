@@ -77,16 +77,21 @@ export function balloonShow(greeting: string, lang: string, still: boolean) {
     pen.save(); pen.translate(x, y); pen.rotate(turn); pen.drawImage(face, -size * .577, -size * .577, size * 1.154, size * 2.154); pen.restore();
   };
 
+  let key = '';
+  // Says whether it drew on the front canvas.
   return (back: Pen, middle: Pen, front: Pen, w: number, h: number, clock: number) => {
-    for (const d of dots) {
+    const now = w + 'x' + h + 'x' + back.canvas.width;
+    if (key !== now) back.clearRect(0, 0, w, h);
+    if (key !== now) for (const d of dots) {
       back.fillStyle = d.colour; back.beginPath();
-      back.arc(d.x * w + Math.sin(clock * .5 + d.at) * 5, d.y * h + Math.cos(clock * .7 + d.at) * 7, d.r * (w > 700 ? 1.5 : 1), 0, TURN); back.fill();
+      back.arc(d.x * w + Math.sin(d.at) * 5, d.y * h + Math.cos(d.at) * 7, d.r * (w > 700 ? 1.5 : 1), 0, TURN); back.fill();
     }
+    key = now;
     for (const s of small) {
       const t = (clock - LEAVE - 1 - s.late) / s.slow, size = Math.min(w, h) * s.size + 14;
       if (t > 0) stamp(middle, s.face, s.x * w + Math.sin(clock * .7 + s.at) * size * .3, h + size - (t % 1) * (h + size * 3.4), size, Math.sin(clock * .8 + s.at) * .06);
     }
-    if (clock > LEAVE + 3 || still) return;
+    if (clock > LEAVE + 3 || still) return false;
     const widest = Math.max(...rows.map(r => r.length)), step = whole ? .9 : 1.16;     // one row to the next, in balloons
     const size = whole ? Math.min(w * .5, h * .74 / (rows.length * step + .4), 300) : Math.min(w * .96 / (widest * .9 + .1), h * .74 / (rows.length * step + .2), 210);
     const top = (h - size * (rows.length - 1) * step) / 2 - size * .1;
@@ -97,5 +102,6 @@ export function balloonShow(greeting: string, lang: string, still: boolean) {
       const y = top + l.y * size * step + (whole ? 0 : Math.sin(l.i * 2.4) * size * .09) + Math.cos(clock * 1.4 + l.at) * size * .04 + (1 - come) * h * 1.25 - go * h * 1.3;
       if (y > -size * 2.2) stamp(front, l.face, x, y, size, l.tilt + Math.sin(clock * 1.2 + l.at) * .05);
     }
+    return true;
   };
 }

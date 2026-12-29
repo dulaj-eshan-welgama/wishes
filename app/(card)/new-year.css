@@ -134,7 +134,7 @@
 .rose-balloons .ny-name{margin:0 0 6px;font:600 calc(9px + var(--y)*.028)/1.35 var(--head)}
 .rose-balloons .msg{margin:0;font-size:calc(9px + var(--y)*.022);line-height:1.5;text-wrap:pretty}
 .rose-balloons .ny-from{margin:6px 0 0;font:500 calc(9px + var(--y)*.022)/1.5 var(--font)}
-.rose-balloons .ny-year{width:100%;margin:0 0 26px;filter:drop-shadow(0 6px 7px rgba(190,110,122,.42))}
+.rose-balloons .ny-year{width:100%;margin:0 0 26px}
 .ny-tied{transform:scale(.87)}
 .ny-sway{animation:tied 4.6s ease-in-out infinite alternate}
 @keyframes tied{from{transform:rotate(-1.6deg)}to{transform:rotate(1.8deg)}}

@@ -32,6 +32,7 @@ export function BalloonYear() {
   const next = String(year);
   const digit = (d: string, i: number, cls = '') => (
     <g transform={`translate(${i * 112} 0)`} key={i + cls}><g className={'digit ' + cls} strokeLinejoin="round">
+      {[34, 29, 24].map(s => <path key={s} d={digits[d]} transform="translate(0 6)" fill="#be6e7a" stroke="#be6e7a" strokeWidth={s} opacity=".1" />)}
       <path d={digits[d]} fill="#fff" stroke="#fff" strokeWidth="21" /><path d={digits[d]} fill="#aeb6c4" stroke="#aeb6c4" strokeWidth="13" />
       {d === '0' && <ellipse cx="50" cy="49" rx="15" ry="13" fill="#f9e1e0" stroke="#fff" strokeWidth="4" />}
     </g></g>

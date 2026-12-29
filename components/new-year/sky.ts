@@ -69,6 +69,8 @@ export function startSky(canvases: HTMLCanvasElement[], design: string, party: b
   let going = !hold;
   let w = 0, h = 0, frame = 0, last = 0, clock = 0, next = 0, shots = 0, frontUsed = false;
   let quality = soft ? .7 : 1, slow = 0;               // goes down when the phone cannot keep up
+  // On a slow device the back canvas, where things move slowly, is drawn in every second frame only.
+  let late = 0, halves = false, rest = false;
   let sparks: Spark[] = [], rockets: Rocket[] = [], flashes: Flash[] = [], papers: Paper[] = [], risers: Riser[] = [];
   const glows = fires ? colours.map(c => glowOf(c, soft ? .05 : .16)) : [], lights = fires ? colours.map(flashOf) : [];
   const white = colours.length - 1;
@@ -83,6 +85,7 @@ export function startSky(canvases: HTMLCanvasElement[], design: string, party: b
     w = canvases[0].clientWidth; h = canvases[0].clientHeight;     // the front one may be hidden
     canvases.forEach((canvas, i) => {
       const dpr = Math.min(devicePixelRatio || 1, paperSky || (i && design === 'china') || (i === 1 && fires && !lotus && !london) ? 1.5 : 2);
+      if (canvas.width === Math.floor(w * dpr) && canvas.height === Math.floor(h * dpr)) return;     // setting a size wipes the picture
       canvas.width = w * dpr; canvas.height = h * dpr;
       pens[i]!.setTransform(dpr, 0, 0, dpr, 0, 0);
     });
@@ -126,7 +129,7 @@ export function startSky(canvases: HTMLCanvasElement[], design: string, party: b
   // One glow. By the lake it is drawn a second time, fainter, in the water.
   const stamp = (glow: HTMLCanvasElement, x: number, y: number, r: number, alpha: number) => {
     middle.globalAlpha = alpha; middle.drawImage(glow, x - r, y - r, r * 2, r * 2);
-    if (!view) return;
+    if (!view || rest) return;
     const low = view.mirror(y), tall = r * view.flat;
     if (low < h + r && y < view.horizon) { back.globalAlpha = alpha * .55; back.drawImage(glow, x - r + Math.sin(low * .5 + clock * 3) * 1.6, low - tall, r * 2, tall * 2); }
   };
@@ -241,18 +244,20 @@ export function startSky(canvases: HTMLCanvasElement[], design: string, party: b
   function draw(dt: number) {
     clock += dt;
     if (world) { if (w && h) world(back, middle, front, w, h, clock); return; }     // it clears what it needs to
-    back.clearRect(0, 0, w, h); middle.clearRect(0, 0, w, h);
+    rest = halves && !rest && dt > 0;
+    if (!rest && !show) back.clearRect(0, 0, w, h);     // the balloons paint their back once
+    middle.clearRect(0, 0, w, h);
     if (frontUsed) { front.clearRect(0, 0, w, h); frontUsed = false; }
-    night?.(back, clock); view?.behind(back, clock);
+    if (!rest) { night?.(back, clock); view?.behind(back, clock); }
     back.fillStyle = '#fff6ea';
     for (const s of stars) { back.globalAlpha = .45 + .35 * Math.sin(clock * 1.4 + s.at); back.beginPath(); back.arc(s.x * w, s.y * h, s.r, 0, 7); back.fill(); }
     back.globalAlpha = 1;
     if (view) { middle.save(); middle.beginPath(); middle.rect(0, 0, w, view.horizon); middle.clip(); }
     if (fires && going) fireworks(dt);
-    many?.(back, middle, w, h, clock, quality);
-    if (show) { show(back, middle, front, w, h, clock); frontUsed = true; }
+    many?.(rest ? null : back, middle, w, h, clock, quality);
+    if (show) frontUsed = show(back, middle, front, w, h, clock);
     if (city) { city.sky(back, w, h); city.land(middle, w, h, middle.canvas.width / Math.max(1, w)); }
-    if (view) { view.land(middle, clock); middle.restore(); view.water(back, clock); }
+    if (view) { view.land(middle, clock); middle.restore(); if (!rest) view.water(back, clock); }
     rise(dt); fallPaper(dt);
   }
   const loop = (now: number) => {
@@ -260,6 +265,8 @@ export function startSky(canvases: HTMLCanvasElement[], design: string, party: b
     // Several slow frames in a row: draw fewer lights from the next firework on.
     slow = took > 30 && took < 400 ? slow + 1 : Math.max(0, slow - 1);
     if (slow > 14 && quality > .4) { quality -= .2; slow = 0; }
+    late = took > 20 && took < 400 ? late + 1 : Math.max(0, late - 1);
+    if (late > 9) halves = true;
     draw(Math.min(.05, took / 1000));
     frame = requestAnimationFrame(loop);
   };
