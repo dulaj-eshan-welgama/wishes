@@ -18,7 +18,7 @@
 .ny-opening .ny-page{z-index:2;height:100%;transform-origin:0 0;will-change:transform,clip-path}
 .ny-opening main{visibility:hidden}.ny-opening .ny-year{visibility:visible}
 .env{position:absolute;height:auto;overflow:visible}
-.env-behind{z-index:1;filter:drop-shadow(0 14px 22px rgba(59,28,44,.3))}.env-before{z-index:3}
+.env-behind{z-index:1;filter:drop-shadow(0 0 22px rgba(255,222,150,.38))}.env-before{z-index:3}
 .env text{font-family:var(--script)}
 .env-flap{transform-origin:320px 212px}
 /* Stars, then the drawing, then the effect, then the words. The first balloons and confetti pass over the words. */

@@ -1,16 +1,9 @@
 'use client';
 import { useEffect, useRef, type RefObject } from 'react';
+import { EnvelopeBack, EnvelopeFront } from './EnvelopeArt';
 
 // Opens the wish. The page itself is the card: it starts small inside the envelope, rises out of it, grows until it covers
 // the screen, and by then the envelope has dropped away. A tap skips to the end.
-// The paths share one drawing area, 640 by 560. The envelope is 500 wide and 330 high in it, its top edge at 210.
-const FLAP = 'M72 212H568L336 412Q320 424 304 412Z';
-const stars = [[150, 262, 15], [250, 246, 10], [330, 268, 16], [430, 250, 11], [500, 270, 14], [200, 300, 9], [390, 304, 10], [290, 316, 8]];
-const star = ([x, y, r]: number[]) => 'M' + Array.from({ length: 14 }, (_, i) => {
-  const a = i * Math.PI / 7, d = i % 2 ? r * .45 : r;
-  return `${(x + d * Math.sin(a)).toFixed(1)} ${(y - d * Math.cos(a)).toFixed(1)}`;
-}).join('L') + 'Z';
-
 export function Envelope({ name, card, onOpen }: { name: string; card: RefObject<HTMLElement | null>; onOpen: () => void }) {
   const behind = useRef<SVGSVGElement>(null), before = useRef<SVGSVGElement>(null);
   const done = useRef(onOpen);
@@ -52,21 +45,5 @@ export function Envelope({ name, card, onOpen }: { name: string; card: RefObject
     return () => { clearTimeout(end); all.forEach(x => x.cancel()); };
   }, [card]);
 
-  return <>
-    <svg className="env env-behind" viewBox="0 0 640 560" ref={behind} aria-hidden="true">
-      <rect x="70" y="210" width="500" height="330" rx="16" fill="#8f1431" stroke="#3b1c2c" strokeWidth="5" />
-      <g className="env-flap"><path d={FLAP} fill="#b5122f" stroke="#3b1c2c" strokeWidth="5" strokeLinejoin="round" /><path d={stars.map(star).join('')} fill="#ffc83d" /></g>
-    </svg>
-    <svg className="env env-before" viewBox="0 0 640 560" ref={before} aria-hidden="true">
-      <g stroke="#3b1c2c" strokeWidth="5" strokeLinejoin="round">
-        <path d="M70 226 304 402 70 530ZM570 226 336 402 570 530Z" fill="#f6e6cf" />
-        <path d="M70 526 298 370Q320 356 342 370L570 526Q570 540 554 540H86Q70 540 70 526Z" fill="#fff6ea" />
-      </g>
-      <text x="320" y="500" textAnchor="middle" fill="#3b1c2c" fontSize={Math.min(46, 520 / Math.max(1, name.length))}>{name}</text>
-      <g className="env-flap">
-        <path d={FLAP} fill="#fffaf2" stroke="#3b1c2c" strokeWidth="5" strokeLinejoin="round" />
-        <circle cx="320" cy="396" r="34" fill="#b5122f" stroke="#3b1c2c" strokeWidth="5" /><path d={star([320, 397, 20])} fill="#ffc83d" />
-      </g>
-    </svg>
-  </>;
+  return <><EnvelopeBack svg={behind} /><EnvelopeFront svg={before} name={name} /></>;
 }
