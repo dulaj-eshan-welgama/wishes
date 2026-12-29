@@ -103,6 +103,7 @@ The wish form is locked until someone signs in: `components/SignInGate.tsx`, use
 - To use it again next year, change `year` in `lib/new-year.ts`, change the year in the wishes and in `art/new_year.py`, and run `python3 art/new_year.py`.
 - `python3 art/lanterns.py` renders the lanterns of "Lantern sky", with the year on the big one (needs numpy, scipy and Pillow).
 - `python3 art/teal_night.py` paints the background of "Golden mosque". Its lines are in `components/new-year/GoldDrawing.tsx`.
+- `python3 art/london.py` renders the tower and the wheel of "London".
 - A design marked `retired` in `lib/art.ts` is no longer offered, but wishes already sent with it still open. Do not delete one while its links may still be in use.
 - The list pictures of designs marked `photo` (`public/art/<design>-en.webp`) are screenshots of their own page at 800 by 500, with only the year and greeting showing. Take them again when the year changes.
 - `components/new-year/` is the page the other person opens. `app/(card)/new-year.css` moves the drawings.
@@ -110,4 +111,4 @@ The wish form is locked until someone signs in: `components/SignInGate.tsx`, use
 
 ## Fonts
 
-Inter (text and buttons), Plus Jakarta Sans (headings), Sacramento (names on cards), Abhaya Libre (invitations), Oswald, Marcellus, Josefin Sans and Aref Ruqaa (the New Year designs "Starry night", "Lantern sky" and "Golden mosque"), Noto Sans Sinhala and Noto Sans Tamil, all under the SIL Open Font License (see `app/fonts/`).
+Inter (text and buttons), Plus Jakarta Sans (headings), Sacramento (names on cards), Abhaya Libre (invitations), Oswald, Marcellus, Josefin Sans, Aref Ruqaa and Playfair Display (the New Year designs "Starry night", "Lantern sky", "Golden mosque" and "London"), Noto Sans Sinhala and Noto Sans Tamil, all under the SIL Open Font License (see `app/fonts/`).

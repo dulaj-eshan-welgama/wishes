@@ -230,5 +230,5 @@ export const newYear: Occasion = {
     message: words.en.starters['Short wish']
   },
   words,
-  themes: { starry: artThemes.starry, lotus: artThemes.lotus, rose: artThemes.rose, lanterns: artThemes.lanterns, teal: artThemes.teal, night: artThemes.night, dusk: artThemes.dusk, party: artThemes.party }
+  themes: { starry: artThemes.starry, lotus: artThemes.lotus, rose: artThemes.rose, lanterns: artThemes.lanterns, teal: artThemes.teal, london: artThemes.london, night: artThemes.night, dusk: artThemes.dusk, party: artThemes.party }
 };

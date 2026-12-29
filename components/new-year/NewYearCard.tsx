@@ -127,7 +127,7 @@ export function NewYearCard() {
   const fill = (text: string) => text.replace(/\{(to|from)\}/g, (_, k: 'to' | 'from') => card[k]);
   const colours = { '--bg': theme.bg, '--glow': theme.glow, '--ink': theme.ink, '--button': theme.button, '--button-ink': theme.buttonInk };
   const anim = { className: playing && !opening ? 'play' : undefined, 'data-motion': 'soft' };
-  const starry = design === 'starry-night', balloons = design === 'rose-balloons', lanterns = design === 'lantern-sky', gold = design === 'gold-mosque';
+  const starry = design === 'starry-night', balloons = design === 'rose-balloons', lanterns = design === 'lantern-sky', gold = design === 'gold-mosque', london = design === 'london-midnight';
   const latin = (text: string) => /^[\u0000-\u00ff\u2000-\u206f]*$/.test(text);     // what the handwriting font has
   const left = Math.max(0, Math.ceil((starts() - now) / 1000));
 
@@ -164,7 +164,7 @@ export function NewYearCard() {
             <p className="ny-from" data-part="sign"><Words>{words.love || ''}</Words>{' '}<bdi><Words>{card.from}</Words></bdi></p>
             <p className="ny-date" data-part="date"><Words>{String(year)}</Words></p>
           </> : <>
-          {!starry && <>{lanterns ? <img className="ny-year" src="/art/lantern-year.webp" width="620" height="837" alt={String(year)} /> : <Year colours={design === 'lotus-tower' ? LOTUS : COLOURS} />}<h1 className="ny-greeting" data-part="greeting"><Words>{words.greeting}</Words></h1></>}
+          {!starry && <>{lanterns ? <img className="ny-year" src="/art/lantern-year.webp" width="620" height="837" alt={String(year)} /> : london ? <PlainYear /> : <Year colours={design === 'lotus-tower' ? LOTUS : COLOURS} />}<h1 className="ny-greeting" data-part="greeting"><Words>{words.greeting}</Words></h1></>}
           {card.to && <p className="ny-name" data-part="name" dir="auto"><Words>{card.to}</Words></p>}
           {starry ? <>
             <h1 className={'glitter ' + lettering(card.message)} data-part="message" dir="auto"><Words>{card.message}</Words></h1>
@@ -185,7 +185,7 @@ export function NewYearCard() {
           <p className="ny-home"><a className="btn" href="/">Wishes</a></p>
         </section>}
       </main>
-      {!starry && !balloons && !lanterns && !gold && design !== 'lotus-tower' && <Scene design={design} />}
+      {!starry && !balloons && !lanterns && !gold && !london && design !== 'lotus-tower' && <Scene design={design} />}
       </div>
     </div>
   );
@@ -212,9 +212,10 @@ function lettering(text: string) {
   const size = length > 150 ? 'long' : length > 48 || words.some(w => w.length > 14) ? 'medium' : words.length > 3 && words.some(w => w.length > 4) ? 'short narrow' : 'short';
   return size + (/[\u0590-\u0fff]/.test(text) ? ' joined' : '');
 }
-function SilverYear() {
+function PlainYear() { return <SilverYear look="ny-plain" />; }
+function SilverYear({ look = 'ny-silver glitter' }: { look?: string }) {
   const next = String(year);
-  return <p className="ny-year ny-silver glitter" role="img" aria-label={next} dir="ltr">
+  return <p className={'ny-year ' + look} role="img" aria-label={next} dir="ltr">
     {[...next.slice(0, 3)].map((d, i) => <span key={i}>{d}</span>)}<span className="ny-last-digit"><span className="digit old">{String(year - 1)[3]}</span><span className="digit new">{next[3]}</span></span>
   </p>;
 }
