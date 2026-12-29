@@ -43,19 +43,21 @@ export function lanternSky(still: boolean, ready: () => void) {
     return c;
   };
 
-  return (back: Pen, middle: Pen, w: number, h: number, clock: number, quality: number) => {
-    if (key !== w + 'x' + h) { key = w + 'x' + h; seed = 91; air = paint(w, h); }
-    back.drawImage(air!, 0, 0, w, h);
+  return (back: Pen | null, middle: Pen, w: number, h: number, clock: number, quality: number) => {
+    if (back && key !== w + 'x' + h) { key = w + 'x' + h; seed = 91; air = paint(w, h); }
+    back?.drawImage(air!, 0, 0, w, h);
     // They are let go together: fast at first, then slowly on and on.
     climbed += (clock - before) * (1 + 5 * Math.exp(-clock / 1.1)); before = clock;
     const near = Math.min(w * .62, h * .42), many = still ? 260 : Math.min(420, 230 + w / 6) * quality, floor = h * .97;
     // Lanterns are faint where the words are: beside the big one on a phone held sideways, under it everywhere else.
     const [cx, cy, rx, ry] = h <= 500 && w >= 560 ? [w * .62, h * .45, w * .36, h * .66] : [w / 2, h * .68, Math.min(w * .66, 430), h * .33];
     for (let i = all.length - 1 - Math.floor(many); i < all.length; i++) {
-      const l = all[Math.max(0, i)], size = near / l.far + 3, tall = size * 1.35, way = h + tall * 2.2;
+      const l = all[Math.max(0, i)], pen = l.far > 6 ? back : middle;
+      if (!pen) continue;
+      const size = near / l.far + 3, tall = size * 1.35, way = h + tall * 2.2;
       const road = l.far > 2.8 ? floor * (1.12 - .012 * l.far) : way;       // the far ones start from the ground far away
       const gone = (l.y ** .8 * road + climbed * h * .22 / (l.far * .55 + 1)) % road, y = (l.far > 2.8 ? floor - 6 * (28 - l.far) / 10 : h + tall) - gone;
-      const x = l.x * (w + size) - size / 2 + Math.sin(clock * .35 + l.at) * size * .35 + Math.sin(climbed * .05 + l.at) * w * .012, pen = l.far > 6 ? back : middle;
+      const x = l.x * (w + size) - size / 2 + Math.sin(clock * .35 + l.at) * size * .35 + Math.sin(climbed * .05 + l.at) * w * .012;
       pen.globalAlpha = Math.min(1, gone / (h * .05) + (l.far > 2.8 ? 0 : 1)) * (l.far > 6 ? 1 - Math.min(.4, l.far / 60) : 1) * (.93 + .07 * Math.sin(clock * 5 * l.blink + l.at));
       pen.globalAlpha *= .2 + .8 * Math.min(1, Math.max(0, (Math.hypot((x - cx) / rx, (y - cy) / ry) - .62) / .5));
       const face = sizes[l.face]?.[size > 60 ? 0 : size > 22 ? 1 : 2];
@@ -63,6 +65,7 @@ export function lanternSky(still: boolean, ready: () => void) {
         pen.save(); pen.translate(x, y); pen.rotate(l.tilt + Math.sin(clock * .5 + l.at) * .05); pen.drawImage(face, -size / 2, -tall / 2, size, tall); pen.restore();
       }
     }
-    back.globalAlpha = middle.globalAlpha = 1;
+    if (back) back.globalAlpha = 1;
+    middle.globalAlpha = 1;
   };
 }

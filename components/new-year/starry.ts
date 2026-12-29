@@ -58,10 +58,10 @@ function openFirework(o: Resting, r: number, dpr: number, random: () => number) 
 // Returns a function that draws the sky at a moment, for a screen of this size.
 export function starrySky(w: number, h: number, dpr: number) {
   const random = seeded(2027), side = Math.min(w, h * .8);
-  // Three sheets of stars that twinkle in turn. There are fewer in the middle, where the words are.
-  const sheets = [0, 1, 2].map(() => {
+  // Two sheets of stars that twinkle in turn. There are fewer in the middle, where the words are.
+  const sheets = [0, 1].map(() => {
     const { canvas, pen } = sheet(w, h, dpr);
-    for (let n = Math.min(3000, Math.round(w * h / 380)); n--;) {
+    for (let n = Math.min(4500, Math.round(w * h / 253)); n--;) {
       const x = random(), y = random(), middle = Math.hypot((x - .5) * w / side * 1.9, (y - .5) * 1.7);
       if (random() > middle + .12) continue;
       pen.globalAlpha = .3 + random() * .65; pen.fillStyle = random() < .8 ? '#e9ebf2' : '#b9c3dd';
@@ -71,7 +71,7 @@ export function starrySky(w: number, h: number, dpr: number) {
   });
   const fires = resting.map(o => ({ ...o, ...openFirework(o, o.r * side, dpr, random) }));
   return (pen: Pen, clock: number) => {
-    sheets.forEach((s, i) => { pen.globalAlpha = .72 + .28 * Math.sin(clock * 1.7 + i * 2.1); pen.drawImage(s, 0, 0, w, h); });
+    sheets.forEach((s, i) => { pen.globalAlpha = .72 + .28 * Math.sin(clock * 1.7 + i * 3.1); pen.drawImage(s, 0, 0, w, h); });
     for (const f of fires) {
       const age = (clock + f.at) % CYCLE, grow = 1 - (1 - Math.min(1, age / 1.3)) ** 4, size = f.half * (.12 + .88 * grow);
       pen.globalAlpha = Math.min(1, age * 5) * Math.min(1, (CYCLE - age) / 1.8) * (.88 + .12 * Math.sin(clock * 7 + f.at));
