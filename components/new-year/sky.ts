@@ -57,10 +57,10 @@ export function startSky(canvases: HTMLCanvasElement[], design: string, party: b
   if (pens.some(p => !p)) return { begin() {}, stop() {} };
   const [back, middle, front] = pens as Pen[];
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const clockDesign = design === 'midnight-clock', lanternDesign = design === 'sky-lanterns', starry = design === 'starry-night', lotus = design === 'lotus-tower', letters = design === 'rose-balloons', paperSky = design === 'lantern-sky';
+  const clockDesign = design === 'midnight-clock', lanternDesign = design === 'sky-lanterns', starry = design === 'starry-night', lotus = design === 'lotus-tower', letters = design === 'rose-balloons', paperSky = design === 'lantern-sky', drawing = design === 'gold-mosque';
   const soft = starry || lotus;            // lights that open in their own colour, without a white flash
   const colours = starry ? MUTED : lotus ? LIGHTS : COLOURS;
-  const fires = party && !clockDesign && !letters && !paperSky;
+  const fires = party && !clockDesign && !letters && !paperSky && !drawing;
   let going = !hold;
   let w = 0, h = 0, frame = 0, last = 0, clock = 0, next = 0, shots = 0, frontUsed = false;
   let quality = soft ? .7 : 1, slow = 0;               // goes down when the phone cannot keep up

@@ -11,6 +11,7 @@ import { digits } from './digits';
 import { LEAVE } from './balloons';
 import { BalloonYear } from './BalloonYear';
 import { Envelope } from './Envelope';
+import { DRAWN, GoldDrawing } from './GoldDrawing';
 import { startSky } from './sky';
 
 const kind = occasions['new-year'];
@@ -111,8 +112,8 @@ export function NewYearCard() {
     const root = page.current;
     if (!root || !playing || opening) return;
     const part = (name: string) => root.querySelector<HTMLElement>(`[data-part=${name}]`);
-    let t = phase !== 'wish' ? .1 : design === 'rose-balloons' && !still ? LEAVE + .8 : .35;     // the year changes first, or the letter balloons pass
-    for (const name of ['greeting', 'name', 'message', 'sign']) {
+    let t = phase !== 'wish' ? .1 : still ? .35 : design === 'rose-balloons' ? LEAVE + .8 : design === 'gold-mosque' ? DRAWN : .35;     // the year changes first, or the letter balloons pass, or the drawing is made
+    for (const name of ['greeting', 'name', 'message', 'arabic', 'sign', 'date']) {
       const el = part(name);
       if (el) t = timeWords(el, 'soft', t, Math.min(.11, 2.2 / Math.max(1, el.querySelectorAll('.w').length))) + .28;
     }
@@ -125,8 +126,8 @@ export function NewYearCard() {
 
   const fill = (text: string) => text.replace(/\{(to|from)\}/g, (_, k: 'to' | 'from') => card[k]);
   const colours = { '--bg': theme.bg, '--glow': theme.glow, '--ink': theme.ink, '--button': theme.button, '--button-ink': theme.buttonInk };
-  const anim = { className: playing ? 'play' : undefined, 'data-motion': 'soft' };
-  const starry = design === 'starry-night', balloons = design === 'rose-balloons', lanterns = design === 'lantern-sky';
+  const anim = { className: playing && !opening ? 'play' : undefined, 'data-motion': 'soft' };
+  const starry = design === 'starry-night', balloons = design === 'rose-balloons', lanterns = design === 'lantern-sky', gold = design === 'gold-mosque';
   const latin = (text: string) => /^[\u0000-\u00ff\u2000-\u206f]*$/.test(text);     // what the handwriting font has
   const left = Math.max(0, Math.ceil((starts() - now) / 1000));
 
@@ -155,6 +156,13 @@ export function NewYearCard() {
               <p className="ny-from" data-part="sign"><Words>{(words.love || '') + (latin(words.love || '') ? ',' : '')}</Words>{' '}<bdi><Words>{card.from}</Words></bdi></p>
             </div>
             <BalloonYear />
+          </> : gold ? <>
+            <GoldDrawing key={round} state={opening ? 'hold' : playing && !still ? 'draw' : 'done'} />
+            {card.to && <p className="ny-name" data-part="name" dir="auto"><Words>{card.to}</Words></p>}
+            <h1 className={'ny-line' + (/[\u0590-\u0fff]/.test(card.message) ? ' joined' : '') + (card.message.length > 60 ? ' long' : '')} data-part="message" dir="auto"><Words>{card.message}</Words></h1>
+            <p className="ny-arabic" data-part="arabic" lang="ar" dir="rtl"><Words>كل عام وأنتم بخير</Words></p>
+            <p className="ny-from" data-part="sign"><Words>{words.love || ''}</Words>{' '}<bdi><Words>{card.from}</Words></bdi></p>
+            <p className="ny-date" data-part="date"><Words>{String(year)}</Words></p>
           </> : <>
           {!starry && <>{lanterns ? <img className="ny-year" src="/art/lantern-year.webp" width="620" height="837" alt={String(year)} /> : <Year colours={design === 'lotus-tower' ? LOTUS : COLOURS} />}<h1 className="ny-greeting" data-part="greeting"><Words>{words.greeting}</Words></h1></>}
           {card.to && <p className="ny-name" data-part="name" dir="auto"><Words>{card.to}</Words></p>}
@@ -177,7 +185,7 @@ export function NewYearCard() {
           <p className="ny-home"><a className="btn" href="/">Wishes</a></p>
         </section>}
       </main>
-      {!starry && !balloons && !lanterns && design !== 'lotus-tower' && <Scene design={design} />}
+      {!starry && !balloons && !lanterns && !gold && design !== 'lotus-tower' && <Scene design={design} />}
       </div>
     </div>
   );
