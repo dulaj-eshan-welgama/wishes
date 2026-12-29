@@ -29,6 +29,7 @@ export function Envelope({ name, card, onOpen }: { name: string; card: RefObject
     const place = (y: number) => `translate(${left}px,${y}px) scale(${s})`;
     const cut = (y: number) => Math.max(0, h - (bottom - 8 - y) / s), clip = (px: number) => `inset(0 0 ${px}px 0 round ${14 / s}px)`;
     const drop = h - top + 230 * k, clear = Math.min(1, cut(out) * s / drop);
+    page.style.setProperty('--round', 14 / s + 'px');
     const all: Animation[] = [];
     const run = (el: Element, frames: Keyframe[], delay: number, duration: number, easing: string, first = false) =>
       all.push(el.animate(frames, { delay, duration, easing, fill: first ? 'both' : 'forwards' }));
@@ -44,6 +45,8 @@ export function Envelope({ name, card, onOpen }: { name: string; card: RefObject
     run(page, [{ clipPath: clip(cut(out)) }, { clipPath: clip(0), offset: clear }, { clipPath: clip(0) }], 2300, 600, fall);
     run(page, [{ transform: place(out) }, { transform: 'none' }], 2650, 750, 'cubic-bezier(.6,0,.2,1)');
     run(page, [{ clipPath: clip(0) }, { clipPath: 'inset(0 0 0 0 round 0px)' }], 2900, 500, 'ease-in');
+
+    all.push(page.animate([{ opacity: 1 }, { opacity: 0 }], { pseudoElement: '::after', delay: 2900, duration: 450, fill: 'forwards' }));
 
     const end = setTimeout(() => done.current(), 3420);
     return () => { clearTimeout(end); all.forEach(x => x.cancel()); };

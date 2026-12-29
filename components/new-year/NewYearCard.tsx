@@ -1,5 +1,5 @@
 'use client';
-import { memo, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type RefObject } from 'react';
+import { memo, useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
 import { ends, rightToLeft, starts, year } from '@/lib/new-year';
 import { timeWords } from '@/lib/motion';
 import { decode, known, whatsapp } from '@/lib/wish';
@@ -15,6 +15,7 @@ const kind = occasions['new-year'];
 const ID = 'new-year';
 type Phase = 'wait' | 'wish' | 'over';
 const phaseAt = (now: number): Phase => (now < starts() ? 'wait' : now < ends() ? 'wish' : 'over');
+const NIGHT = '#0c1321';     // the colour of the pattern behind the countdown and the envelope
 const COLOURS = ['#ffc83d', '#ff6f86', '#5fd0d6', '#fff6ea'];
 
 // The page a recipient opens: a countdown to midnight by their own clock, then the wish, then nothing once 1 January is over.
@@ -79,13 +80,14 @@ export function NewYearCard() {
   // The preview opens the envelope again each time it comes back from the countdown, but not for every change in the form.
   useEffect(() => { setPlaying(true); if (phase !== 'wish') setOpened(false); }, [phase]);
   useEffect(() => { if (phase === 'wish' && !opening && parent === self) letter.current?.focus({ preventScroll: true }); }, [phase, opening]);
-  useEffect(() => (ready && sky.current ? startSky([...sky.current.querySelectorAll<HTMLCanvasElement>(':scope>canvas')], design, phase === 'wish' && !opening) : undefined), [ready, design, phase, opening, round]);
+  useEffect(() => (ready && sky.current && phase !== 'wait' ? startSky([...sky.current.querySelectorAll<HTMLCanvasElement>(':scope>canvas')], design, phase === 'wish' && !opening) : undefined), [ready, design, phase, opening, round]);
   useEffect(() => {
     const root = document.documentElement;
     root.lang = lang; root.dir = rightToLeft.includes(lang) ? 'rtl' : 'ltr';
-    root.style.background = theme.bg;
-    document.querySelector('meta[name=theme-color]')?.setAttribute('content', theme.bg);
-  }, [lang, theme]);
+    const colour = phase === 'wait' || opening ? NIGHT : theme.bg;
+    root.style.background = colour;
+    document.querySelector('meta[name=theme-color]')?.setAttribute('content', colour);
+  }, [lang, theme, phase, opening]);
 
   useLayoutEffect(() => {
     const root = page.current;
@@ -101,7 +103,7 @@ export function NewYearCard() {
     return () => clearTimeout(done);
   }, [round, playing, phase, ready, opening]);
 
-  if (!card) return <div className="wait" role="status" aria-label="Opening" style={{ background: '#0f1d36' }} />;
+  if (!card) return <div className="wait" role="status" aria-label="Opening" style={{ background: NIGHT }} />;
 
   const fill = (text: string) => text.replace(/\{(to|from)\}/g, (_, k: 'to' | 'from') => card[k]);
   const colours = { '--bg': theme.bg, '--glow': theme.glow, '--ink': theme.ink, '--button': theme.button, '--button-ink': theme.buttonInk };
@@ -110,6 +112,7 @@ export function NewYearCard() {
 
   return (
     <div className={`card ny ny-${opening ? 'opening' : phase} ${design}${embedded ? ' embedded' : ''}`} style={colours as CSSProperties} onClick={opening ? () => setOpened(true) : undefined}>
+      {(phase === 'wait' || opening) && <div className="ny-pattern" aria-hidden="true" />}
       {opening && <Envelope name={card.to} card={sky} onOpen={() => setOpened(true)} />}
       <div className="ny-page" ref={sky}>
       {['back', 'middle', 'front'].map(layer => <canvas key={layer} className={'ny-' + layer} aria-hidden="true" />)}
@@ -137,7 +140,7 @@ export function NewYearCard() {
           <p className="ny-home"><a className="btn" href="/">Wishes</a></p>
         </section>}
       </main>
-      <Scene design={design} time={phase === 'wait' ? new Date(now) : null} />
+      <Scene design={design} />
       </div>
     </div>
   );
@@ -172,25 +175,18 @@ function Year() {
   );
 }
 
-// The drawing at the foot of the page. Only the chosen one is downloaded. It is put in the page itself so that CSS can move its parts.
-function Scene({ design, time }: { design: string; time: Date | null }) {
-  const box = useRef<HTMLDivElement>(null);
+// The drawing at the foot of the page. It is hidden during the countdown, but ready for midnight. Only the chosen one is downloaded. It is put in the page itself so that CSS can move its parts.
+function Scene({ design }: { design: string }) {
   const [drawing, setDrawing] = useState<{ design: string; svg: string } | null>(null);
   useEffect(() => {
     let wanted = true;
     fetch(`/art/${design}-scene.svg`).then(r => (r.ok ? r.text() : '')).then(svg => { if (wanted) setDrawing({ design, svg }); }).catch(() => { /* the words still show */ });
     return () => { wanted = false; };
   }, [design]);
-  // The clock shows the real time while waiting, then turns forward to twelve.
-  const minutes = time ? time.getHours() * 60 + time.getMinutes() + time.getSeconds() / 60 : null;
-  useEffect(() => {
-    const turn = (id: string, deg: number) => { const el = box.current?.querySelector<SVGElement>('#' + id); if (el) el.style.transform = `rotate(${deg}deg)`; };
-    turn('hour', minutes === null ? 360 : minutes / 2 % 360); turn('minute', minutes === null ? 360 : minutes * 6 % 360);
-  }, [minutes, drawing]);
   const svg = drawing?.design === design ? drawing.svg : '';
-  return <Drawing box={box} svg={svg} />;
+  return <Drawing svg={svg} />;
 }
-// Kept apart so that the ticking clock does not put the drawing in the page again each second.
-const Drawing = memo(function Drawing({ box, svg }: { box: RefObject<HTMLDivElement | null>; svg: string }) {
-  return <div className={svg ? 'ny-scene in' : 'ny-scene'} ref={box} aria-hidden="true" dangerouslySetInnerHTML={{ __html: svg }} />;
+// Kept apart so that the ticking countdown does not put the drawing in the page again each second.
+const Drawing = memo(function Drawing({ svg }: { svg: string }) {
+  return <div className={svg ? 'ny-scene in' : 'ny-scene'} aria-hidden="true" dangerouslySetInnerHTML={{ __html: svg }} />;
 });

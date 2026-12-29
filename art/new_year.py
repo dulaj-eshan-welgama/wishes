@@ -109,7 +109,7 @@ def clock():
     b += f'<g {O}><circle cx="330" cy="256" r="130" fill="#ffc83d"/><circle cx="330" cy="256" r="106" fill="#fffaf0"/></g>'
     b += ''.join(f'<circle cx="{n(330+92*math.sin(i*math.pi/6))}" cy="{n(256-92*math.cos(i*math.pi/6))}" r="{8 if i%3==0 else 4}" fill="{"#d9213f" if i%3==0 else INK}"/>' for i in range(12))
     b += face(330, 296, 1.35, mouth='open')
-    b += f'<g transform="translate(330 256)"><g id="hour"><path d="M0 8V-46" stroke="{INK}" stroke-width="13" stroke-linecap="round"/></g><g id="minute"><path d="M0 10V-74" stroke="#d9213f" stroke-width="9" stroke-linecap="round"/></g><circle r="11" fill="{INK}"/></g>'
+    b += f'<g transform="translate(330 256)"><g><path d="M0 8V-46" stroke="{INK}" stroke-width="13" stroke-linecap="round"/></g><g><path d="M0 10V-74" stroke="#d9213f" stroke-width="9" stroke-linecap="round"/></g><circle r="11" fill="{INK}"/></g>'
     return b + hat(330, 132, 1.05, 0, '#5fd0d6', '#fff6ea') + '</g>'
 
 

@@ -2,7 +2,19 @@
 .ny{--art:min(42vh,64vw);position:relative;overflow:hidden}
 .ny-page{position:relative;min-height:100vh;min-height:100svh;overflow:hidden;background:linear-gradient(var(--bg),var(--glow))}
 /* The envelope, and the page as the card inside it. Envelope.tsx moves them. */
-.ny-opening{height:100vh;height:100svh;background:radial-gradient(circle at 50% 60%,#fff3dc,#f2c9a0 75%)}
+.ny-opening{height:100vh;height:100svh}
+/* Julach's pattern, behind the countdown and the envelope. It repeats without a seam and drifts by exactly one repeat. */
+.ny-wait,.ny-opening{--tile:420px;background:#0c1321}
+.ny-pattern{position:absolute;inset:0 0 calc(var(--tile)*-1.27910);background:url(/images/wishes-pattern.webp) 50% 0/var(--tile) auto;animation:drift 80s linear infinite}
+@keyframes drift{to{transform:translateY(calc(var(--tile)*-1.27910))}}
+@media (min-width:760px){.ny-wait,.ny-opening{--tile:640px}}
+.ny-wait .ny-page{background:none}
+.ny-wait .ny-scene{display:none}
+.ny-wait main{padding-bottom:20px!important}
+/* The pattern is quieter behind the words. */
+.ny-wait section{padding:48px 0;background:radial-gradient(closest-side,rgba(12,19,33,.95) 74%,rgba(12,19,33,0))}
+/* A light edge, so a dark card stands out. */
+.ny-opening .ny-page::after{content:"";position:absolute;inset:0;z-index:5;border:6px solid #fff6ea;border-radius:var(--round,20px);pointer-events:none}
 .ny-opening .ny-page{z-index:2;height:100%;transform-origin:0 0;will-change:transform,clip-path}
 .ny-opening main{visibility:hidden}.ny-opening .ny-year{visibility:visible}
 .env{position:absolute;height:auto;overflow:visible}
@@ -81,8 +93,6 @@
 .ny-wish .arm{animation:cheer .45s ease-in-out infinite alternate}
 @keyframes cheer{to{transform:translateY(-12px)}}
 .ny-wish.midnight-clock .ny-scene .a{animation-duration:.8s}
-#hour,#minute{transform-origin:0 0}
-.ny-wish #hour,.ny-wish #minute{transition:transform 1.1s cubic-bezier(.4,0,.2,1)}
 
 @media (max-height:700px){.ny{--art:min(34vh,64vw)}.ny h1{font-size:36px}.ny-year{width:min(220px,56vw)}.ny .ny-greeting{font-size:24px}.ny-name{font-size:28px}}
 @media (min-width:760px) and (min-height:700px){
