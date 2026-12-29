@@ -1,23 +1,26 @@
 'use client';
 import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from 'react';
 import { api, ApiError, photoUrl, type Visitor } from '@/lib/api';
+import { art, isArt, pictureOf } from '@/lib/art';
 import { clean, hasCouple, mapLink, nameOf, repliesClosed, startOf, themes, type Invite } from '@/lib/invite';
 import { fill, inviteWords, sayDate, sayTime, type InviteWords } from '@/lib/invite-words';
 import { known } from '@/lib/wish';
 import { scenes } from '@/scenes';
-import { SceneView } from '../SceneView';
+import { DesignView } from '../DesignView';
 import { Moonstone } from './Moonstone';
 
 type Shown = { slug: string; invite: Invite; guest: Visitor | null; pics?: string[] };
 const MINE = 'wishes-reply-';                    // where this device remembers the reply it sent
 
-// The page guests open. It shows a cover with the 3D design, then everything about the day.
+// The page guests open. It shows a cover with the design, then everything about the day.
+// Wedding websites have a drawn cover and show everything at once. Invitation cards, and wedding
+// websites made with a 3D design, wait for a tap on the cover.
 // The form shows the same page as its live preview.
 export function InviteView() {
   const [shown, setShown] = useState<Shown | null>(null);
   const [lost, setLost] = useState('');
   const [preview, setPreview] = useState(false);
-  const [open, setOpen] = useState(false);
+  const [tapped, setOpen] = useState(false);
   const details = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -61,18 +64,20 @@ export function InviteView() {
   if (lost) return <main className="lost"><h1>{w.lost}</h1><p>{lost === 'lost' ? w.lostWhy : lost}</p></main>;
   if (!shown || !invite) return <div className="wait" role="status" aria-label="Opening"><i /><i /><i /></div>;
 
-  const design = known(scenes, invite.design);   // the flowers bloom on the cover, the other designs open with the invitation
+  const design = known({ ...scenes, ...art }, invite.design), site = invite.kind === 'wedding' && isArt(design), open = site || tapped;
+  const jump = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });   // the flowers bloom on the cover, the other designs open with the invitation
   const couple = hasCouple(invite), pics = shown.pics || invite.photos.map(photoUrl), guest = shown.guest;
-  const look = { '--bg': theme.bg, '--glow': theme.glow, '--ink': theme.ink, '--button': theme.button, '--button-ink': theme.buttonInk };
+  const look = { '--bg': theme.bg, '--glow': theme.glow, '--ink': theme.ink, '--button': theme.button, '--button-ink': theme.buttonInk,
+    ...(site && { '--line-art': `url(/images/${design}-line.svg)` }) };
   const calendar = 'https://calendar.google.com/calendar/render?' + new URLSearchParams({
     action: 'TEMPLATE', text: nameOf(invite), location: [invite.place, invite.address].filter(Boolean).join(', '), ctz: 'Asia/Colombo', dates: calendarDates(invite)
   });
 
   return (
-    <div className={`invite ${invite.kind} letters-${invite.letters}${open ? ' open' : ''}`} lang={lang} style={look as CSSProperties}>
+    <div className={`invite ${invite.kind} letters-${invite.letters}${open ? ' open' : ''}${site ? ' site ' + design : ''}`} lang={lang} style={look as CSSProperties}>
       <div className="backdrop" />
       <header className="cover" id="p-cover">
-        <SceneView design={design} theme={theme} open={open || design === 'flower-heart'} />
+        {site ? <img className="scene" src={pictureOf(design)} alt="" /> : <DesignView design={design} theme={theme} open={open || design === 'flower-heart'} />}
         <div className="cover-text">
           {guest && <p className="dear">{fill(w.dear, { name: guest.name })}</p>}
           <p className="lead">{w.invites}</p>
@@ -88,6 +93,7 @@ export function InviteView() {
             }, 2200);
           }}>{w.open}</button>}
           {open && invite.kind === 'wedding' && <Countdown invite={invite} w={w} />}
+          {site && invite.reply && <button className="btn" onClick={() => jump('p-reply')}>{w.ask}</button>}
         </div>
       </header>
 
@@ -135,7 +141,7 @@ export function InviteView() {
 
           <footer>
             {invite.phone && <p><a className="call" href={'tel:' + invite.phone.replace(/ /g, '')}>{w.call}: {invite.phone}</a></p>}
-            <Moonstone />
+            {!site || design === 'kandyan-couple' ? <Moonstone /> : <div className="line-art" />}
             <div className="made"><a href="/" target={preview ? '_blank' : undefined}>Made with Wishes</a></div>
           </footer>
         </div>

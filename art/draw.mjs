@@ -45,7 +45,7 @@ const neck = (x, y, w, h, skin) => path(`M${x - w} ${y}L${x - w - 4} ${y + h}Q${
     + [[-46, 22, 42, '#f3a545'], [48, 22, 42, '#ee9433'], [0, 50, 40, '#f6b55c'], [-34, -36, 40, '#f0983a'], [36, -36, 40, '#f6b55c'], [0, -2, 46, '#ee8a2a']].map(([x, y, r, c], i) => put(x, y, i * 33, r / 40, s.use(rose(40, c, '#a04a10')))).join('')
     + [[-74, -10, 16], [76, -8, 16], [-14, -62, 17], [22, -70, 14], [-26, 74, 15], [38, 66, 15], [-66, 54, 13], [70, 50, 12]].map(([x, y, r], i) => put(x, y, i * 25, 1, star(r, '#ffffff', '#f3b13c'))).join('');
   const arms = path('M108 500C92 560 96 610 118 640H176C150 600 146 560 152 520Z', LIGHT) + path('M560 496C590 540 600 600 598 640H486C500 610 520 560 524 520Z', suit) ;
-  save('orange-bouquet', svg(640, 640, back + groom + veil + bride + arms + put(300, 560, 0, 1.12, bouquet), s.defs() + grad('gown', '#ffffff', '#e6ecf1'), '', 80));
+  save('orange-bouquet', svg(640, 640, back + groom + veil + bride + arms + put(300, 560, 0, 1.12, bouquet), s.defs() + grad('gown', '#ffffff', '#e6ecf1'), '', 80, 45));
 }
 
 // ---- 2. A Kandyan wedding, waist up ----
