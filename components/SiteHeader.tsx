@@ -5,7 +5,7 @@ export function SiteHeader() {
   return (
     <header className="site-header">
       <div className="wrap">
-        <a className="logo" href="/"><img src="/images/icon.svg" alt="" width={34} height={34} />Wishes</a>
+        <a className="logo" href="/"><img src="/images/wishes-logo.webp" alt="Wishes" width={480} height={178} /></a>
         <nav aria-label="Main">
           {[...wishLinks, ...inviteLinks].map(l => <a key={l.href} href={l.href}>{l.label}</a>)}
         </nav>
