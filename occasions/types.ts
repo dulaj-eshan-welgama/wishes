@@ -2,6 +2,7 @@ export type Words = {
   label: string; greeting: string; sent: string; open: string; sign: string;
   reply: string; make: string; replyText: string; share: string;
   starters: Record<string, string>;
+  wait?: string; over?: string;  // New Year: under the countdown, and after it has ended
 };
 export type Theme = {
   label: string; bg: string; glow: string; ink: string; button: string; buttonInk: string;
@@ -17,6 +18,7 @@ export type Occasion = {
   title: string; line: string;   // heading and sentence on the occasion's own page
   thing: string;                 // "Make a ...", "Someone sent you a ..."
   cover: string;                 // the design shown for the whole occasion
+  season?: boolean;              // New Year: a countdown page, shown on the site only until lib/new-year.ts says it is over
   toLabel?: string;              // the first name box, when it is not "Their name"
 
   designs: Record<string, Design>;

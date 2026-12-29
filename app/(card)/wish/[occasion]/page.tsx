@@ -5,7 +5,8 @@ import { occasionPages, occasions } from '@/occasions';
 
 type Props = { params: Promise<{ occasion: string }> };
 export const dynamicParams = false;
-export const generateStaticParams = occasionPages;
+// New Year has a page of its own, in ../new-year/.
+export const generateStaticParams = () => occasionPages().filter(p => !occasions[p.occasion].season);
 
 // Each occasion has its own title and picture in the WhatsApp chat.
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

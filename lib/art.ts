@@ -21,6 +21,12 @@ export const graduationArt: Record<string, Art> = {
   'proud-pencil': { label: 'Proud pencil', theme: 'green' },
   'graduation-words': { label: 'Big words', theme: 'burgundy' }
 };
+// The animated New Year pages. art/new_year.py draws them. Their picture holds only the year, so one serves every language.
+export const newYearArt: Record<string, Art> = {
+  'city-fireworks': { label: 'City fireworks', theme: 'night' },
+  'sky-lanterns': { label: 'Sky lanterns', theme: 'dusk' },
+  'midnight-clock': { label: 'Midnight party', theme: 'party' }
+};
 // The 2D designs for weddings. art/draw.mjs draws their cut-out pictures into public/images/<design>.svg.
 // Picking one also picks the colour it was drawn for, and on invitations the lettering. People can change both.
 export const weddingArt: Record<string, Art> = {
@@ -30,10 +36,13 @@ export const weddingArt: Record<string, Art> = {
   'kandyan-couple': { label: 'Kandyan couple', theme: 'sand', letters: 'classic' }
 };
 // Every 2D design of every occasion. A design that is not here is a 3D one from scenes/.
-export const art: Record<string, Art> = { ...valentineArt, ...birthdayArt, ...graduationArt, ...weddingArt };
+export const art: Record<string, Art> = { ...valentineArt, ...birthdayArt, ...graduationArt, ...weddingArt, ...newYearArt };
 export const isArt = (design: string) => Object.hasOwn(art, design);
 
 export const artThemes: Record<string, Theme> = {
+  night: { label: 'Night blue', bg: '#0f1d36', glow: '#3b4f94', ink: '#fff6ea', button: '#ffc83d', buttonInk: '#3b1c2c', petal: '#fff6ea', core: '#ffc83d', blush: '#ff6f86', shade: '#1d3466', inner: '#0a1428' },
+  dusk: { label: 'Dusk', bg: '#2c1b4d', glow: '#e0785a', ink: '#fff6ea', button: '#ffc83d', buttonInk: '#3b1c2c', petal: '#fff6ea', core: '#ffc83d', blush: '#ff6f86', shade: '#4c2a59', inner: '#1c1033' },
+  party: { label: 'Party red', bg: '#8f1431', glow: '#c8264a', ink: '#fff6ea', button: '#ffc83d', buttonInk: '#3b1c2c', petal: '#fff6ea', core: '#ffc83d', blush: '#ff6f86', shade: '#7b1230', inner: '#5c0c22' },
   cream: { label: 'Cream', bg: '#f8ecdd', glow: '#fff7ec', ink: '#1f5552', button: '#b0452a', buttonInk: '#fff8ef', petal: '#fffdf8', core: '#f0a63a', blush: '#f0a07a', shade: '#c98d74', inner: '#7a3a26' },
   plum: { label: 'Plum', bg: '#54203a', glow: '#6e3150', ink: '#fbe9d2', button: '#f3d9b0', buttonInk: '#4a1a32', petal: '#fff6ea', core: '#f6b52c', blush: '#f0798b', shade: '#a8587a', inner: '#34101f' },
   sand: { label: 'Sand', bg: '#e6cfa6', glow: '#f3e3c3', ink: '#4f2413', button: '#7d1626', buttonInk: '#fff3dc', petal: '#fffaf0', core: '#e59a1f', blush: '#e8a58c', shade: '#b98a62', inner: '#6b3a1c' }
@@ -43,4 +52,4 @@ export const artThemes: Record<string, Theme> = {
 export const pictureOf = (design: string, small = false) => `/images/${design}${isArt(design) ? '.svg' : small ? '-small.webp' : '.webp'}`;
 
 // A 2D design as a finished card with its greeting, 800 by 500.
-export const cardOf = (design: string, lang = 'en') => `/art/${design}-${lang}.svg`;
+export const cardOf = (design: string, lang = 'en') => `/art/${design}-${Object.hasOwn(newYearArt, design) ? 'en' : lang}.svg`;

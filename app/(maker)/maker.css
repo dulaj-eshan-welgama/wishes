@@ -90,8 +90,8 @@ h2{font-size:28px}h3{font-size:18px;font-weight:600}
 
 .field{margin-bottom:18px}
 .field>label,.label{display:block;margin-bottom:6px;font-weight:600;font-size:15px}
-input[type=text],textarea{width:100%;min-height:48px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:400 16px/1.6 var(--font)}
-input[type=text]:focus,textarea:focus{outline:0;border-color:var(--red);box-shadow:0 0 0 .2rem rgba(181,18,47,.2)}
+input[type=text],textarea,select{width:100%;min-height:48px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:400 16px/1.6 var(--font)}
+input[type=text]:focus,textarea:focus,select:focus{outline:0;border-color:var(--red);box-shadow:0 0 0 .2rem rgba(181,18,47,.2)}
 [aria-invalid]{border-color:var(--red)!important;box-shadow:0 0 0 1px var(--red)}
 .error{margin:6px 0 0;color:var(--red);font-weight:600;font-size:14px}
 ::placeholder{color:var(--soft);opacity:1}
@@ -174,4 +174,11 @@ details p{margin:0;padding:0 18px 18px;max-width:44em}
   .ask{padding-block:8px 64px}.ask .wrap{display:grid;grid-template-columns:1fr 2fr;gap:48px}
   .bar~.site-footer{padding-bottom:24px}
 }
+/* New Year is on the site until the end of 1 January. lib/new-year.ts sets data-over. */
+.season-over{display:none;padding-block:56px;text-align:center}
+.season-over p{margin:12px 0 24px}
+[data-over=new-year] .season{display:none!important}
+[data-over=new-year] .season-over{display:block}
+.tile.season{grid-column:1/-1}
+@media (min-width:900px){.tile.season{grid-column:auto}html:not([data-over]) .tiles{grid-template-columns:repeat(5,1fr)}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

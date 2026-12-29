@@ -1,12 +1,14 @@
 import { birthday } from './birthday';
 import { graduation } from './graduation';
+import { newYear } from './new-year';
 import type { Occasion } from './types';
 import { valentine } from './valentine';
 import { wedding } from './wedding';
 
-// Every occasion the site knows, in menu order. The first is used for a link that names none.
-export const occasions: Record<string, Occasion> = { valentine, birthday, graduation, wedding };
-export const firstOccasion = Object.keys(occasions)[0];
+// Every occasion the site knows, in menu order.
+export const occasions: Record<string, Occasion> = { 'new-year': newYear, valentine, birthday, graduation, wedding };
+// Used for a link that names none. The first links sent were Valentines.
+export const firstOccasion = 'valentine';
 
 // One page is built for each occasion.
 export const occasionPages = () => Object.keys(occasions).map(occasion => ({ occasion }));

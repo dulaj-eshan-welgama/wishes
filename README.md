@@ -27,7 +27,7 @@ Open http://localhost:3000. To try it on a phone on the same Wi-Fi, open the "Ne
 | `components/SceneView.tsx` | Shows a 3D design, or its picture where 3D is not available |
 | `occasions/` | One file for each occasion: words (English, Sinhala, Tamil), message ideas, colours and designs |
 | `components/DesignView.tsx`, `lib/art.ts` | Shows a 3D design or a 2D one in its envelope. `lib/art.ts` lists the 2D designs |
-| `art/` | Draws the 2D pictures. `npm run art` makes the cut-out pictures in `public/images/`. `python3 art/cards.py` makes the wish cards in `public/art/`, with the greeting in three languages |
+| `art/` | Draws the 2D pictures. `npm run art` makes the cut-out pictures in `public/images/`. `python3 art/cards.py` makes the wish cards in `public/art/`, with the greeting in three languages. `python3 art/new_year.py` makes the New Year drawings |
 | `scenes/` | One file for each 3D design, plus `stage.js` and `kit.js`, which they share |
 | `lib/motion.ts`, `app/motion.css` | The five text animations |
 | `lib/wish.ts` | Turns a wish into a link and back |
@@ -91,6 +91,14 @@ Send them `https://your-site/account/?reset=` followed by the code. It works onc
 3. Add `public/images/share-<occasion>.jpg` (1200 x 630), the picture WhatsApp shows with the link.
 4. For a new 2D wish card, draw it in `art/cards.py`, run that file, and list the design in `lib/art.ts`. Design names can have up to 20 letters.
 5. For a new 3D design, add a file in `scenes/`, list it in `scenes/index.ts` and in the occasion's `designs`, and add `<design>.webp` (640 x 640, clear background) and `<design>-small.webp` (400 x 320) to `public/images/`.
+
+## New Year wishes
+
+- `occasions/new-year.ts` holds every wish and word, in 28 languages. Each language has three wishes: for everyone, for family, for a friend. Change them there.
+- `lib/new-year.ts` holds the year, when the wish opens, when it all ends, and which languages each country uses. The menu link, the pages and the links people sent all stop at the end of 1 January by the clock of whoever is looking. Nothing has to be put online that day.
+- To use it again next year, change `year` in `lib/new-year.ts`, change the year in the wishes and in `art/new_year.py`, and run `python3 art/new_year.py`.
+- `components/new-year/` is the page the other person opens. `app/(card)/new-year.css` moves the drawings.
+- The top menu leaves out the pages listed under `hidden` in `lib/nav.ts`. The pages still work, and the footer links to them.
 
 ## Fonts
 

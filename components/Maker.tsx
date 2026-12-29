@@ -4,13 +4,14 @@ import { motionOf, motions, timeWords } from '@/lib/motion';
 import { maxMessage, siteUrl } from '@/lib/site';
 import { known, linkFor, whatsapp } from '@/lib/wish';
 import { isArt } from '@/lib/art';
+import { countries } from '@/lib/new-year';
 import { occasions } from '@/occasions';
 import type { Occasion, Wish } from '@/occasions/types';
 import { DesignLabel } from './DesignLabel';
 import { Picks } from './Picks';
 import { Words } from './Words';
 
-type Draft = Wish & { note?: string | null; noteLang?: string };
+type Draft = Wish & { note?: string | null; noteLang?: string; country?: string };
 type Status = { text: string; undo?: Partial<Draft>; link?: string } | null;
 
 // What to say under a box that is still empty when someone tries to send.
@@ -46,6 +47,7 @@ function readEarly(kind: Occasion): Partial<Draft> {
 // The form that makes a wish. Designs, languages, colours and message ideas come from the occasion file.
 export function Maker({ occasion }: { occasion: string }) {
   const kind = occasions[occasion], KEY = 'wishes-draft-' + occasion;
+  const drawn = Object.keys(kind.designs).every(isArt);     // no 3D designs, so nothing to switch between
   const languages = Object.entries(kind.words).map(([id, w]) => ({ id, label: w.label }));
   // The names start empty, so nobody sends the sample names by mistake. The preview shows the sample until then.
   const [wish, setWish] = useState<Draft>({ ...kind.sample, to: '', from: '' });
@@ -101,10 +103,19 @@ export function Maker({ occasion }: { occasion: string }) {
 
   // The WhatsApp message follows the card language until another is picked, and the names until it is edited.
   const noteLang = known(kind.words, wish.noteLang || wish.lang);
+  // New Year: the languages of the chosen country come first in the list.
+  const country = Object.hasOwn(countries, wish.country || '') ? wish.country! : '';
+  const local = country ? countries[country].split(' ') : [];
   const to = wish.to.trim(), share = kind.words[noteLang].share;
   const note = typeof wish.note === 'string' ? wish.note : to ? share.replace('{to}', () => to) : share.replace('{to}, ', '');
   const sendHref = whatsapp((note.trim() + '\n' + link).trim());
 
+  // For New Year the wish is what matters, so the preview shows it again in the new language, and the WhatsApp message follows.
+  function pickSeason(part: { country?: string; lang: string }) {
+    const name = starterName(kind, wish.message);
+    changeAndPlay({ ...part, noteLang: '', ...(name && { message: kind.words[part.lang].starters[name] }) }, true,
+      name ? null : { text: 'You wrote your own message, so it was not translated.' });
+  }
   function pickLanguage(lang: string) {
     const name = starterName(kind, wish.message);     // an untouched message idea changes language too
     change(name ? { lang, message: kind.words[lang].starters[name] } : { lang });
@@ -162,7 +173,7 @@ export function Maker({ occasion }: { occasion: string }) {
       </div>
       <fieldset className="step">
         <legend><span className="num">1</span>Choose a design</legend>
-        <Picks name="look" label="2D or 3D" value={flat ? '2d' : '3d'} onPick={id => setLook(id)} options={[{ id: '2d', label: '2D' }, { id: '3d', label: '3D' }]} />
+        {!drawn && <Picks name="look" label="2D or 3D" value={flat ? '2d' : '3d'} onPick={id => setLook(id)} options={[{ id: '2d', label: '2D' }, { id: '3d', label: '3D' }]} />}
         <Picks name="design" className={flat ? 'flat' : ''} value={known(kind.designs, wish.design)} label="Design"
           onPick={design => changeAndPlay({ design, theme: kind.designs[design].theme })}
           options={Object.entries(kind.designs).filter(([id]) => isArt(id) === flat).map(([id, d]) => ({
@@ -174,7 +185,7 @@ export function Maker({ occasion }: { occasion: string }) {
         <div className={full ? 'sticky full' : 'sticky'}>
           <div className="tools">
             <h2>Preview</h2>
-            <button id="replay" type="button" onClick={() => show(!opened)}>{opened ? 'Close it' : 'Open it'}</button>
+            <button id="replay" type="button" onClick={() => show(!opened)}>{kind.season ? (opened ? 'See the countdown' : 'See the wish') : opened ? 'Close it' : 'Open it'}</button>
             <button id="full" type="button" onClick={() => setFull(!full)}>{full ? 'Back to editing' : 'Full screen'}</button>
           </div>
           <div id="stage"><iframe id="preview" ref={frame} title={'Preview of your ' + kind.thing} /></div>
@@ -192,17 +203,29 @@ export function Maker({ occasion }: { occasion: string }) {
               <input type="text" id="from" maxLength={40} autoComplete="off" placeholder={'e.g. ' + kind.sample.from} value={wish.from}
                 onChange={e => change({ from: e.target.value })} {...invalid('from')} />{error('from')}</div>
           </div>
+          {kind.season && <div className="two">
+            <div className="field"><label htmlFor="country">Their country</label>
+              <select id="country" value={country} onChange={e => pickSeason({ country: e.target.value, lang: (countries[e.target.value] || wish.lang).split(' ')[0] })}>
+                <option value="">Choose a country</option>
+                {Object.keys(countries).map(c => <option key={c}>{c}</option>)}
+              </select></div>
+            <div className="field"><label htmlFor="language">Language of the wish</label>
+              <select id="language" value={known(kind.words, wish.lang)} onChange={e => pickSeason({ lang: e.target.value })}>
+                {[...languages.filter(l => local.includes(l.id)).sort((a, b) => local.indexOf(a.id) - local.indexOf(b.id)), ...languages.filter(l => !local.includes(l.id))]
+                  .map(l => <option key={l.id} value={l.id}>{l.label}</option>)}
+              </select></div>
+          </div>}
           <div className="field">
             <label htmlFor="message">Message</label>
             <div className="row" id="starters" role="group" aria-label="Message ideas">
               {Object.keys(kind.words.en.starters).map(name => <button type="button" key={name} data-starter={name} onClick={() => pickStarter(name)}>{name}</button>)}
             </div>
-            <textarea id="message" maxLength={maxMessage} value={wish.message}
+            <textarea id="message" dir="auto" maxLength={maxMessage} value={wish.message}
               onChange={e => { if (opened) change({ message: e.target.value }); else changeAndPlay({ message: e.target.value }); }} {...invalid('message')} />
             {error('message')}
             <div className="under"><span>Pick an idea above or write your own.</span><span id="left">{maxMessage - wish.message.length} left</span></div>
           </div>
-          <div className="field"><span className="label" id="lang-label">Card language</span>
+          {!kind.season && <><div className="field"><span className="label" id="lang-label">Card language</span>
             <Picks name="lang" labelledBy="lang-label" value={known(kind.words, wish.lang)} onPick={pickLanguage} options={languages} /></div>
           <div className="field"><span className="label" id="theme-label">Background colour</span>
             <Picks name="theme" labelledBy="theme-label" value={known(kind.themes, wish.theme)} onPick={theme => change({ theme })}
@@ -213,17 +236,17 @@ export function Maker({ occasion }: { occasion: string }) {
             <Picks name="motion" labelledBy="motion-label" value={motionOf(wish.motion)} onPick={motion => changeAndPlay({ motion })}
               options={Object.entries(motions).map(([id, label]) => ({
                 id, label: <MotionLabel id={id} label={label} on={id === motionOf(wish.motion)} />
-              }))} /></div>
+              }))} /></div></>}
         </section>
 
         <section className="step">
           <h2><span className="num">3</span>Send it</h2>
           <div className="field">
             <label htmlFor="note">WhatsApp message</label>
-            <Picks name="note-lang" label="WhatsApp message language" value={noteLang} options={languages}
+            {!kind.season && <Picks name="note-lang" label="WhatsApp message language" value={noteLang} options={languages}
               onPick={lang => change({ noteLang: lang, note: null },
-                wish.note ? { text: 'Your WhatsApp message was replaced.', undo: { note: wish.note, noteLang: wish.noteLang } } : null)} />
-            <textarea id="note" maxLength={300} value={note} onChange={e => change({ note: e.target.value })} />
+                wish.note ? { text: 'Your WhatsApp message was replaced.', undo: { note: wish.note, noteLang: wish.noteLang } } : null)} />}
+            <textarea id="note" dir="auto" maxLength={300} value={note} onChange={e => change({ note: e.target.value })} />
             <div className="under"><span>They see this in the chat. The link is added below it.</span></div>
           </div>
           <div className="send">
@@ -235,6 +258,7 @@ export function Maker({ occasion }: { occasion: string }) {
             {status.undo && <button type="button" className="undo" onClick={() => change(status.undo!)}>Undo</button>}
             {status.link && <input ref={linkBox} type="text" readOnly aria-label="Your link" value={status.link} />}
           </>}</div>
+          {kind.season && <p className="small-print">They see a countdown until 12.00 midnight on 1 January where they are, then your wish. The link stops working after 1 January.</p>}
           <p className="small-print">Anyone who has the link can read the names and the message.</p>
         </section>
       </div>

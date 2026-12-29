@@ -35,7 +35,7 @@ export default function Page() {
       <h2>What are you celebrating?</h2>
       <div className="tiles">
         {Object.entries(occasions).map(([id, o]) => (
-          <a className="tile" key={id} href={`/wishes/${id}/`}>
+          <a className={o.season ? 'tile season' : 'tile'} key={id} href={`/wishes/${id}/`}>
             <Picture occasion={id} design={o.cover} /><span className="name">{o.label}</span>
           </a>
         ))}

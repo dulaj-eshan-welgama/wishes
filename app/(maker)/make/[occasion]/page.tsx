@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { SeasonOver } from '@/components/new-year/SeasonOver';
 import { Maker } from '@/components/Maker';
 import { occasionPages, occasions } from '@/occasions';
 
@@ -12,5 +13,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function Page({ params }: Props) {
-  return <Maker occasion={(await params).occasion} />;
+  const { occasion } = await params;
+  if (!occasions[occasion].season) return <Maker occasion={occasion} />;
+  return <><SeasonOver /><div className="season"><Maker occasion={occasion} /></div></>;
 }

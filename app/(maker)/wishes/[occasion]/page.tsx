@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
+import { SeasonOver } from '@/components/new-year/SeasonOver';
 import { backdrop, DesignCard, Picture } from '@/components/DesignCard';
 import { isArt, pictureOf } from '@/lib/art';
 import { occasionPages, occasions } from '@/occasions';
@@ -18,14 +19,15 @@ export default async function Page({ params }: Props) {
   const { occasion } = await params, o = occasions[occasion];
   const flat = Object.keys(o.designs).filter(isArt), deep = Object.keys(o.designs).filter(d => !isArt(d));
   const list = (designs: string[]) => <div className="designs">{designs.map(d => <DesignCard key={d} occasion={occasion} design={d} />)}</div>;
-  return (
-    <main className="wrap occasion">
+  return <>
+    {o.season && <SeasonOver />}
+    <main className={o.season ? 'wrap occasion season' : 'wrap occasion'}>
       <div className="banner" style={backdrop(occasion, o.designs[o.cover].theme)}>
         <div><h1>{o.title}</h1><p>{o.line}</p></div>
         {isArt(o.cover) ? <Picture occasion={occasion} design={o.cover} /> : <Image src={pictureOf(o.cover)} alt="" width={640} height={640} preload />}
       </div>
       <h2>Choose a design</h2>
-      {flat.length ? <><h3>2D designs</h3>{list(flat)}<h3>3D designs</h3>{list(deep)}</> : list(deep)}
+      {!deep.length ? list(flat) : flat.length ? <><h3>2D designs</h3>{list(flat)}<h3>3D designs</h3>{list(deep)}</> : list(deep)}
     </main>
-  );
+  </>;
 }
