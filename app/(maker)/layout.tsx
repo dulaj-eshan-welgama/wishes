@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
+import { icons } from '@/lib/meta';
 import { SiteFooter } from '@/components/SiteFooter';
 import { SiteHeader } from '@/components/SiteHeader';
 import '../fonts.css';
@@ -9,7 +10,7 @@ import './maker.css';
 export const metadata: Metadata = {
   title: { default: 'Wishes: 3D cards you send as a link', template: '%s | Wishes' },
   description: 'Make a 3D birthday, graduation, wedding or Valentine wish and send it on WhatsApp.',
-  icons: '/images/icon.svg'
+  icons
 };
 export const viewport: Viewport = { themeColor: '#ffffff' };
 

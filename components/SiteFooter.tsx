@@ -5,7 +5,7 @@ export function SiteFooter() {
     <footer className="site-footer">
       <div className="wrap">
         <div>
-          <a className="logo" href="/"><img src="/images/icon.svg" alt="" width={34} height={34} />Wishes</a>
+          <a className="logo" href="/"><img src="/images/wishes-logo-white.webp" alt="Wishes" width={480} height={178} /></a>
           <p>3D wishes you send as a link.</p>
         </div>
         <nav aria-label="Wishes"><h2>Wishes</h2>{wishLinks.map(l => <a key={l.href} href={l.href}>{l.label}</a>)}</nav>
