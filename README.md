@@ -27,7 +27,7 @@ Open http://localhost:3000. To try it on a phone on the same Wi-Fi, open the "Ne
 | `components/SceneView.tsx` | Shows a 3D design, or its picture where 3D is not available |
 | `occasions/` | One file for each occasion: words (English, Sinhala, Tamil), message ideas, colours and designs |
 | `components/DesignView.tsx`, `lib/art.ts` | Shows a 3D design or a 2D one in its envelope. `lib/art.ts` lists the 2D designs |
-| `art/` | Draws the 2D pictures into `public/images/`. Run `npm run art` after a change |
+| `art/` | Draws the 2D pictures. `npm run art` makes the cut-out pictures in `public/images/`. `python3 art/cards.py` makes the wish cards in `public/art/`, with the greeting in three languages |
 | `scenes/` | One file for each 3D design, plus `stage.js` and `kit.js`, which they share |
 | `lib/motion.ts`, `app/motion.css` | The five text animations |
 | `lib/wish.ts` | Turns a wish into a link and back |
@@ -89,7 +89,8 @@ Send them `https://your-site/account/?reset=` followed by the code. It works onc
 1. Copy `occasions/birthday.ts`, for example to `occasions/new-year.ts`, and change the words, colours and designs.
 2. Add it to the list in `occasions/index.ts`. The menu, home page and its own pages follow from that.
 3. Add `public/images/share-<occasion>.jpg` (1200 x 630), the picture WhatsApp shows with the link.
-4. For a new 3D design, add a file in `scenes/`, list it in `scenes/index.ts` and in the occasion's `designs`, and add `<design>.webp` (640 x 640, clear background) and `<design>-small.webp` (400 x 320) to `public/images/`.
+4. For a new 2D wish card, draw it in `art/cards.py`, run that file, and list the design in `lib/art.ts`. Design names can have up to 20 letters.
+5. For a new 3D design, add a file in `scenes/`, list it in `scenes/index.ts` and in the occasion's `designs`, and add `<design>.webp` (640 x 640, clear background) and `<design>-small.webp` (400 x 320) to `public/images/`.
 
 ## Fonts
 

@@ -14,7 +14,7 @@
 .seal{fill:var(--button-ink)}
 .heart{fill:var(--button)}
 /* A finished card keeps its own shape and has rounded corners. */
-.art-box .whole{width:auto!important;height:auto!important;max-width:100%;max-height:100%;margin:auto;border-radius:16px;box-shadow:0 8px 24px rgba(15,29,54,.22)}
+.art-box .whole{width:auto!important;height:auto!important;max-width:100%;max-height:calc(100% - 14px);margin:auto;border-radius:16px;box-shadow:0 8px 24px rgba(15,29,54,.22)}
 /* The flap lifts, the picture rises and the envelope drops away. */
 .out .top{transform:scaleY(0);transition:transform .3s ease-in}
 .out .back .flap{transform:scaleY(-1);transition:transform .3s .3s ease-out}
