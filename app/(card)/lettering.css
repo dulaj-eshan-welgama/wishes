@@ -1,0 +1,77 @@
+/* The text style of each design (look in lib/lettering.ts). Fonts are in app/card-fonts.css.
+   Every colour is made from the ink and the button of the chosen background, so the name stays readable on all of them. */
+[data-look]{--soft-ink:color-mix(in srgb,var(--ink) 45%,var(--bg));--deep:color-mix(in srgb,var(--bg) 60%,#000)}
+[data-look] :is(h1,.sign,.caption){font-family:var(--name),var(--si),var(--ta),system-ui,sans-serif}
+[data-look] main{overflow:clip}
+[data-look] h1{line-height:1.2}
+[data-look] #letter h1{font-size:32px}
+[data-look] .sign{font-size:1.25em;font-weight:400;line-height:1.35}
+/* Fonts that are easy to read are used for the message too. The others leave it in the font of the site. */
+[data-body] .msg{font-family:var(--name),var(--si),var(--ta),system-ui,sans-serif;line-height:1.5}
+[data-look] :is(h1,.sign,.msg):is(:lang(si),:lang(ta)){line-height:1.55}
+[data-body] .msg:is(:lang(si),:lang(ta)){font-size:1.08em}
+
+/* The small drawing under the name. It takes the colour of the text and comes in after it. */
+[data-look=swash]{--deco:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 30'%3E%3Cpath d='M6 20C50 2 84 6 104 16M136 16C156 6 190 2 234 20' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' /%3E%3Cpath transform='translate(120 17)' d='M0 6C-10-2-9-10-4.500-10-1.500-10 0-7 0-6 0-7 1.500-10 4.500-10 9-10 10-2 0 6Z'/%3E%3C/svg%3E")}
+[data-look=glow]{--deco:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 30'%3E%3Cpath transform='translate(88 17) scale(0.8)' d='M0 6C-10-2-9-10-4.500-10-1.500-10 0-7 0-6 0-7 1.500-10 4.500-10 9-10 10-2 0 6Z'/%3E%3Cpath transform='translate(120 17) scale(1.2)' d='M0 6C-10-2-9-10-4.500-10-1.500-10 0-7 0-6 0-7 1.500-10 4.500-10 9-10 10-2 0 6Z'/%3E%3Cpath transform='translate(152 17) scale(0.8)' d='M0 6C-10-2-9-10-4.500-10-1.500-10 0-7 0-6 0-7 1.500-10 4.500-10 9-10 10-2 0 6Z'/%3E%3C/svg%3E")}
+[data-look=wave]{--deco:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 30'%3E%3Cpath d='M8 18q14-14 28 0t28 0 28 0 28 0 28 0 28 0 28 0 28 0' fill='none' stroke='%23000' stroke-width='4' stroke-linecap='round' stroke-linejoin='round' /%3E%3C/svg%3E")}
+[data-look=hop]{--deco:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 30'%3E%3Ccircle cx='40' cy='20' r='6'/%3E%3Ccircle cx='72' cy='10' r='6'/%3E%3Ccircle cx='104' cy='20' r='6'/%3E%3Ccircle cx='136' cy='10' r='6'/%3E%3Ccircle cx='168' cy='20' r='6'/%3E%3Ccircle cx='200' cy='10' r='6'/%3E%3C/svg%3E")}
+[data-look=sprinkles]{--deco:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 30'%3E%3Cpath d='M20 20l10-8M56 10l12 6M94 22l12-8M130 10l12 8M170 20l10-10M206 10l12 6' fill='none' stroke='%23000' stroke-width='6' stroke-linecap='round' stroke-linejoin='round' /%3E%3C/svg%3E")}
+[data-look=underline]{--deco:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 30'%3E%3Cpath d='M8 12C80 4 170 6 232 10M40 24C100 16 160 17 206 20' fill='none' stroke='%23000' stroke-width='4' stroke-linecap='round' stroke-linejoin='round' /%3E%3C/svg%3E")}
+[data-look=ruled]{--deco:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 30'%3E%3Cpath d='M8 9H232M8 22H170' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' /%3E%3C/svg%3E")}
+[data-look=dashes]{--deco:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 30'%3E%3Cpath d='M8 15H232' fill='none' stroke='%23000' stroke-width='5' stroke-linecap='round' stroke-linejoin='round' stroke-dasharray='16 12'/%3E%3C/svg%3E")}
+[data-look=dots]{--deco:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 30'%3E%3Cpath d='M8 15H92M148 15H232' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' /%3E%3Ccircle cx='106' cy='15' r='4'/%3E%3Ccircle cx='120' cy='15' r='6'/%3E%3Ccircle cx='134' cy='15' r='4'/%3E%3C/svg%3E")}
+[data-look=seal]{--deco:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 30'%3E%3Cpath d='M8 15H98M142 15H232' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' /%3E%3Cpath d='M120 3l4 8 8 4-8 4-4 8-4-8-8-4 8-4Z'/%3E%3C/svg%3E")}
+[data-look=flame]{--deco:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 30'%3E%3Cpath transform='translate(64 28) scale(0.6)' d='M0 0C-8-4-8-11 0-24 8-11 8-4 0 0Z'/%3E%3Cpath transform='translate(92 28) scale(0.8)' d='M0 0C-8-4-8-11 0-24 8-11 8-4 0 0Z'/%3E%3Cpath transform='translate(120 28) scale(1.05)' d='M0 0C-8-4-8-11 0-24 8-11 8-4 0 0Z'/%3E%3Cpath transform='translate(148 28) scale(0.8)' d='M0 0C-8-4-8-11 0-24 8-11 8-4 0 0Z'/%3E%3Cpath transform='translate(176 28) scale(0.6)' d='M0 0C-8-4-8-11 0-24 8-11 8-4 0 0Z'/%3E%3C/svg%3E")}
+[data-look=fine]{--deco:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 30'%3E%3Cpath d='M10 16C70 26 90 4 120 14 150 24 170 4 230 14' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' /%3E%3C/svg%3E")}
+[data-look=vine]{--deco:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 30'%3E%3Cpath d='M10 16C60 4 90 28 120 15 150 2 180 26 230 14' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' /%3E%3Cpath transform='translate(44 11) rotate(-50)' d='M0 0C4-8 12-8 16 0 12 5 4 5 0 0Z'/%3E%3Cpath transform='translate(78 18) rotate(40)' d='M0 0C4-8 12-8 16 0 12 5 4 5 0 0Z'/%3E%3Cpath transform='translate(112 18) rotate(-60)' d='M0 0C4-8 12-8 16 0 12 5 4 5 0 0Z'/%3E%3Cpath transform='translate(146 9) rotate(35)' d='M0 0C4-8 12-8 16 0 12 5 4 5 0 0Z'/%3E%3Cpath transform='translate(180 14) rotate(-40)' d='M0 0C4-8 12-8 16 0 12 5 4 5 0 0Z'/%3E%3C/svg%3E")}
+[data-look=speed]{--deco:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 30'%3E%3Cpath d='M8 8H150M30 17H210M70 26H232' fill='none' stroke='%23000' stroke-width='4' stroke-linecap='round' stroke-linejoin='round' /%3E%3C/svg%3E")}
+[data-look=chalk]{--deco:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 30'%3E%3Cpath d='M10 18C40 8 60 24 90 14S150 8 176 17 214 12 230 16' fill='none' stroke='%23000' stroke-width='5' stroke-linecap='round' stroke-linejoin='round' stroke-dasharray='26 5 14 4'/%3E%3C/svg%3E")}
+[data-look=slab]{--deco:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 30'%3E%3Cpath d='M8 6h224v9H8ZM8 20h224v3H8Z'/%3E%3C/svg%3E")}
+[data-look] h1::after{content:"";display:none;width:min(5.4em,70%);aspect-ratio:8;margin:.1em auto 0;background:currentColor;-webkit-mask:var(--deco) 50%/contain no-repeat;mask:var(--deco) 50%/contain no-repeat;opacity:.85}
+[data-look=swash] h1::after,[data-look=glow] h1::after,[data-look=wave] h1::after,[data-look=hop] h1::after,[data-look=sprinkles] h1::after,[data-look=underline] h1::after,[data-look=ruled] h1::after,[data-look=dashes] h1::after,[data-look=dots] h1::after,[data-look=seal] h1::after,[data-look=flame] h1::after,[data-look=fine] h1::after,[data-look=vine] h1::after,[data-look=speed] h1::after,[data-look=chalk] h1::after,[data-look=slab] h1::after{display:block}
+.play[data-motion] h1::after{animation:draw .8s 1.1s ease-out both}
+.play#letter h1::after{animation-delay:1.8s}
+@keyframes draw{from{-webkit-clip-path:inset(0 100% 0 0);clip-path:inset(0 100% 0 0)}to{-webkit-clip-path:inset(0);clip-path:inset(0)}}
+
+/* Colour and shadow */
+[data-look=glow] h1{text-shadow:0 0 .5em var(--petal),0 0 .16em color-mix(in srgb,var(--petal) 40%,transparent)}
+[data-look=pop] h1{text-shadow:.055em .055em 0 var(--glow),.1em .1em 0 color-mix(in srgb,var(--ink) 40%,transparent)}
+[data-look=lift] h1{text-shadow:0 .04em 0 var(--soft-ink),0 .16em .22em rgba(0,0,0,.28)}
+[data-look=block] h1{letter-spacing:.03em;text-shadow:.045em .045em 0 var(--bg),.09em .09em 0 var(--soft-ink)}
+[data-look=icing] h1{letter-spacing:.02em;text-shadow:0 .05em 0 var(--soft-ink),0 .1em 0 var(--soft-ink),0 .16em .14em rgba(0,0,0,.22)}
+[data-look=stack] h1{letter-spacing:.01em;text-shadow:.06em .06em 0 var(--bg),.09em .09em 0 var(--button)}
+[data-look=print] h1{text-shadow:-.035em .035em 0 color-mix(in srgb,var(--button) 45%,transparent)}
+[data-look=flame] h1{text-shadow:0 0 .6em var(--core)}
+[data-look=speed] h1{text-shadow:-.05em .03em 0 color-mix(in srgb,var(--ink) 35%,transparent),-.1em .06em 0 color-mix(in srgb,var(--ink) 18%,transparent)}
+[data-look=foil] h1 .w>span{background:linear-gradient(170deg,var(--ink) 25%,color-mix(in srgb,var(--ink) 75%,var(--core)) 50%,var(--ink) 75%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+
+/* Letters with an edge or on a shape */
+[data-look=sticker] h1,[data-look=sticker-tilt] h1,[data-look=comic] h1,[data-look=varsity] h1{color:var(--button-ink);-webkit-text-stroke:.16em var(--button);paint-order:stroke fill;stroke-linejoin:round;letter-spacing:.05em}
+[data-look=sticker-tilt] h1{transform:rotate(-3deg);letter-spacing:.03em}
+[data-look=comic] h1{transform:skew(-5deg);letter-spacing:.06em;text-shadow:.09em .09em 0 var(--deep)}
+[data-look=varsity] h1{color:var(--ink);text-transform:uppercase;letter-spacing:.1em;-webkit-text-stroke-width:.2em}
+[data-look=sticker] h1{-webkit-text-stroke-width:.13em}
+[data-look=marker] h1{background:linear-gradient(transparent 62%,color-mix(in srgb,var(--button) 28%,transparent) 62% 90%,transparent 90%);width:fit-content;padding:0 .25em;margin-inline:auto}
+[data-look=tag] h1{width:fit-content;max-width:100%;margin-inline:auto;padding:.1em .5em;border-radius:.3em;background:var(--button);color:var(--button-ink);transform:rotate(-2deg)}
+[data-look=frame] h1{width:fit-content;max-width:100%;margin-inline:auto;padding:.12em .6em;border:2px solid;outline:1px solid;outline-offset:4px;border-radius:.2em}
+[data-look=rules] h1{width:fit-content;max-width:100%;margin-inline:auto;padding:.08em .4em .16em;border-block:1px solid}
+
+/* Letter shapes */
+[data-look=foil] h1,[data-look=slab] h1{text-transform:uppercase;letter-spacing:.06em}
+[data-look=chalk] h1{letter-spacing:.03em;opacity:.95}
+[data-look=hop] h1 .w:nth-child(even){position:relative;top:-.08em}
+[data-look=hop] h1 .w:nth-child(odd){position:relative;top:.05em}
+[data-look=sprinkles] h1 .w:nth-child(3n+2){color:color-mix(in srgb,var(--ink) 80%,var(--button))}
+[data-look=sprinkles] h1 .w:nth-child(3n){color:color-mix(in srgb,var(--ink) 80%,var(--core))}
+
+@media (min-width:760px) and (min-aspect-ratio:1/1){
+  [data-look] h1::after{margin-left:0;-webkit-mask-position:0;mask-position:0}
+  [data-look] #letter h1{font-size:48px}
+  [data-look] h1{transform-origin:0 50%}
+  [data-look=marker] h1,[data-look=tag] h1,[data-look=frame] h1,[data-look=rules] h1{margin-left:0}
+}
+@media (max-height:600px){[data-look] h1::after{width:min(4em,60%)}}
+@media (max-height:600px) and (max-width:759px){[data-look] #letter h1{font-size:25px}}
+@media (max-height:480px) and (min-width:600px){[data-look] #letter h1{font-size:28px}}
+@media (prefers-reduced-motion:reduce){.play[data-motion] h1::after{animation:none}}
