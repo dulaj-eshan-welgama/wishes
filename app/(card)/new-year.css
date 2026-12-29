@@ -188,6 +188,20 @@
   .gold-mosque:not(.ny-wait) section{max-width:none;display:grid;grid-template-columns:min(52vw,118vh) 1fr;column-gap:20px;align-content:center;align-items:center}
   .ny-drawing{grid-area:1/1/9/2;width:100%!important;margin:0}
 }
+/* London: laid out like the Lotus Tower, in the letters of an old newspaper. */
+.london-midnight{--art:0px}
+.ny-wish.london-midnight main,.ny-opening.london-midnight main{display:flex;align-items:stretch;justify-content:center;min-height:100vh;min-height:100svh;padding:22px 20px 20px}
+.london-midnight:not(.ny-wait) section{display:flex;flex-direction:column;align-items:center}
+.london-midnight #actions{margin-top:auto}
+.ny-plain{width:auto!important;margin:0 auto;font:600 62px/1.1 Playfair,serif;font-variant-numeric:lining-nums;letter-spacing:.06em;color:#ffd9a6}
+.ny-wish.london-midnight .ny-greeting{font:600 30px/1.25 Playfair,var(--head)}
+.london-midnight .ny-name{font:600 21px/1.4 Playfair,var(--head);margin-top:6px}
+.london-midnight .msg{max-width:21em;margin-top:2px;font-size:17px}
+.london-midnight .ny-from{font:600 20px/1.4 Playfair,var(--head);margin:4px 0 12px;color:#ffd9a6}
+.ny-wish.london-midnight.wordy .ny-page>canvas{opacity:.5}
+@media (max-height:700px){.ny-plain{font-size:44px}.ny-wish.london-midnight .ny-greeting{font-size:23px}.london-midnight .msg{font-size:15px}.london-midnight .ny-name,.london-midnight .ny-from{font-size:17px;margin:2px 0}}
+@media (min-aspect-ratio:1/1){.ny-wish.london-midnight main,.ny-opening.london-midnight main{width:54%;padding:20px 0 20px 4%}.london-midnight:not(.ny-wait) section{justify-content:center}.london-midnight #actions{margin-top:12px}}
+@media (min-aspect-ratio:1/1) and (min-height:700px){.ny-plain{font-size:120px}.ny-wish.london-midnight .ny-greeting{font-size:52px}.london-midnight .msg{font-size:22px}.london-midnight .ny-name,.london-midnight .ny-from{font-size:26px}}
 /* Starry night: black, with the wish itself in spaced silver glitter capitals. No drawing at the foot. */
 .starry-night{--art:0px}
 .starry-night main{padding-bottom:20px}
@@ -204,8 +218,8 @@
 .ny section:not(.play) .glitter .w>span,.ny-silver>span:not(.ny-last-digit){animation:sparkle 1.6s steps(1) infinite}
 @keyframes sparkle{25%{background-position:31px 57px}50%{background-position:67px 13px}75%{background-position:11px 83px}}
 .ny-silver{--size:64px;width:auto!important;margin:14px auto 6px;letter-spacing:.12em;line-height:1.15!important}
-.ny-silver span{display:inline-block}
-.ny-last-digit{position:relative}.ny-silver .digit.new{position:absolute;inset:0 auto auto 0}
+.ny-silver span,.ny-plain span{display:inline-block}
+.ny-last-digit{position:relative}.ny-silver .digit.new,.ny-plain .digit.new{position:absolute;inset:0 auto auto 0}
 .ny-silver .digit.old{animation:fall .7s cubic-bezier(.4,0,.6,1) .1s both}
 .ny-silver .digit.new{animation:new .9s cubic-bezier(.2,.7,.2,1) .35s both,sparkle 1.6s steps(1) 1.2s infinite}
 .ny-opening .ny-silver .digit.old{animation:none}.ny-opening .ny-silver .digit.new{animation:none;opacity:0}
@@ -229,4 +243,4 @@
   .ny-scene{left:54%;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 15%);mask:linear-gradient(90deg,transparent,#000 15%)}
   .ny-year{width:170px}.ny .btn{min-height:44px}
 }
-@media (prefers-reduced-motion:reduce){.ny *{animation:none!important;transition:none!important}.digit.old,.roll .out{display:none}.ny-silver .digit.new{position:static}}
+@media (prefers-reduced-motion:reduce){.ny *{animation:none!important;transition:none!important}.digit.old,.roll .out{display:none}.ny-silver .digit.new,.ny-plain .digit.new{position:static}}
