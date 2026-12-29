@@ -10,6 +10,7 @@ const steps = [
 ];
 const favourites = [['birthday', 'party-balloons'], ['valentine', 'tea-for-two'], ['graduation', 'book-stack'], ['birthday', 'king-coconut'], ['wedding', 'wedding-lamp'], ['valentine', 'elephant-pair']];
 const questions = [
+  ['Do I need an account?', 'Yes, to make a wish. It is free and takes an email and a password. The person who gets your wish does not need one.'],
   ['Do they need an app to open it?', 'No. The link opens in the browser that is already on their phone or computer.'],
   ['Will it work on a slow connection?', 'Yes. Each wish is smaller than a typical photo. If a phone can’t show a 3D design, it shows a picture of it with your message.'],
   ['Can I change a wish after I send it?', 'No. Your message is stored inside the link, so a sent link stays the same. Make the change here and send the new link.'],

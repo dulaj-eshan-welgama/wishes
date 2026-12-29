@@ -8,6 +8,7 @@ import { occasions } from '@/occasions';
 import type { Occasion, Wish } from '@/occasions/types';
 import { DesignLabel } from './DesignLabel';
 import { Picks } from './Picks';
+import { SignInGate, useSignIn } from './SignInGate';
 import { Words } from './Words';
 
 type Draft = Wish & { note?: string | null; noteLang?: string };
@@ -27,29 +28,13 @@ const cardOf = (kind: Occasion, d: Draft): Wish => ({
   message: d.message, lang: d.lang, theme: d.theme, design: d.design, motion: d.motion
 });
 
-// On a slow phone people can fill in the form before its code has arrived. Reads what they entered.
-function readEarly(kind: Occasion): Partial<Draft> {
-  if (typeof document === 'undefined') return {};
-  const early: Partial<Draft> = {};
-  for (const k of ['to', 'from', 'message', 'note'] as const) {
-    const el = document.getElementById(k) as HTMLInputElement | HTMLTextAreaElement | null;
-    if (el && el.value !== el.defaultValue) early[k] = el.value;
-  }
-  for (const [name, k] of [['design', 'design'], ['theme', 'theme'], ['lang', 'lang'], ['motion', 'motion'], ['note-lang', 'noteLang']] as const) {
-    const el = document.querySelector<HTMLInputElement>(`input[name=${name}]:checked`);
-    if (el && !el.defaultChecked) early[k] = el.value;
-  }
-  if (early.design && !early.theme) early.theme = kind.designs[early.design].theme;
-  return early;
-}
-
 // The form that makes a wish. Designs, languages, colours and message ideas come from the occasion file.
 export function Maker({ occasion }: { occasion: string }) {
   const kind = occasions[occasion], KEY = 'wishes-draft-' + occasion;
   const languages = Object.entries(kind.words).map(([id, w]) => ({ id, label: w.label }));
   // The names start empty, so nobody sends the sample names by mistake. The preview shows the sample until then.
   const [wish, setWish] = useState<Draft>({ ...kind.sample, to: '', from: '' });
-  const [early] = useState(() => readEarly(kind));
+  const gate = useSignIn(), { locked } = gate;    // only people who are signed in can fill in and send
   const [opened, setOpened] = useState(true);
   const [ready, setReady] = useState(0);          // goes up when the preview has loaded
   const [full, setFull] = useState(false);
@@ -73,7 +58,7 @@ export function Maker({ occasion }: { occasion: string }) {
       if (saved.design !== design) Object.assign(chosen, { design, theme: kind.designs[design].theme });
       history.replaceState(null, '', location.pathname + location.search);
     }
-    setWish(w => ({ ...w, ...saved, ...chosen, ...early }));
+    setWish(w => ({ ...w, ...saved, ...chosen }));
     const listen = (e: globalThis.MessageEvent) => {
       if (e.source === frame.current?.contentWindow && e.data?.app === 'wishes' && e.data.ready) setReady(n => n + 1);
     };
@@ -81,7 +66,7 @@ export function Maker({ occasion }: { occasion: string }) {
     // The preview may have loaded before this page was ready to listen.
     if (frame.current) frame.current.src = `../../wish/${occasion}/#${occasion}`;
     return () => removeEventListener('message', listen);
-  }, [early, occasion, KEY, kind]);
+  }, [occasion, KEY, kind]);
 
   const cardKey = JSON.stringify(cardOf(kind, wish));
   useEffect(() => { setLink(linkFor(occasion, JSON.parse(cardKey))); post({ wish: JSON.parse(cardKey) }); }, [cardKey, ready, post, occasion]);
@@ -131,6 +116,7 @@ export function Maker({ occasion }: { occasion: string }) {
     return true;
   }
   function send(e: MouseEvent) {
+    if (locked) return e.preventDefault();
     if (missing()) return e.preventDefault();
     if (offline()) { e.preventDefault(); setStatus({ text: warning }); }
   }
@@ -139,7 +125,7 @@ export function Maker({ occasion }: { occasion: string }) {
     if (status?.link) linkBox.current?.select();
   }, [status]);
   async function copy() {
-    if (missing()) return;
+    if (locked || missing()) return;
     try {
       await navigator.clipboard.writeText(link);
       setStatus({ text: offline() ? 'Link copied. ' + warning : 'Link copied.' });
@@ -159,8 +145,9 @@ export function Maker({ occasion }: { occasion: string }) {
       <div className="top">
         <a href={`/wishes/${occasion}/`}>{kind.title}</a>
         <h1>Make a {kind.thing}</h1>
+        <SignInGate gate={gate} thing={kind.thing} onDone={() => setTimeout(() => document.querySelector<HTMLInputElement>('input[name=design]:checked')?.focus({ preventScroll: true }))} />
       </div>
-      <fieldset className="step">
+      <fieldset className="step" disabled={locked}>
         <legend><span className="num">1</span>Choose a design</legend>
         <Picks name="look" label="2D or 3D" value={flat ? '2d' : '3d'} onPick={id => setLook(id)} options={[{ id: '2d', label: '2D' }, { id: '3d', label: '3D' }]} />
         <Picks name="design" className={flat ? 'flat' : ''} value={known(kind.designs, wish.design)} label="Design"
@@ -181,7 +168,7 @@ export function Maker({ occasion }: { occasion: string }) {
         </div>
       </section>
 
-      <div>
+      <fieldset className="form" aria-label="Your message" disabled={locked}>
         <section className="step">
           <h2><span className="num">2</span>Write your message</h2>
           <div className="two">
@@ -227,7 +214,7 @@ export function Maker({ occasion }: { occasion: string }) {
             <div className="under"><span>They see this in the chat. The link is added below it.</span></div>
           </div>
           <div className="send">
-            <a id="whatsapp" className="btn" data-send href={sendHref} onClick={send} target="_blank" rel="noopener"><Plane />Send on WhatsApp</a>
+            <a id="whatsapp" className="btn" data-send href={locked ? undefined : sendHref} aria-disabled={locked || undefined} onClick={send} target="_blank" rel="noopener"><Plane />Send on WhatsApp</a>
             <button id="copy" className="btn line" type="button" onClick={copy}>Copy link</button>
           </div>
           <div id="status" role="status">{status && <>
@@ -237,12 +224,14 @@ export function Maker({ occasion }: { occasion: string }) {
           </>}</div>
           <p className="small-print">Anyone who has the link can read the names and the message.</p>
         </section>
-      </div>
+      </fieldset>
     </main>
 
     <div className="bar">
       <button id="see" className="btn line" type="button" onClick={() => { setFull(true); show(true); }}>Preview</button>
-      <a className="btn" data-send href={sendHref} onClick={send} target="_blank" rel="noopener">Send on WhatsApp</a>
+      {locked
+        ? <button className="btn" type="button" disabled={gate.user === undefined} onClick={() => gate.setAsking('login')}>Sign in</button>
+        : <a className="btn" data-send href={sendHref} onClick={send} target="_blank" rel="noopener">Send on WhatsApp</a>}
     </div>
   </>;
 }
