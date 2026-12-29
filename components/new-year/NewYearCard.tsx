@@ -16,6 +16,7 @@ const ID = 'new-year';
 type Phase = 'wait' | 'wish' | 'over';
 const phaseAt = (now: number): Phase => (now < starts() ? 'wait' : now < ends() ? 'wish' : 'over');
 const NIGHT = '#0c1321';     // the colour of the pattern behind the countdown and the envelope
+const LOTUS = ['#ffd24a', '#ff7ac8', '#4fe3e0', '#7be39a'];     // the lights of the tower
 const COLOURS = ['#ffc83d', '#ff6f86', '#5fd0d6', '#fff6ea'];
 
 // The page a recipient opens: a countdown to midnight by their own clock, then the wish, then nothing once 1 January is over.
@@ -31,6 +32,7 @@ export function NewYearCard() {
   const [still, setStill] = useState(false);                // the person asked their device for less movement
   const current = useRef<Wish | null>(null);
   const page = useRef<HTMLElement>(null), sky = useRef<HTMLDivElement>(null), letter = useRef<HTMLElement>(null);
+  const show = useRef<ReturnType<typeof startSky> | null>(null);
 
   useEffect(() => {
     const read = () => {
@@ -47,10 +49,17 @@ export function NewYearCard() {
 
   // The clock is read each time, so a phone that slept shows the right time as soon as it wakes.
   useEffect(() => {
-    const tick = () => setNow(Date.now());
-    const timer = setInterval(tick, 250);
+    // It wakes just as each second ends, so the numbers change at an even pace.
+    let timer = 0;
+    const tick = () => {
+      clearTimeout(timer);
+      const t = Date.now();
+      setNow(t);
+      timer = window.setTimeout(tick, ((starts() - t) % 1000 + 1000) % 1000 + 5);
+    };
+    tick();
     document.addEventListener('visibilitychange', tick);
-    return () => { clearInterval(timer); document.removeEventListener('visibilitychange', tick); };
+    return () => { clearTimeout(timer); document.removeEventListener('visibilitychange', tick); };
   }, []);
 
   useEffect(() => {
@@ -80,7 +89,14 @@ export function NewYearCard() {
   // The preview opens the envelope again each time it comes back from the countdown, but not for every change in the form.
   useEffect(() => { setPlaying(true); if (phase !== 'wish') setOpened(false); }, [phase]);
   useEffect(() => { if (phase === 'wish' && !opening && parent === self) letter.current?.focus({ preventScroll: true }); }, [phase, opening]);
-  useEffect(() => (ready && sky.current && phase !== 'wait' ? startSky([...sky.current.querySelectorAll<HTMLCanvasElement>(':scope>canvas')], design, phase === 'wish' && !opening) : undefined), [ready, design, phase, opening, round]);
+  const inside = useRef(opening);
+  useEffect(() => { inside.current = opening; if (!opening) show.current?.begin(); }, [opening]);
+  useEffect(() => {
+    if (!ready || !sky.current || phase === 'wait') return;
+    const it = startSky([...sky.current.querySelectorAll<HTMLCanvasElement>(':scope>canvas')], design, phase === 'wish', inside.current);
+    show.current = it;
+    return () => { it.stop(); show.current = null; };
+  }, [ready, design, phase, round]);
   useEffect(() => {
     const root = document.documentElement;
     root.lang = lang; root.dir = rightToLeft.includes(lang) ? 'rtl' : 'ltr';
@@ -93,10 +109,10 @@ export function NewYearCard() {
     const root = page.current;
     if (!root || !playing || opening) return;
     const part = (name: string) => root.querySelector<HTMLElement>(`[data-part=${name}]`);
-    let t = phase === 'wish' ? 1 : .1;       // the year comes first
+    let t = phase === 'wish' ? .35 : .1;     // the year changes first
     for (const name of ['greeting', 'name', 'message', 'sign']) {
       const el = part(name);
-      if (el) t = timeWords(el, 'bounce', t, Math.min(.12, 2.4 / Math.max(1, el.querySelectorAll('.w').length))) + .3;
+      if (el) t = timeWords(el, 'soft', t, Math.min(.11, 2.2 / Math.max(1, el.querySelectorAll('.w').length))) + .28;
     }
     part('actions')?.style.setProperty('--at', t.toFixed(2) + 's');
     const done = setTimeout(() => setPlaying(false), t * 1000 + 1500);
@@ -107,12 +123,12 @@ export function NewYearCard() {
 
   const fill = (text: string) => text.replace(/\{(to|from)\}/g, (_, k: 'to' | 'from') => card[k]);
   const colours = { '--bg': theme.bg, '--glow': theme.glow, '--ink': theme.ink, '--button': theme.button, '--button-ink': theme.buttonInk };
-  const anim = { className: playing ? 'play' : undefined, 'data-motion': 'bounce' };
+  const anim = { className: playing ? 'play' : undefined, 'data-motion': 'soft' };
   const starry = design === 'starry-night';
   const left = Math.max(0, Math.ceil((starts() - now) / 1000));
 
   return (
-    <div className={`card ny ny-${opening ? 'opening' : phase} ${design}${embedded ? ' embedded' : ''}`} style={colours as CSSProperties} onClick={opening ? () => setOpened(true) : undefined}>
+    <div className={`card ny ny-${opening ? 'opening' : phase} ${design}${card.message.length > 170 ? ' wordy' : ''}${embedded ? ' embedded' : ''}`} style={colours as CSSProperties} onClick={opening ? () => setOpened(true) : undefined}>
       {(phase === 'wait' || opening) && <div className="ny-pattern" aria-hidden="true" />}
       {opening && <Envelope name={card.to || words.greeting} card={sky} onOpen={() => setOpened(true)} />}
       <div className="ny-page" ref={sky}>
@@ -128,7 +144,7 @@ export function NewYearCard() {
           <p>{words.wait}</p>
         </section>}
         {phase === 'wish' && <section key={'wish' + round} ref={letter} tabIndex={-1} onClick={() => setPlaying(false)} {...anim}>
-          {!starry && <><Year /><h1 className="ny-greeting" data-part="greeting"><Words>{words.greeting}</Words></h1></>}
+          {!starry && <><Year colours={design === 'lotus-tower' ? LOTUS : COLOURS} /><h1 className="ny-greeting" data-part="greeting"><Words>{words.greeting}</Words></h1></>}
           {card.to && <p className="ny-name" data-part="name" dir="auto"><Words>{card.to}</Words></p>}
           {starry ? <>
             <h1 className={'glitter ' + lettering(card.message)} data-part="message" dir="auto"><Words>{card.message}</Words></h1>
@@ -148,7 +164,7 @@ export function NewYearCard() {
           <p className="ny-home"><a className="btn" href="/">Wishes</a></p>
         </section>}
       </main>
-      {!starry && <Scene design={design} />}
+      {!starry && design !== 'lotus-tower' && <Scene design={design} />}
       </div>
     </div>
   );
@@ -162,7 +178,7 @@ function Countdown({ left, lang }: { left: number; lang: string }) {
       {units[lang].map((name, i) => {
         const value = Math.floor(rest / SECONDS[i]);
         rest -= value * SECONDS[i];
-        return <div key={i}><b key={value}>{String(value).padStart(2, '0')}</b><span>{name}</span></div>;
+        return <div key={i}><b>{[...String(value).padStart(2, '0')].map((d, at) => <Digit key={at} value={d} />)}</b><span>{name}</span></div>;
       })}
     </div>
   );
@@ -182,11 +198,21 @@ function SilverYear() {
   </p>;
 }
 
+// One digit. When it changes, the old one rolls down and out while the new one rolls in from above. The others stay still.
+function Digit({ value }: { value: string }) {
+  const [shown, setShown] = useState({ now: value, was: '' });
+  if (shown.now !== value) setShown({ now: value, was: shown.now });
+  return <span className="roll">
+    {shown.was && <span className="out" key={'was' + shown.was} aria-hidden="true">{shown.was}</span>}
+    <span className={shown.was ? 'in' : undefined} key={shown.now}>{shown.now}</span>
+  </span>;
+}
+
 // The old year, whose last digit falls away as the new one drops in.
-function Year() {
+function Year({ colours }: { colours: string[] }) {
   const digit = (d: string, i: number, cls = '') => (
     <g transform={`translate(${i * 92} 0)`} key={d + i + cls}><g className={'digit ' + cls}>
-      <path d={digits[d]} fill="none" stroke="#3b1c2c" strokeWidth="16" strokeLinejoin="round" /><path d={digits[d]} fill={COLOURS[i]} />
+      <path d={digits[d]} fill="none" stroke="#3b1c2c" strokeWidth="16" strokeLinejoin="round" /><path d={digits[d]} fill={colours[i]} />
     </g></g>
   );
   const next = String(year);

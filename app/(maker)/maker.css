@@ -110,13 +110,24 @@ textarea{display:block;min-height:128px;resize:vertical}
 
 #stage{height:560px;max-height:82vh;border-radius:16px;overflow:hidden;background:var(--line);box-shadow:0 2px 12px rgba(15,29,54,.08)}
 #stage iframe{display:block;width:100%;height:100%;border:0}
-.tools{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.tools{display:flex;align-items:center;gap:10px;margin-bottom:12px}
 .tools h2{margin-right:auto;font-size:20px}
-.tools button{min-height:44px;padding:6px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--navy);font:600 14px/1.4 var(--font);cursor:pointer}
-.tools button:hover{border-color:var(--red)}
+.tools button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;border:0;background:none;color:var(--navy);font:600 14px/1 var(--font);white-space:nowrap;cursor:pointer}
+.tools svg{flex:none;width:20px;height:20px}
+.switch{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;padding:3px;border-radius:12px;background:#e9edf4}
+.tools .switch button{min-height:38px;padding:0 12px;border-radius:9px;color:var(--soft);transition:background .2s,color .2s}
+.tools .switch button[aria-pressed=true]{background:#fff;color:var(--red);box-shadow:0 1px 4px rgba(15,29,54,.18)}
+.tools .switch button:hover{color:var(--red-dark)}
+.tools .size{min-width:44px;padding:0 12px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.tools .size:hover{border-color:var(--red)}
+/* On a phone the full screen button is only its picture. Its name is still read out. */
+@media (max-width:599px){#preview-box .sticky:not(.full) .size{padding:0}#preview-box .sticky:not(.full) .size span{display:none}}
+@media (max-width:359px){.sticky:not(.full) .tools h2{display:none}.sticky:not(.full) .switch{flex:1}}
 /* Full screen covers everything, the header too. */
 .full{position:fixed!important;inset:0!important;z-index:9;display:grid;grid-template-rows:auto minmax(0,1fr);background:#fff}
-.full .tools{margin:0;padding:8px 16px}
+.full .tools{justify-content:space-between;margin:0;padding:calc(8px + env(safe-area-inset-top)) 12px 8px}
+.full .tools h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.full .size{order:-1;padding-left:6px!important;border-color:transparent!important}
 .full #stage{height:auto!important;min-height:0!important;max-height:none!important;border-radius:0}
 #preview-box{margin-bottom:32px}
 

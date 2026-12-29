@@ -10,6 +10,7 @@ import type { Occasion, Wish } from '@/occasions/types';
 import { DesignLabel } from './DesignLabel';
 import { Picks } from './Picks';
 import { SignInGate, useSignIn } from './SignInGate';
+import { PreviewBar } from './PreviewBar';
 import { Words } from './Words';
 
 type Draft = Wish & { note?: string | null; noteLang?: string; country?: string };
@@ -176,11 +177,7 @@ export function Maker({ occasion }: { occasion: string }) {
 
       <section id="preview-box" aria-label="Preview">
         <div className={full ? 'sticky full' : 'sticky'}>
-          <div className="tools">
-            <h2>Preview</h2>
-            <button id="replay" type="button" onClick={() => show(!opened)}>{kind.season ? (opened ? 'See the countdown' : 'See the wish') : opened ? 'Close it' : 'Open it'}</button>
-            <button id="full" type="button" onClick={() => setFull(!full)}>{full ? 'Back to editing' : 'Full screen'}</button>
-          </div>
+          <PreviewBar views={kind.season ? ['Countdown', 'Wish'] : ['Closed', 'Open']} second={opened} onShow={show} full={full} onFull={() => setFull(!full)} />
           <div id="stage"><iframe id="preview" ref={frame} title={'Preview of your ' + kind.thing} /></div>
         </div>
       </section>

@@ -4,6 +4,7 @@
 // Three canvases: back (stars, behind the drawing), middle (the effect, over the drawing and behind the words)
 // and front (the first big balloons and confetti, which pass over the words once).
 // Every glow is a small picture made once and stamped many times, which is quick even on cheap phones.
+import { LIGHTS, lotusView } from './lotus';
 import { MUTED, starrySky } from './starry';
 
 const COLOURS = ['#ff3d6e', '#ffb52e', '#4fc3ff', '#8dff5a', '#b06bff', '#ff7a2e', '#ffffff'];
@@ -75,33 +76,37 @@ const lanternPicture = () => picture(300, 300, c => {
   c.strokeStyle = '#8a3218'; c.lineWidth = 5; c.beginPath(); c.moveTo(104, 212); c.quadraticCurveTo(150, 232, 196, 212); c.stroke();
 });
 
-// party is false while the countdown runs. Returns a function that stops everything.
-export function startSky(canvases: HTMLCanvasElement[], design: string, party: boolean) {
+// party is false once New Year is over. With hold, everything is made ready and drawn once, and nothing moves until begin():
+// the card then slides out of its envelope as one still picture, and no work is left for the moment it fills the screen.
+export function startSky(canvases: HTMLCanvasElement[], design: string, party: boolean, hold: boolean) {
   const pens = canvases.map(c => c.getContext('2d'));
-  if (pens.some(p => !p)) return () => {};
+  if (pens.some(p => !p)) return { begin() {}, stop() {} };
   const [back, middle, front] = pens as Pen[];
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const clockDesign = design === 'midnight-clock', lanternDesign = design === 'sky-lanterns', starry = design === 'starry-night';
-  const colours = starry ? MUTED : COLOURS;
+  const clockDesign = design === 'midnight-clock', lanternDesign = design === 'sky-lanterns', starry = design === 'starry-night', lotus = design === 'lotus-tower';
+  const soft = starry || lotus;            // lights that open in their own colour, without a white flash
+  const colours = starry ? MUTED : lotus ? LIGHTS : COLOURS;
   const fires = party && !clockDesign;
+  let going = !hold;
   let w = 0, h = 0, frame = 0, last = 0, clock = 0, next = 0, shots = 0, frontUsed = false;
-  let quality = design === 'starry-night' ? .7 : 1, slow = 0;               // goes down when the phone cannot keep up
+  let quality = soft ? .7 : 1, slow = 0;               // goes down when the phone cannot keep up
   let sparks: Spark[] = [], rockets: Rocket[] = [], flashes: Flash[] = [], papers: Paper[] = [], risers: Riser[] = [];
-  const glows = fires ? colours.map(c => glowOf(c, starry ? .05 : .16)) : [], lights = fires ? colours.map(flashOf) : [];
+  const glows = fires ? colours.map(c => glowOf(c, soft ? .05 : .16)) : [], lights = fires ? colours.map(flashOf) : [];
   const white = colours.length - 1;
-  let night: ReturnType<typeof starrySky> | null = null;
-  const stars = clockDesign || starry ? [] : Array.from({ length: 80 }, () => ({ x: Math.random(), y: Math.random() * .7, r: between(.6, 1.7), at: between(0, 6) }));
+  let night: ReturnType<typeof starrySky> | null = null, view: ReturnType<typeof lotusView> | null = null;
+  const stars = clockDesign || soft ? [] : Array.from({ length: 80 }, () => ({ x: Math.random(), y: Math.random() * .7, r: between(.6, 1.7), at: between(0, 6) }));
 
   const size = () => {
     // Glows are soft, so the middle canvas can be coarser than the screen.
     canvases.forEach((canvas, i) => {
-      const dpr = Math.min(devicePixelRatio || 1, i === 1 && fires ? 1.5 : 2);
+      const dpr = Math.min(devicePixelRatio || 1, i === 1 && fires && !lotus ? 1.5 : 2);
       w = canvas.clientWidth; h = canvas.clientHeight;
       canvas.width = w * dpr; canvas.height = h * dpr;
       pens[i]!.setTransform(dpr, 0, 0, dpr, 0, 0);
     });
     if (starry) night = starrySky(w, h, Math.min(devicePixelRatio || 1, 2));
-    if (still) draw(0);
+    if (lotus) view = lotusView(w, h, Math.min(devicePixelRatio || 1, 2));
+    if (still || !going) draw(0);
   };
 
   function burst(x: number, y: number, kind = Math.random()) {
@@ -128,14 +133,22 @@ export function startSky(canvases: HTMLCanvasElement[], design: string, party: b
   }
   // One shot in each part of the screen in turn, so they come from everywhere.
   const spots = [[.5, .3], [.18, .2], [.82, .26], [.24, .56], [.78, .6], [.5, .12], [.12, .38], [.9, .44], [.5, .68]];
-  const place = () => { const [x, y] = spots[shots++ % spots.length]; return { x: w * (x + between(-.08, .08)), y: h * (y + between(-.06, .06)) * (lanternDesign ? .7 : 1) }; };
+  const place = () => { const [x, y] = spots[shots++ % spots.length]; return { x: w * (x + between(-.08, .08)), y: h * (y + between(-.06, .06)) * (lanternDesign ? .7 : lotus ? .78 : 1) }; };
 
+  // One glow. By the lake it is drawn a second time, fainter, in the water.
+  const stamp = (glow: HTMLCanvasElement, x: number, y: number, r: number, alpha: number) => {
+    middle.globalAlpha = alpha; middle.drawImage(glow, x - r, y - r, r * 2, r * 2);
+    if (!view) return;
+    const low = view.mirror(y), tall = r * view.flat;
+    if (low < h + r && y < view.horizon) { back.globalAlpha = alpha * .55; back.drawImage(glow, x - r + Math.sin(low * .5 + clock * 3) * 1.6, low - tall, r * 2, tall * 2); }
+  };
   function fireworks(dt: number) {
+    if (view) { back.save(); back.beginPath(); back.rect(0, view.horizon, w, h); back.clip(); back.globalCompositeOperation = 'lighter'; }
     next -= dt;
     if (next <= 0 && !still && sparks.length < 850 * quality) {
       const p = place();
       if (shots <= 2) burst(p.x, p.y, shots === 1 ? .5 : .1);     // the first two open at once, at midnight itself
-      else rockets.push({ x: p.x, y: h * .92, to: p.y });
+      else rockets.push({ x: p.x, y: view ? view.horizon : h * .92, to: p.y });
       // A big opening, then steady, then calmer to spare the battery. Never more than three flashes a second.
       next = lanternDesign ? between(1.4, 2.4) : clock < 6 ? between(.36, .5) : clock < 40 ? between(.55, 1) : between(1, 1.9);
     }
@@ -143,14 +156,13 @@ export function startSky(canvases: HTMLCanvasElement[], design: string, party: b
     flashes = flashes.filter(f => {
       f.age += dt;
       if (f.age > .7) return false;
-      middle.globalAlpha = (1 - f.age / .7) ** 2 * (starry ? .45 : 1);
-      middle.drawImage(f.glow, f.x - f.r, f.y - f.r, f.r * 2, f.r * 2);
+      stamp(f.glow, f.x, f.y, f.r, (1 - f.age / .7) ** 2 * (soft ? .45 : 1));
       return true;
     });
     middle.globalAlpha = 1;
     rockets = rockets.filter(r => {
       r.y -= h * 1.15 * dt;
-      if (r.y <= r.to) { burst(r.x, r.y); return false; }
+      if (r.y <= r.to) { burst(r.x, r.y, lotus ? between(.25, .8) : undefined); return false; }
       for (let k = 0; k < 5; k++) { middle.globalAlpha = 1 - k * .19; middle.drawImage(glows[white], r.x - 5 + k * .8, r.y + k * 8 - 5, 10 - k * 1.6, 10 - k * 1.6); }
       return true;
     });
@@ -160,17 +172,18 @@ export function startSky(canvases: HTMLCanvasElement[], design: string, party: b
       const drag = Math.exp(-s.drag * dt);
       s.vx *= drag; s.vy = s.vy * drag + s.fall * dt; s.x += s.vx * dt; s.y += s.vy * dt;
       const left = 1 - s.age / s.life, bright = s.twinkle ? (Math.random() < .5 ? .15 : 1) : 1;
-      const r = s.size * (starry ? .5 + left * .4 : s.age < .25 ? 1.5 : .55 + left * .6);
-      middle.globalAlpha = Math.min(1, left * 1.9) * bright * (starry ? Math.min(.85, .1 + s.age * 2.5) : 1);     // quieter, so the thin letters stay readable
-      middle.drawImage(s.age < .22 && !starry ? glows[white] : s.glow, s.x - r, s.y - r, r * 2, r * 2);
+      const r = s.size * (soft ? .5 + left * .4 : s.age < .25 ? 1.5 : .55 + left * .6);
+      let alpha = Math.min(1, left * 1.9) * bright * (soft ? Math.min(lotus ? 1 : .85, .1 + s.age * 2.5) : 1);     // quieter, so the thin letters stay readable
+      stamp(s.age < .22 && !soft ? glows[white] : s.glow, s.x, s.y, r, alpha);
       for (let k = 1; k <= s.tail; k++) {
-        const b = r * (1 - k / (s.tail + 2)) * .75, back = k * .035;
-        middle.globalAlpha *= .72;
-        middle.drawImage(s.glow, s.x - s.vx * back - b, s.y - s.vy * back - b, b * 2, b * 2);
+        const b = r * (1 - k / (s.tail + 2)) * .75, past = k * .035;
+        alpha *= .72;
+        stamp(s.glow, s.x - s.vx * past, s.y - s.vy * past, b, alpha);
       }
       return true;
     });
     middle.globalCompositeOperation = 'source-over'; middle.globalAlpha = 1;
+    if (view) back.restore();
   }
 
   function fillParty() {
@@ -235,11 +248,13 @@ export function startSky(canvases: HTMLCanvasElement[], design: string, party: b
     clock += dt;
     back.clearRect(0, 0, w, h); middle.clearRect(0, 0, w, h);
     if (frontUsed) { front.clearRect(0, 0, w, h); frontUsed = false; }
-    night?.(back, clock);
+    night?.(back, clock); view?.behind(back, clock);
     back.fillStyle = '#fff6ea';
     for (const s of stars) { back.globalAlpha = .45 + .35 * Math.sin(clock * 1.4 + s.at); back.beginPath(); back.arc(s.x * w, s.y * h, s.r, 0, 7); back.fill(); }
     back.globalAlpha = 1;
-    if (fires) fireworks(dt);
+    if (view) { middle.save(); middle.beginPath(); middle.rect(0, 0, w, view.horizon); middle.clip(); }
+    if (fires && going) fireworks(dt);
+    if (view) { view.land(middle, clock); middle.restore(); view.water(back, clock); }
     rise(dt); fallPaper(dt);
   }
   const loop = (now: number) => {
@@ -254,11 +269,16 @@ export function startSky(canvases: HTMLCanvasElement[], design: string, party: b
   size();
   if (party && clockDesign) fillParty();
   if (lanternDesign) fillLanterns();
+  if (!going) draw(0);
+  const start = () => { frame = requestAnimationFrame(t => { last = t; loop(t); }); };
   if (still) {                               // for someone who asked for less movement: one picture, no flashes
     if (fires) { for (const [x, y, k] of [[.18, .16, .1], [.84, .22, .9], [.16, .62, .5]]) burst(w * x, h * y, k); flashes = []; }
     for (const s of sparks) { s.x += s.vx * .4; s.y += s.vy * .4; s.age = .4; s.twinkle = false; }
     draw(0);
-  } else frame = requestAnimationFrame(t => { last = t; loop(t); });
+  } else if (going) start();
   addEventListener('resize', size);
-  return () => { cancelAnimationFrame(frame); removeEventListener('resize', size); pens.forEach(p => p!.clearRect(0, 0, w, h)); };
+  return {
+    begin() { if (!going) { going = true; if (!still) start(); } },
+    stop() { cancelAnimationFrame(frame); removeEventListener('resize', size); pens.forEach(p => p!.clearRect(0, 0, w, h)); }
+  };
 }

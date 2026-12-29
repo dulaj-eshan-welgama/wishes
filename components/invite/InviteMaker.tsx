@@ -1,5 +1,6 @@
 'use client';
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { PreviewBar } from '../PreviewBar';
 import { api, ApiError, messageOf, photoUrl, shrink, type Saved } from '@/lib/api';
 import { isArt, weddingArt } from '@/lib/art';
 import { blank, clean, eventOf, events, hasCouple, letterings, limits, missing, themes, type Invite, type Kind, type Part } from '@/lib/invite';
@@ -157,11 +158,7 @@ export function InviteMaker({ kind }: { kind: Kind }) {
 
       <section id="preview-box" aria-label="Preview">
         <div className={full ? 'sticky full' : 'sticky'}>
-          <div className="tools">
-            <h2>Preview</h2>
-            {!flat && <button type="button" onClick={() => show(!opened)}>{opened ? 'Show the cover' : 'Open it'}</button>}
-            <button type="button" onClick={() => setFull(!full)}>{full ? 'Back to editing' : 'Full screen'}</button>
-          </div>
+          <PreviewBar views={flat ? undefined : ['Cover', 'Inside']} second={opened} onShow={show} full={full} onFull={() => setFull(!full)} />
           <div id="stage" className={flat && !full ? 'small' : undefined}><iframe ref={frame} title="Preview of your invitation" /></div>
         </div>
       </section>
