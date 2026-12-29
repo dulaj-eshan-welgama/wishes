@@ -3,6 +3,7 @@ import { useCallback, useEffect, useState, type FormEvent } from 'react';
 import { api, ApiError, inviteUrl, messageOf, type Counts, type Guest, type Saved, type User } from '@/lib/api';
 import { events, eventOf, nameOf, repliesClosed } from '@/lib/invite';
 import { sayDate } from '@/lib/invite-words';
+import { inviteLinks } from '@/lib/nav';
 import { whatsapp } from '@/lib/wish';
 import { AuthForm } from './AuthForm';
 
@@ -45,17 +46,19 @@ function List({ user, onLeave }: { user: User; onLeave: () => void }) {
   useEffect(() => { api<{ invites: (Saved & Counts)[] }>('invites').then(r => setInvites(r.invites)).catch(e => setError(messageOf(e))); }, []);
   return (
     <main className="wrap account">
-      <div className="top"><h1>My invitations</h1>
+      <div className="top"><h1>{inviteLinks.length || invites?.length ? 'My invitations' : 'My account'}</h1>
         <p>{user.email} <button type="button" className="undo" onClick={() => { api('logout', 'POST', {}).then(onLeave).catch(e => setError(messageOf(e))); }}>Sign out</button></p></div>
       {error && <p className="error" role="alert">{error}</p>}
-      {invites?.length === 0 && <p>You have not made an invitation yet.</p>}
+      {invites?.length === 0 && <p>{inviteLinks.length ? 'You have not made an invitation yet.' : 'You are signed in, so you can make a wish.'}</p>}
       {invites && invites.length > 0 && <ul className="invites">{invites.map(i => (
         <li key={i.id}>
           <a href={'?id=' + i.id}><strong>{nameOf(i.invite)}</strong><span>{kindName(i)}, {sayDate(i.invite.date, 'en', true)}</span></a>
           <p>{i.invite.reply ? <><b>{i.people}</b> {i.people === 1 ? 'person' : 'people'} coming</> : 'Replies are off'}</p>
         </li>
       ))}</ul>}
-      <div className="row"><a className="btn" href="/wedding-website/">Make a wedding website</a><a className="btn line" href="/invitations/">Make an invitation</a></div>
+      <div className="row">{inviteLinks.length
+        ? inviteLinks.map((l, i) => <a key={l.href} className={i ? 'btn line' : 'btn'} href={l.href}>{l.href === '/invitations/' ? 'Make an invitation' : 'Make a wedding website'}</a>)
+        : <a className="btn" href="/#occasions">Make a wish</a>}</div>
     </main>
   );
 }

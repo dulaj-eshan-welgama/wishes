@@ -164,7 +164,7 @@ details p{margin:0;padding:0 18px 18px;max-width:44em}
   .site-header nav{order:0;width:auto;margin:0;padding:0}
   .site-header nav a{padding:0 12px}
   .band{padding-block:56px}
-  .tiles{grid-template-columns:repeat(4,1fr)}
+  .tiles{grid-template-columns:repeat(max(3,var(--tiles) - 1),1fr)}
   .designs{grid-template-columns:repeat(3,minmax(0,1fr))}
   .designs:has(>:nth-child(4):last-child){grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
   .banner{grid-template-columns:1.3fr 1fr;height:260px;padding:0 24px 0 56px;background:radial-gradient(circle at 78% 50%,var(--glow),var(--bg) 46%)}
@@ -193,5 +193,6 @@ details p{margin:0;padding:0 18px 18px;max-width:44em}
 [data-over=new-year] .season{display:none!important}
 [data-over=new-year] .season-over{display:block}
 .tile.season{grid-column:1/-1}
-@media (min-width:900px){.tile.season{grid-column:auto}html:not([data-over]) .tiles{grid-template-columns:repeat(5,1fr)}}
+@media (min-width:900px){.tile.season{grid-column:auto}html:not([data-over]) .tiles{grid-template-columns:repeat(max(3,var(--tiles)),1fr)}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.paused{padding-block:72px 96px;min-height:50vh}.paused p{margin:8px 0 24px}
