@@ -7,6 +7,7 @@ import { decode, known, whatsapp } from '@/lib/wish';
 import { occasions } from '@/occasions';
 import { units } from '@/occasions/new-year';
 import type { Wish } from '@/occasions/types';
+import { WhatsAppButton } from '../WhatsAppButton';
 import { Words } from '../Words';
 import { digits } from './digits';
 import { LEAVE } from './balloons';
@@ -197,7 +198,7 @@ export function NewYearCard() {
           </>}
           </>}
           <div id="actions" data-part="actions">
-            <a id="reply" className="btn" href={whatsapp(fill(words.replyText))} target="_blank" rel="noopener">{words.reply}</a>
+            <WhatsAppButton id="reply" className="btn" href={whatsapp(fill(words.replyText))}>{words.reply}</WhatsAppButton>
             {!embedded && <a className="more" href={`/wishes/${ID}/`}>{words.make}</a>}
           </div>
         </section>}

@@ -1,5 +1,6 @@
 'use client';
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type MouseEvent } from 'react';
+import { countShare } from '@/lib/analytics';
 import { lettering } from '@/lib/lettering';
 import { oldIdea } from '@/lib/old-ideas';
 import { byLetter, motionOf, motions, timeWords } from '@/lib/motion';
@@ -13,6 +14,7 @@ import { DesignLabel } from './DesignLabel';
 import { Picks } from './Picks';
 import { SignInGate, useSignIn } from './SignInGate';
 import { PreviewBar } from './PreviewBar';
+import { WhatsAppButton } from './WhatsAppButton';
 import { Words } from './Words';
 
 type Draft = Wish & { note?: string | null; noteLang?: string; country?: string };
@@ -145,7 +147,8 @@ export function Maker({ occasion }: { occasion: string }) {
   function send(e: MouseEvent) {
     if (locked) return e.preventDefault();
     if (missing()) return e.preventDefault();
-    if (offline()) { e.preventDefault(); setStatus({ text: warning }); }
+    if (offline()) { e.preventDefault(); setStatus({ text: warning }); return; }
+    countShare('whatsapp', occasion, known(kind.designs, wish.design));
   }
   useEffect(() => {
     if (status?.text === warning) document.getElementById('status')?.scrollIntoView({ block: 'nearest', behavior: 'instant' });
@@ -155,6 +158,7 @@ export function Maker({ occasion }: { occasion: string }) {
     if (locked || missing()) return;
     try {
       await navigator.clipboard.writeText(link);
+      countShare('copy_link', occasion, known(kind.designs, wish.design));
       setStatus({ text: offline() ? 'Link copied. ' + warning : 'Link copied.' });
     } catch { setStatus({ text: 'Copy this link:', link }); }
   }
@@ -249,7 +253,7 @@ export function Maker({ occasion }: { occasion: string }) {
             <div className="under"><span>They see this in the chat. The link is added below it.</span></div>
           </div>
           <div className="send">
-            <a id="whatsapp" className="btn" data-send href={locked ? undefined : sendHref} aria-disabled={locked || undefined} onClick={send} target="_blank" rel="noopener"><Plane />Send on WhatsApp</a>
+            <WhatsAppButton id="whatsapp" className="btn" data-send href={sendHref} onClick={send}><Plane />Send on WhatsApp</WhatsAppButton>
             <button id="copy" className="btn line" type="button" onClick={copy}>Copy link</button>
           </div>
           <div id="status" role="status">{status && <>
@@ -267,7 +271,7 @@ export function Maker({ occasion }: { occasion: string }) {
       <button id="see" className="btn line" type="button" onClick={() => { setFull(true); show(true); }}>Preview</button>
       {locked
         ? <button className="btn" type="button" disabled={gate.user === undefined} onClick={() => gate.setAsking('login')}>Sign in</button>
-        : <a className="btn" data-send href={sendHref} onClick={send} target="_blank" rel="noopener">Send on WhatsApp</a>}
+        : <WhatsAppButton className="btn" data-send href={sendHref} onClick={send}>Send on WhatsApp</WhatsAppButton>}
     </div>
   </>;
 }
