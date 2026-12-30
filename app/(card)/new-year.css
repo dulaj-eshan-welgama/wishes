@@ -9,6 +9,8 @@
 @keyframes drift{to{transform:translateY(calc(var(--tile)*-1.27910))}}
 @media (min-width:760px){.ny-wait,.ny-opening{--tile:640px}}
 .ny-wait .ny-page{background:none}
+/* The countdown is dark for every design, so its words are always cream, also when the card itself has dark words. */
+.ny.ny-wait,.ny-wait section{color:#fff6ea}
 .ny-wait .ny-scene{display:none}
 .ny-wait main{padding-bottom:20px!important}
 /* The pattern is quieter behind the words. */
