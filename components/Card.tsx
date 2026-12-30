@@ -8,6 +8,7 @@ import { decode, known, whatsapp } from '@/lib/wish';
 import { occasions } from '@/occasions';
 import type { Wish } from '@/occasions/types';
 import { DesignView } from './DesignView';
+import { WhatsAppButton } from './WhatsAppButton';
 import { Words } from './Words';
 
 type Shown = { occasion: string; card: Wish; damaged?: boolean };
@@ -129,7 +130,7 @@ export function Card({ occasion: fallback }: { occasion: string }) {
             <p id="message" className="msg" data-part="message"><Words>{card.message}</Words></p>
             <p className="sign" data-part="sign"><Words letters={letters}>{fill(words.sign)}</Words></p>
             <div id="actions" data-part="actions">
-              <a id="reply" className="btn" href={whatsapp(fill(words.replyText))} target="_blank" rel="noopener">{words.reply}</a>
+              <WhatsAppButton id="reply" className="btn" href={whatsapp(fill(words.replyText))}>{words.reply}</WhatsAppButton>
               {!embedded && <a id="make" className="more" href={isPaused(shown.occasion) ? '/#occasions' : `/wishes/${shown.occasion}/`}>{words.make}</a>}
             </div>
           </section>

@@ -114,6 +114,15 @@ The wish form is locked until someone signs in: `components/SignInGate.tsx`, use
 - Phones download pictures that are 400 wide, named `<picture>-400.webp`. After adding or changing a `.webp` picture of a design, run `python3 art/small.py`.
 - `vercel.json` lets browsers keep the pictures for an hour, so a changed picture can take that long to show.
 
+## Google Analytics
+
+- `lib/analytics.ts` holds the Measurement ID, which pages are counted and what is sent. While the ID is empty, nothing is loaded.
+- A wish's names and message are after the # sign of its link, and guest and password codes are after the ? sign. Google gets the address without them. Invitations and the account page are not counted at all.
+- WhatsApp buttons on counted pages use `components/WhatsAppButton.tsx`. Do not make them links: Google Analytics can record the address of a pressed link, and that one holds the names and the message.
+- Keep "Enhanced measurement" off in the Google Analytics data stream, as a second guard.
+- A sent wish is counted as the event `share`, with the way it was sent, the occasion and the design. A page view under `/wish/` is a wish that was opened.
+- Visitors from the EU, the UK and Switzerland get no analytics cookies, because the site does not ask for consent.
+
 ## Leave something out for a while
 
 `lib/paused.ts` lists what visitors do not see now: graduation, weddings, invitations and wedding websites. Take a name away to bring it back in the menu, the footer, the home page and on its own pages. Links that were already sent keep opening, guests can still reply, and people can still change an invitation they made.

@@ -5,6 +5,7 @@ import { ends, seasonScript } from '@/lib/new-year';
 import { SiteFooter } from '@/components/SiteFooter';
 import { SiteHeader } from '@/components/SiteHeader';
 import { openOccasions } from '@/occasions';
+import { Analytics } from '@/components/Analytics';
 import '../fonts.css';
 import '../motion.css';
 import './maker.css';
@@ -23,5 +24,5 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { themeColor: '#ffffff' };
 
 export default function Layout({ children }: { children: ReactNode }) {
-  return <html lang="en" suppressHydrationWarning><body><script dangerouslySetInnerHTML={{ __html: seasonScript }} /><SiteHeader />{children}<SiteFooter /></body></html>;
+  return <html lang="en" suppressHydrationWarning><body><script dangerouslySetInnerHTML={{ __html: seasonScript }} /><SiteHeader />{children}<SiteFooter /><Analytics /></body></html>;
 }

@@ -1,5 +1,6 @@
 import type { CSSProperties } from 'react';
 import Image from 'next/image';
+import { measurementId } from '@/lib/analytics';
 import { DesignCard, Picture } from '@/components/DesignCard';
 import { cardOf } from '@/lib/art';
 import { mainAddress } from '@/lib/meta';
@@ -29,7 +30,8 @@ const questions = [
   ['Do they need an app to open it?', 'No. The link opens in the browser that is already on their phone or computer.'],
   ['Will it work on a slow connection?', 'Yes. Each wish is smaller than a typical photo. If a phone can’t show a 3D design, it shows a picture of it with your message.'],
   ['Can I change a wish after I send it?', 'No. Your message is stored inside the link, so a sent link stays the same. Make the change here and send the new link.'],
-  ['Who can read my message?', 'Anyone who has the link. We don’t keep a copy of the names or the message in a wish.']
+  ['Who can read my message?', 'Anyone who has the link. We don’t keep a copy of the names or the message in a wish.'],
+  ...(measurementId ? [['Do you count visits?', 'Yes, with Google Analytics. It tells us which pages are opened, on what kind of device and in which country, and how wishes are sent. It uses cookies in most countries. The names and messages in a wish are never sent to Google.']] : [])
 ];
 
 export default function Page() {
