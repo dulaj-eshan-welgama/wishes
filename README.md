@@ -104,7 +104,15 @@ The wish form is locked until someone signs in: `components/SignInGate.tsx`, use
 2. Add it to the list in `occasions/index.ts`. The menu, home page and its own pages follow from that.
 3. Add `public/images/share-<occasion>.jpg` (1200 x 630), the picture WhatsApp shows with the link.
 4. For a new 2D wish card, draw it in `art/cards.py`, give it a font and style in `lib/lettering.ts` and `art/fonts.py` (run `python3 art/fonts.py` first, then `art/cards.py`), and list the design in `lib/art.ts`. Design names can have up to 20 letters.
-5. For a new 3D design, add a file in `scenes/`, list it in `scenes/index.ts`, in `lib/lettering.ts` and in the occasion's `designs`, and add `<design>.webp` (640 x 640, clear background) and `<design>-small.webp` (400 x 320) to `public/images/`.
+5. For a new 3D design, add a file in `scenes/`, list it in `scenes/index.ts`, in `lib/lettering.ts` and in the occasion's `designs`, and add `<design>.webp` (640 x 640, clear background) and `<design>-small.webp` (400 x 320) to `public/images/`. Then run `python3 art/small.py`.
+
+## Google and speed
+
+- `app/sitemap.ts` lists the pages for Google and `app/robots.ts` points to it. Both follow the menu and `lib/paused.ts`.
+- Every page names its main address on wishes.ddworks.online (`mainAddress` in `lib/meta.ts`), because the site also opens at its vercel.app address. A new page needs that line too.
+- Sent wishes, invitations and the account page say `noindex`, so Google leaves them out.
+- Phones download pictures that are 400 wide, named `<picture>-400.webp`. After adding or changing a `.webp` picture of a design, run `python3 art/small.py`.
+- `vercel.json` lets browsers keep the pictures for an hour, so a changed picture can take that long to show.
 
 ## Leave something out for a while
 

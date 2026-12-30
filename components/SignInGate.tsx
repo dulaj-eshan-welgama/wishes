@@ -34,7 +34,8 @@ export function SignInGate({ gate, thing, onDone }: { gate: Gate; thing: string;
   return <>
     {!user && problem && <div className="gate"><p className="error" role="alert">{problem}</p>
       <button type="button" className="btn line" onClick={check}>Try again</button></div>}
-    {user === null && !problem && <section className="gate" aria-labelledby="gate-title">
+    {/* Until it is known who is signed in, the box is there but not visible. Most visitors get it, and the form does not jump. */}
+    {!user && !problem && <section className="gate" style={user === undefined ? { visibility: 'hidden' } : undefined} aria-labelledby="gate-title">
       <div><h2 id="gate-title">Sign in to make your {thing}</h2>
         <p>You can fill in the form and send your {thing} once you are signed in.</p></div>
       <div className="row">

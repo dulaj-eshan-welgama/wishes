@@ -3,5 +3,9 @@
   "rewrites": [
     { "source": "/api/(.*)", "destination": "https://wishes-api.jesrilanka.workers.dev/api/$1" },
     { "source": "/i/(.*)", "destination": "https://wishes-api.jesrilanka.workers.dev/i/$1" }
+  ],
+  "headers": [
+    { "source": "/api/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] },
+    { "source": "/(art|images)/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=3600, stale-while-revalidate=604800" }] }
   ]
 }
