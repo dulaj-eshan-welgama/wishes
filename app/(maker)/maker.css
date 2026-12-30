@@ -148,7 +148,7 @@ details p{margin:0;padding:0 18px 18px;max-width:44em}
 .site-footer h2{margin-bottom:4px;font-size:15px}
 .site-footer p{margin:4px 0 0}
 .site-footer .line{margin-top:14px;color:var(--gold);font:400 22px/1.4 var(--script)}
-.site-footer .coffee{margin-top:16px;border-color:var(--gold);background:var(--gold);color:var(--navy)}.site-footer .coffee:hover{background:#e8ae44;border-color:#e8ae44}
+.site-footer .kofi{margin-top:16px;border-color:var(--gold);background:var(--gold);color:var(--navy)}.site-footer .kofi:hover{background:#e8ae44;border-color:#e8ae44}
 .site-footer nav a{display:flex;align-items:center;min-height:44px;color:#fff;text-decoration:none}
 .site-footer nav a:hover{text-decoration:underline}
 .site-footer .powered{display:flex;align-items:center;justify-content:center;gap:12px;margin:32px 20px 0;padding-top:20px;border-top:1px solid rgba(255,255,255,.25);font-size:14px}
