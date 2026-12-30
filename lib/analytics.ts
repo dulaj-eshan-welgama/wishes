@@ -1,5 +1,5 @@
 // Google Analytics. The Measurement ID starts with G- and is public, not a secret. While it is empty, nothing is loaded or counted.
-export const measurementId = '';
+export const measurementId = 'G-H8MB57PZPT';
 
 // Only these pages are counted. Invitations and the account page hold guests' names and private codes, so they are left out.
 const COUNTED = /^\/(?:$|wishes\/|make\/|wish\/)/;
