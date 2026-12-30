@@ -16,7 +16,7 @@ export function SiteFooter() {
         {inviteLinks.length > 0 && <nav aria-label="Invitations"><h2>Invitations</h2>{inviteLinks.map(l => <a key={l.href} href={l.href}>{l.label}</a>)}</nav>}
         <nav aria-label="Help"><h2>Help</h2><a href="/#how">How it works</a><a href="/#questions">Questions</a>{account && <a href={account.href}>{account.label}</a>}</nav>
       </div>
-      <p className="powered">Powered by <a href="https://ddworks-website.vercel.app/" target="_blank" rel="noopener"><img src="/images/ddworks-logo-white.svg" alt="DDWorks, make your dream software" width={184} height={60} loading="lazy" /></a></p>
+      <p className="powered">Powered by <a href="https://ddworks.online/" target="_blank" rel="noopener"><img src="/images/ddworks-logo-white.svg" alt="DDWorks, make your dream software" width={184} height={60} loading="lazy" /></a></p>
     </footer>
   );
 }

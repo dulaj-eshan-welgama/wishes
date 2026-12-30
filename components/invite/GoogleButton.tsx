@@ -42,18 +42,19 @@ export function GoogleButton({ onDone, onError }: { onDone: (user: User) => void
       });
       setReady(true);
       // The button needs its width in pixels, which is known only once the dialog around it is open.
+      // Google draws it 40 pixels high and at most 400 wide, so auth.css shows it 1.2 times larger: 48 high, like our own buttons.
       let width = 0;
       watch = new ResizeObserver(([entry]) => {
-        const now = Math.min(400, Math.floor(entry.contentRect.width));
+        const now = Math.min(400, Math.round(entry.contentRect.width / 1.2));
         if (!now || now === width || !at.current) return;
         width = now;
         at.current.replaceChildren();
         google.accounts.id.renderButton(at.current, { type: 'standard', theme: 'outline', size: 'large', text: 'continue_with', logo_alignment: 'center', locale: 'en', width });
       });
-      watch.observe(at.current);
+      watch.observe(at.current.parentElement!);
     }).catch(() => { /* blocked or offline: email and password still work */ });
     return () => { gone = true; watch?.disconnect(); };
   }, []);
 
-  return <div className={ready ? 'google' : undefined}><div ref={at} />{ready && <p>or use your email</p>}</div>;
+  return <div className={ready ? 'google' : undefined}><div className="frame"><div ref={at} /></div>{ready && <p>or use your email</p>}</div>;
 }

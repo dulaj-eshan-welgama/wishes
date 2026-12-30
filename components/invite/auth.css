@@ -10,7 +10,10 @@ dialog::backdrop{background:rgba(15,29,54,.55)}
 .btn:disabled,.btn[aria-disabled=true]{opacity:.6;cursor:not-allowed}
 .btn:is(:disabled,[aria-disabled=true]):hover{background:var(--red);border-color:var(--red)}.btn.line:disabled:hover{background:#fff}
 
-.auth .google>div{min-height:44px;color-scheme:light}
+/* Google's own button, made as wide, high and round as .btn (see GoogleButton.tsx). */
+.auth .google .frame{position:relative;height:48px;border-radius:10px;overflow:hidden;background:#fff;color-scheme:light}
+.auth .google .frame>div{height:40px;transform:scale(1.2);transform-origin:0 0;width:calc(100%/1.2)}
+.auth .google .frame::after{content:"";position:absolute;inset:0;border:2px solid #dadce0;border-radius:inherit;pointer-events:none}
 .auth .google>p{display:flex;align-items:center;gap:12px;margin:14px 0;font-size:14px}
 .auth .google>p::before,.auth .google>p::after{content:"";flex:1;height:1px;background:var(--line)}
 
