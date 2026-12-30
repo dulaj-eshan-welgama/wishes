@@ -1,6 +1,7 @@
 'use client';
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type MouseEvent } from 'react';
 import { lettering } from '@/lib/lettering';
+import { oldIdea } from '@/lib/old-ideas';
 import { byLetter, motionOf, motions, timeWords } from '@/lib/motion';
 import { maxMessage, siteUrl } from '@/lib/site';
 import { known, linkFor, whatsapp } from '@/lib/wish';
@@ -64,6 +65,8 @@ export function Maker({ occasion }: { occasion: string }) {
   useEffect(() => {
     let saved: Partial<Draft> = {};
     try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch { /* storage is off: start fresh */ }
+    const idea = saved.message && oldIdea(saved.message);
+    if (idea) saved.message = kind.words[known(kind.words, saved.lang || 'en')].starters[idea] || saved.message;
     // The design chosen on the page before arrives after the # sign. It wins over the draft once, not on a reload.
     const design = location.hash.slice(1), chosen: Partial<Draft> = {};
     if (offered(occasion).includes(design)) {

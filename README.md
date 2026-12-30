@@ -112,7 +112,7 @@ The wish form is locked until someone signs in: `components/SignInGate.tsx`, use
 
 ## New Year wishes
 
-- `occasions/new-year.ts` holds every wish and word, in 28 languages. Each language has nine wishes: four general ones, then one each for some of the designs. `starter` in `lib/art.ts` says which one a design begins with. The recipient's name is optional. Change them there.
+- `occasions/new-year.ts` holds every word, in 28 languages, and `occasions/new-year-wishes.ts` the ready-made wishes, twelve in each. Every language has its own wishes, written the way people there say them: do not translate the English ones. Some belong to a design. `starter` in `lib/art.ts` says which one a design begins with. The recipient's name is optional. Change them there.
 - `lib/new-year.ts` holds the year, when the wish opens, when it all ends, and which languages each country uses. The menu link, the pages and the links people sent all stop at the end of 1 January by the clock of whoever is looking. Nothing has to be put online that day.
 - To use it again next year, change `year` in `lib/new-year.ts`, change the year in the wishes and in `art/new_year.py`, and run `python3 art/new_year.py`.
 - `python3 art/lanterns.py` renders the lanterns of "Lantern sky", with the year on the big one (needs numpy, scipy and Pillow).
