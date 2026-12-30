@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "wrangler dev --port 8787 --var SITE_URL:http://localhost:3000",
+    "dev:test": "wrangler dev --port 8787 --var SITE_URL:http://localhost:3000 --var GOOGLE_KEYS:http://localhost:8788/ --var GOOGLE_CLIENT_ID:test-client",
     "deploy": "wrangler deploy",
     "test": "node test.mjs",
     "types": "wrangler types",

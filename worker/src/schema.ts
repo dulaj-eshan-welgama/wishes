@@ -9,6 +9,10 @@ export const schema = [
   `CREATE TABLE IF NOT EXISTS sessions (
     token TEXT PRIMARY KEY, user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE, until INTEGER NOT NULL)`,
   `CREATE INDEX IF NOT EXISTS sessions_user ON sessions(user_id)`,
+  // Accounts that use "Continue with Google". sub is Google's lasting number for a person; their email can change.
+  // An account made with Google has an empty hash in users, which no password matches.
+  `CREATE TABLE IF NOT EXISTS google (
+    sub TEXT PRIMARY KEY, user_id TEXT NOT NULL UNIQUE REFERENCES users(id) ON DELETE CASCADE)`,
   `CREATE TABLE IF NOT EXISTS invites (
     id TEXT PRIMARY KEY, user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
     slug TEXT NOT NULL UNIQUE, data TEXT NOT NULL, views INTEGER NOT NULL DEFAULT 0,

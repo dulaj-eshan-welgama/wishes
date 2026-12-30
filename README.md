@@ -69,7 +69,7 @@ Leave that open, and run `npm run dev` in a second terminal. The database on thi
 
 ### The server part online
 
-The Worker `wishes-api` runs at https://wishes-api.jesrilanka.workers.dev. Its database is `wishes-db`. It creates its tables by itself, and there are no passwords or keys to set.
+The Worker `wishes-api` runs at https://wishes-api.jesrilanka.workers.dev. Its database is `wishes-db`. It creates its tables by itself, and there are no secrets to set.
 
 After a change in `worker/` or `lib/invite.ts`, put it online with `npm --prefix worker run deploy`. The first time, `npm --prefix worker exec wrangler login` asks you to sign in to Cloudflare.
 
@@ -84,6 +84,15 @@ UPDATE users SET reset_code = lower(hex(randomblob(16))), reset_until = unixepoc
 ```
 
 Send them `https://your-site/account/?reset=` followed by the code. It works once, for one day. Make sure the request really comes from the owner of that email first.
+
+### Continue with Google
+
+`lib/google.ts` holds the client ID, made at https://console.cloud.google.com/auth/clients. It is public. While it is empty, the button is not shown. After changing it, put both the site and the Worker online. Every address of the site must be listed there under "Authorized JavaScript origins".
+
+- The Worker checks Google's answer in `worker/src/google.ts` and remembers the person in the `google` table, which it creates by itself.
+- If a Gmail or Google Workspace email already has an account with a password, the person gets that account with everything in it. Its password stops working and other devices are signed out, because nobody checked the email when the account was made. For other emails, they are asked to use their password.
+- The button is hidden inside the Facebook and Instagram apps, where Google refuses to sign people in.
+- To test it: `npm --prefix worker run dev:test`, then `npm --prefix worker test`.
 
 ## Signing in to make a wish
 

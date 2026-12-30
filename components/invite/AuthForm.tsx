@@ -1,6 +1,7 @@
 'use client';
 import { useState, type FormEvent } from 'react';
 import { api, keyFrom, messageOf, type User } from '@/lib/api';
+import { GoogleButton } from './GoogleButton';
 import './auth.css';
 
 // Sign in, create an account, or set a new password with a link from the site owner.
@@ -32,6 +33,7 @@ export function AuthForm({ first = 'login', reset = '', onDone }: { first?: 'log
   return (
     <form className="auth" onSubmit={submit} noValidate>
       <h2>{says.title}</h2>
+      {mode !== 'reset' && <GoogleButton onDone={onDone} onError={setError} />}
       {mode === 'signup' && <div className="field"><label htmlFor="auth-name">Your name</label>
         <input type="text" id="auth-name" name="name" maxLength={60} autoComplete="name" /></div>}
       <div className="field"><label htmlFor="auth-email">Email</label>

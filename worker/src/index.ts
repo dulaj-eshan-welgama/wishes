@@ -1,5 +1,6 @@
 import { isArt } from '../../lib/art';
 import { clean, eventOf, hasCouple, missing, nameOf, repliesClosed, limits, type Invite } from '../../lib/invite';
+import { googlePerson } from './google';
 import { schema } from './schema';
 
 const DAY = 86400_000, SESSION_DAYS = 60;
@@ -80,6 +81,7 @@ async function login(request: Request, env: Env, b: Body) {
   const row = await env.DB.prepare('SELECT id, email, name, salt, hash, locked_until FROM users WHERE email = ?').bind(email)
     .first<User & { salt: string; hash: string; locked_until: number }>();
   if (row && row.locked_until > now) throw new Problem(429, 'Too many wrong passwords. Try again in 10 minutes.');
+  if (row && !row.hash) throw new Problem(401, 'This account uses Google. Press "Continue with Google" to sign in.');
   if (!row || !same(await sha(row.salt + key), row.hash)) {
     if (row) await env.DB.prepare('UPDATE users SET locked_until = CASE WHEN fails >= 9 THEN ? ELSE 0 END, fails = CASE WHEN fails >= 9 THEN 0 ELSE fails + 1 END WHERE id = ?')
       .bind(now + 600_000, row.id).run();
@@ -87,6 +89,38 @@ async function login(request: Request, env: Env, b: Body) {
   }
   await env.DB.prepare('UPDATE users SET fails = 0, locked_until = 0 WHERE id = ? AND fails > 0').bind(row.id).run();
   return signIn(request, env, row);
+}
+
+async function google(request: Request, env: Env, b: Body) {
+  const person = await googlePerson(str(b.credential, 5000), env);
+  if (!person) throw new Problem(401, 'Google could not sign you in. Try again.');
+  const { sub, email, name, proven } = person;
+  const linked = () => env.DB.prepare('SELECT u.id, u.email, u.name FROM google g JOIN users u ON u.id = g.user_id WHERE g.sub = ?').bind(sub).first<User>();
+  const known = await linked();
+  if (known) return signIn(request, env, known);
+
+  const old = await env.DB.prepare('SELECT id FROM users WHERE email = ?').bind(email).first<{ id: string }>();
+  if (old) {
+    if (!proven || await env.DB.prepare('SELECT 1 FROM google WHERE user_id = ?').bind(old.id).first())
+      throw new Problem(409, 'This email already has an account. Sign in with your password instead.');
+    // Nobody checked the email when this account was made, so someone else may have made it.
+    // Google proves whose email it is: from now on only that person gets in.
+    await env.DB.batch([
+      env.DB.prepare('INSERT INTO google (sub, user_id) VALUES (?, ?) ON CONFLICT DO NOTHING').bind(sub, old.id),
+      env.DB.prepare("UPDATE users SET salt = '', hash = '', reset_code = NULL, reset_until = NULL, fails = 0, locked_until = 0 WHERE id = ?").bind(old.id),
+      env.DB.prepare('DELETE FROM sessions WHERE user_id = ?').bind(old.id)
+    ]);
+  } else {
+    const id = random(16);
+    await env.DB.batch([
+      env.DB.prepare("INSERT INTO users (id, email, name, salt, hash, created_at) VALUES (?, ?, ?, '', '', ?) ON CONFLICT(email) DO NOTHING")
+        .bind(id, email, name.slice(0, 60) || email.split('@')[0], Date.now()),
+      env.DB.prepare('INSERT INTO google (sub, user_id) SELECT ?, id FROM users WHERE id = ? ON CONFLICT DO NOTHING').bind(sub, id)
+    ]);
+  }
+  const user = await linked();
+  if (!user) throw new Problem(409, 'This email already has an account. Try again.');
+  return signIn(request, env, user);
 }
 
 // The code comes from the site owner. The README says how to make one.
@@ -292,6 +326,7 @@ async function route(request: Request, env: Env, ctx: ExecutionContext, url: URL
   if (at === 'GET me') { const user = await currentUser(request, env); return json({ user: user && { email: user.email, name: user.name } }); }
   if (at === 'POST signup') return signup(request, env, b);
   if (at === 'POST login') return login(request, env, b);
+  if (at === 'POST google') return google(request, env, b);
   if (at === 'POST reset') return reset(request, env, b);
   if (at === 'POST logout') {
     const token = tokenOf(request);

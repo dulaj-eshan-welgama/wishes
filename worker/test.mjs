@@ -1,5 +1,7 @@
 // Checks the rules that protect accounts and guest counts. Start the Worker first: npm run dev, then npm test.
+// The checks of Google sign-in need a pretend Google, so they run only after npm run dev:test.
 import assert from 'node:assert/strict';
+import { createServer } from 'node:http';
 const API = process.env.API || 'http://localhost:8787/api/';
 const person = () => {
   let cookie = '';
@@ -59,4 +61,46 @@ assert.equal((await guest('login', 'POST', { email: mail('ann'), key })).status,
 assert.equal((await ben('login', 'POST', { email: mail('ben'), key })).status, 200);
 await ben('logout', 'POST', {});
 assert.equal((await ben('invites')).status, 401);
+
+const pair = await crypto.subtle.generateKey({ name: 'RSASSA-PKCS1-v1_5', modulusLength: 2048, publicExponent: new Uint8Array([1, 0, 1]), hash: 'SHA-256' }, true, ['sign', 'verify']);
+const jwk = await crypto.subtle.exportKey('jwk', pair.publicKey);
+const keys = createServer((_, res) => res.setHeader('Content-Type', 'application/json').end(JSON.stringify({ keys: [{ ...jwk, kid: 'k' }] })));
+await new Promise(done => keys.listen(8788, done));
+const b64 = v => Buffer.from(v).toString('base64url');
+const token = async (more, head = {}) => {
+  const words = [{ alg: 'RS256', kid: 'k', ...head }, { iss: 'https://accounts.google.com', aud: 'test-client', exp: stamp / 1000 + 600, email_verified: true, name: 'Test', ...more }].map(v => b64(JSON.stringify(v))).join('.');
+  return `${words}.${b64(await crypto.subtle.sign('RSASSA-PKCS1-v1_5', pair.privateKey, Buffer.from(words)))}`;
+};
+const enter = async (who, more, head) => who('google', 'POST', { credential: await token(more, head) });
+const gail = person(), gmail = n => `${n}${stamp}@gmail.com`, sub = n => n + stamp;
+if ((await enter(gail, { sub: sub('gail'), email: gmail('gail') })).status === 401) console.log('Google checks skipped: start the Worker with npm run dev:test.');
+else {
+  const good = { sub: sub('x'), email: gmail('x') };
+  for (const [bad, head] of [[{ aud: 'other-site' }], [{ iss: 'https://example.com' }], [{ exp: stamp / 1000 - 60 }], [{ email_verified: false }], [{ sub: undefined }], [{}, { alg: 'none' }], [{}, { kid: 'unknown' }]])
+    assert.equal((await enter(guest, { ...good, ...bad }, head)).status, 401, 'refused token: ' + JSON.stringify([bad, head]));
+  const [h, , s] = (await token(good)).split('.'), forged = b64(JSON.stringify({ ...good, iss: 'accounts.google.com', aud: 'test-client', exp: stamp, email_verified: true }));
+  for (const credential of [`${h}.${forged}.${s}`, 'a.b.c', '', 5]) assert.equal((await guest('google', 'POST', { credential })).status, 401, 'forged token');
+  assert.equal((await gail('me')).user.email, gmail('gail'));
+  await gail('invites', 'POST', { invite });
+  assert.equal((await enter(guest, { sub: sub('gail'), email: gmail('new-address') })).user.email, gmail('gail'), 'the same person after an email change');
+  assert.equal((await guest('invites')).invites.length, 1, 'comes back to the same account');
+  r = await guest('login', 'POST', { email: gmail('gail'), key });
+  assert.equal(r.status, 401); assert.match(r.error, /uses Google/);
+  assert.equal((await guest('signup', 'POST', { email: gmail('gail'), key })).status, 409);
+
+  const early = person(), owner = person();
+  await early('signup', 'POST', { email: gmail('kit'), key });
+  await early('invites', 'POST', { invite });
+  assert.equal((await enter(owner, { sub: sub('kit'), email: gmail('kit').toUpperCase() })).status, 200);
+  assert.equal((await owner('invites')).invites.length, 1, 'an older password account keeps its invitations');
+  assert.equal((await early('me')).user, null, 'whoever was signed in before is signed out');
+  assert.equal((await early('login', 'POST', { email: gmail('kit'), key })).status, 401, 'the unproven password stops working');
+  assert.equal((await enter(guest, { sub: sub('other'), email: gmail('kit') })).status, 409, 'a second Google person cannot take it');
+
+  assert.equal((await enter(guest, { sub: sub('ben'), email: mail('ben') })).status, 409, 'an email Google does not run cannot take an account');
+  assert.equal((await ben('login', 'POST', { email: mail('ben'), key })).status, 200);
+  assert.equal((await enter(guest, { sub: sub('new'), email: mail('new') })).status, 200, 'but it can make one');
+  console.log('Google checks passed.');
+}
+keys.close();
 console.log('All checks passed.');
