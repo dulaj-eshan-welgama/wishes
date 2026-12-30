@@ -67,6 +67,9 @@ export const artThemes: Record<string, Theme> = {
   sand: { label: 'Sand', bg: '#e6cfa6', glow: '#f3e3c3', ink: '#4f2413', button: '#7d1626', buttonInk: '#fff3dc', petal: '#fffaf0', core: '#e59a1f', blush: '#e8a58c', shade: '#b98a62', inner: '#6b3a1c' }
 };
 
+// The same picture for phones, 400 wide, where art/small.py has made one. Drawings (.svg) need none.
+export const sizesOf = (src: string, width: number) => (src.endsWith('.webp') ? `${src.replace('.webp', '-400.webp')} 400w, ${src} ${width}w` : undefined);
+
 // The picture of any design, 2D or 3D.
 export const pictureOf = (design: string, small = false) => `/images/${design}${isArt(design) ? '.svg' : small ? '-small.webp' : '.webp'}`;
 

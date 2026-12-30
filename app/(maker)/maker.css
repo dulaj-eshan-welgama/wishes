@@ -115,7 +115,7 @@ textarea{display:block;min-height:128px;resize:vertical}
 .tools button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;border:0;background:none;color:var(--navy);font:600 14px/1 var(--font);white-space:nowrap;cursor:pointer}
 .tools svg{flex:none;width:20px;height:20px}
 .switch{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;padding:3px;border-radius:12px;background:#e9edf4}
-.tools .switch button{min-height:38px;padding:0 12px;border-radius:9px;color:var(--soft);transition:background .2s,color .2s}
+.tools .switch button{min-height:38px;padding:0 12px;border-radius:9px;color:var(--text);transition:background .2s,color .2s}
 .tools .switch button[aria-pressed=true]{background:#fff;color:var(--red);box-shadow:0 1px 4px rgba(15,29,54,.18)}
 .tools .switch button:hover{color:var(--red-dark)}
 .tools .size{min-width:44px;padding:0 12px;border:1px solid var(--line);border-radius:12px;background:#fff}

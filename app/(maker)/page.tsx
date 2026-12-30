@@ -2,8 +2,18 @@ import type { CSSProperties } from 'react';
 import Image from 'next/image';
 import { DesignCard, Picture } from '@/components/DesignCard';
 import { cardOf } from '@/lib/art';
+import { mainAddress } from '@/lib/meta';
 import { isPaused } from '@/lib/paused';
+import { publicUrl } from '@/lib/site';
 import { openOccasions } from '@/occasions';
+
+export const metadata = mainAddress('/');
+
+// The name Google shows with the site.
+const about = {
+  '@context': 'https://schema.org', '@type': 'WebSite', name: 'Wishes', url: publicUrl + '/',
+  publisher: { '@type': 'Organization', name: 'DDWorks', url: 'https://ddworks.online/' }
+};
 
 const steps = [
   ['Choose a design', 'Pick the occasion, then a 2D or 3D design that suits them.'],
@@ -24,6 +34,7 @@ const questions = [
 
 export default function Page() {
   return <main>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(about) }} />
     <section className="hero">
       <div className="wrap">
         <div>
