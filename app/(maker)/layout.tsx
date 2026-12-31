@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 import { icons, shareMeta } from '@/lib/meta';
 import { ends, seasonScript } from '@/lib/new-year';
+import { festivalScript } from '@/lib/festival';
 import { SiteFooter } from '@/components/SiteFooter';
 import { SiteHeader } from '@/components/SiteHeader';
 import { openOccasions } from '@/occasions';
@@ -24,5 +25,5 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { themeColor: '#ffffff' };
 
 export default function Layout({ children }: { children: ReactNode }) {
-  return <html lang="en" suppressHydrationWarning><body><script dangerouslySetInnerHTML={{ __html: seasonScript }} /><SiteHeader />{children}<SiteFooter /><Analytics /></body></html>;
+  return <html lang="en" suppressHydrationWarning><body><script dangerouslySetInnerHTML={{ __html: seasonScript + ';' + festivalScript }} /><SiteHeader />{children}<SiteFooter /><Analytics /></body></html>;
 }

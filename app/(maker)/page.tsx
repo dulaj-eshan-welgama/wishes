@@ -37,6 +37,15 @@ const questions = [
 export default function Page() {
   return <main>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(about) }} />
+    <section className="festival" aria-labelledby="beach">
+      <picture><source media="(min-width:700px)" srcSet="/images/beach-wide.webp" /><img src="/images/beach-tall.webp" alt="" width={860} height={1000} fetchPriority="low" /></picture>
+      <div className="wrap">
+        <h2 id="beach">Spend New Year’s Eve on the beach</h2>
+        <p>Watch the sunset, light a lantern and take photos. At midnight on your clock, drones count down and the fireworks start.</p>
+        <a className="btn" href="/beach/">Go to the beach</a>
+      </div>
+    </section>
+
     <section className="hero">
       <div className="wrap">
         <div>
