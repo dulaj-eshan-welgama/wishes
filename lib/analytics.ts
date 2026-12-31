@@ -2,7 +2,7 @@
 export const measurementId = 'G-KCTX4EJZNY';
 
 // Only these pages are counted. Invitations and the account page hold guests' names and private codes, so they are left out.
-const COUNTED = /^\/(?:$|wishes\/|make\/|wish\/)/;
+const COUNTED = /^\/(?:$|wishes\/|make\/|wish\/|beach\/)/;
 // Only the real site is counted, not a developer's computer or a test version on Vercel.
 const HOSTS = ['wishes.ddworks.online', 'wishes-tawny-sigma.vercel.app'];
 // Without a consent question, Google may not keep cookies on the devices of visitors from these countries (EU, EEA, UK, Switzerland).
