@@ -34,19 +34,6 @@ Open http://localhost:3000. To try it on a phone on the same Wi-Fi, open the "Ne
 | `lib/wish.ts` | Turns a wish into a link and back |
 | `public/images/` | A picture of each design |
 
-## New Year's Eve beach
-
-`/beach/` is open to everyone, with no account. It follows the visitor's own clock: sunset on 31 December, a drone countdown from 10 to 0, then night, fireworks and drone lettering until 1:00. The home page and the menu show it from the start of 31 December until 1:00 on 1 January (`lib/festival.ts`).
-
-To see a moment early, add `?show=` and the seconds from midnight: `/beach/?show=-40` starts 40 seconds before it, `/beach/?show=3590` is the end.
-
-| Path | What it is |
-| --- | --- |
-| `components/beach/scene.ts` | Puts the layers together: lanterns, water, walking along the beach, photos |
-| `components/beach/paint.ts` | The still parts: sky, sand, bulbs, stage, people |
-| `components/beach/drones.ts`, `fireworks.ts`, `dj.ts`, `sound.ts` | The drone show, the fireworks, the DJ and lasers, the music |
-| `public/sounds/` | The music and the firework sounds |
-
 ## Put it online
 
 On Vercel, import the project and deploy. Nothing needs to be set, unless you use your own domain: then add `NEXT_PUBLIC_SITE_URL` in the project's settings.
