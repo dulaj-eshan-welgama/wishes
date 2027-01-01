@@ -6,9 +6,13 @@ OUT=os.environ.get("OUT",os.path.join(os.path.dirname(os.path.abspath(__file__))
 T={'v':{'en':['Happy','Valentine’s','Day'],'si':['සුභ','ආදරවන්තයින්ගේ','දිනයක් වේවා'],'ta':['இனிய','காதலர் தின','வாழ்த்துகள்']},
 'b':{'en':['Happy','Birthday'],'si':['සුභ','උපන්දිනයක්','වේවා'],'ta':['இனிய','பிறந்தநாள்','வாழ்த்துகள்']},
 'g':{'en':['Congratulations'],'si':['සුභ පැතුම්'],'ta':['வாழ்த்துகள்']}}
+from valentine_words import V
+T['v'].update({l:w['day'].split('|') for l,w in V.items() if l not in T['v']})
+KIND={'love-letter':0,'tea-for-two':1,'elephant-pair':1,'love-words':0}
 pieces=lambda lang:'letters' if lang=='en' else 'words'
 def block(o,lang,design,cx,cy,w,h,big=130,gap=1.0,wob=0,arc=0,lines=None,**kw):
     """Fits the greeting into a box: every line as wide as it may be, all of them inside the height."""
+    if lang not in('en','si','ta'):return fit(lang,design,KIND[design],T[o][lang],cx,cy,w,h,big*1.05,wob=wob,**kw)
     fn,wt,fat=style(design,lang);L=lines or T[o][lang];f,u=font(fn,wt);sz=[]
     lh={'en':.98,'si':1.0,'ta':1.1}[lang]*gap*(1.12 if fn=='Si Yaldevi' else 1)
     for t in L:
@@ -178,4 +182,4 @@ D={'love-letter':love_letter,'tea-for-two':tea,'elephant-pair':elephants,'love-w
 if __name__=='__main__':
     os.makedirs(OUT,exist_ok=True)
     for k,f in D.items():
-        for l in('en','si','ta'):open(f'{OUT}{k}-{l}.svg','w').write(re.sub(r'\n','',svg(f(l))))
+        for l in V if k in KIND else('en','si','ta'):open(f'{OUT}{k}-{l}.svg','w').write(re.sub(r'\n','',svg(f(l))))

@@ -46,6 +46,8 @@ const cardOf = (kind: Occasion, d: Draft): Wish => ({
 export function Maker({ occasion }: { occasion: string }) {
   const kind = occasions[occasion], KEY = 'wishes-draft-' + occasion;
   const drawn = Object.keys(kind.designs).every(isArt);     // no 3D designs, so nothing to switch between
+  // An occasion with many languages asks for the country first, and the ready-made message follows the language.
+  const many = Object.keys(kind.words).length > 3;
   const languages = Object.entries(kind.words).map(([id, w]) => ({ id, label: w.label }));
   // The names start empty, so nobody sends the sample names by mistake. The preview shows the sample until then.
   const [wish, setWish] = useState<Draft>({ ...kind.sample, to: '', from: '' });
@@ -106,15 +108,15 @@ export function Maker({ occasion }: { occasion: string }) {
 
   // The WhatsApp message follows the card language until another is picked, and the names until it is edited.
   const noteLang = known(kind.words, wish.noteLang || wish.lang);
-  // New Year: the languages of the chosen country come first in the list.
+  // The languages of the chosen country come first in the list.
   const country = Object.hasOwn(countries, wish.country || '') ? wish.country! : '';
   const local = country ? countries[country].split(' ') : [];
   const to = wish.to.trim(), share = kind.words[noteLang].share;
   const note = typeof wish.note === 'string' ? wish.note : to ? share.replace('{to}', () => to) : share.replace('{to}, ', '').replace(/^./u, c => c.toLocaleUpperCase(noteLang));
   const sendHref = whatsapp((note.trim() + '\n' + link).trim());
 
-  // For New Year the wish is what matters, so the preview shows it again in the new language, and the WhatsApp message follows.
-  function pickSeason(part: { country?: string; lang: string }) {
+  // The preview shows the card again in the new language, and the WhatsApp message follows.
+  function pickPlace(part: { country?: string; lang: string }) {
     const name = starterName(kind, wish.message);
     changeAndPlay({ ...part, noteLang: '', ...(name && { message: kind.words[part.lang].starters[name] }) }, true,
       name ? null : { text: 'You wrote your own message, so it was not translated.' });
@@ -206,14 +208,14 @@ export function Maker({ occasion }: { occasion: string }) {
               <input type="text" id="from" maxLength={40} autoComplete="off" placeholder={'e.g. ' + kind.sample.from} value={wish.from}
                 onChange={e => change({ from: e.target.value })} {...invalid('from')} />{error('from')}</div>
           </div>
-          {kind.season && <div className="two">
+          {many && <div className="two">
             <div className="field"><label htmlFor="country">Their country</label>
-              <select id="country" value={country} onChange={e => pickSeason({ country: e.target.value, lang: (countries[e.target.value] || wish.lang).split(' ')[0] })}>
+              <select id="country" value={country} onChange={e => pickPlace({ country: e.target.value, lang: (countries[e.target.value] || wish.lang).split(' ')[0] })}>
                 <option value="">Choose a country</option>
                 {Object.keys(countries).map(c => <option key={c}>{c}</option>)}
               </select></div>
             <div className="field"><label htmlFor="language">Language of the wish</label>
-              <select id="language" value={known(kind.words, wish.lang)} onChange={e => pickSeason({ lang: e.target.value })}>
+              <select id="language" value={known(kind.words, wish.lang)} onChange={e => pickPlace({ lang: e.target.value })}>
                 {[...languages.filter(l => local.includes(l.id)).sort((a, b) => local.indexOf(a.id) - local.indexOf(b.id)), ...languages.filter(l => !local.includes(l.id))]
                   .map(l => <option key={l.id} value={l.id}>{l.label}</option>)}
               </select></div>
@@ -228,9 +230,9 @@ export function Maker({ occasion }: { occasion: string }) {
             {error('message')}
             <div className="under"><span>Pick an idea above or write your own.</span><span id="left">{maxMessage - wish.message.length} left</span></div>
           </div>
-          {!kind.season && <><div className="field"><span className="label" id="lang-label">Card language</span>
-            <Picks name="lang" labelledBy="lang-label" value={known(kind.words, wish.lang)} onPick={pickLanguage} options={languages} /></div>
-          <div className="field"><span className="label" id="theme-label">Background colour</span>
+          {!many && <div className="field"><span className="label" id="lang-label">Card language</span>
+            <Picks name="lang" labelledBy="lang-label" value={known(kind.words, wish.lang)} onPick={pickLanguage} options={languages} /></div>}
+          {!kind.season && <><div className="field"><span className="label" id="theme-label">Background colour</span>
             <Picks name="theme" labelledBy="theme-label" value={known(kind.themes, wish.theme)} onPick={theme => change({ theme })}
               options={Object.entries(kind.themes).map(([id, t]) => ({
                 id, label: <><i style={{ '--a': t.bg, '--b': t.petal } as CSSProperties} />{t.label}</>
@@ -246,7 +248,7 @@ export function Maker({ occasion }: { occasion: string }) {
           <h2><span className="num">3</span>Send it</h2>
           <div className="field">
             <label htmlFor="note">WhatsApp message</label>
-            {!kind.season && <Picks name="note-lang" label="WhatsApp message language" value={noteLang} options={languages}
+            {!many && <Picks name="note-lang" label="WhatsApp message language" value={noteLang} options={languages}
               onPick={lang => change({ noteLang: lang, note: null },
                 wish.note ? { text: 'Your WhatsApp message was replaced.', undo: { note: wish.note, noteLang: wish.noteLang } } : null)} />}
             <textarea id="note" dir="auto" maxLength={300} value={note} onChange={e => change({ note: e.target.value })} />

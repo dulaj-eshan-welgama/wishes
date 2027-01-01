@@ -3,7 +3,23 @@ import type { Theme } from '@/occasions/types';
 type Art = { label: string; theme: string; letters?: string; starter?: string; photo?: boolean; retired?: boolean };
 
 // The 2D designs of the wishes. art/cards.py draws them into public/art/<design>-<language>.svg, greeting included.
+// art/valentine_cards.py draws the Valentine ones, except the last four.
 export const valentineArt: Record<string, Art> = {
+  'two-hearts': { label: 'Two hearts', theme: 'rose' },
+  'paper-hearts': { label: 'Paper hearts', theme: 'crimson' },
+  'sweet-kiss': { label: 'Moonlight kiss', theme: 'dusk' },
+  'heart-jar': { label: 'Jar of hearts', theme: 'honey' },
+  'rose-envelope': { label: 'Rose envelope', theme: 'crimson' },
+  'warm-hug': { label: 'Warm hug', theme: 'rose' },
+  'flower-wreath': { label: 'Flower wreath', theme: 'teal' },
+  'sweet-machine': { label: 'Sweet machine', theme: 'sky' },
+  'flying-hearts': { label: 'Flying hearts', theme: 'coral' },
+  'pink-drinks': { label: 'Two drinks', theme: 'crimson' },
+  'golden-heart': { label: 'Golden heart', theme: 'dusk' },
+  'heart-bouquet': { label: 'Roses for you', theme: 'honey' },
+  'cherry-heart': { label: 'Cherry heart', theme: 'navy' },
+  'hearts-on-a-line': { label: 'Hearts on a line', theme: 'rose' },
+  'happy-hearts': { label: 'Happy hearts', theme: 'sky' },
   'love-letter': { label: 'Love letter', theme: 'rose' },
   'elephant-pair': { label: 'Elephant pair', theme: 'rose' },
   'tea-for-two': { label: 'Tea for two', theme: 'coral' },

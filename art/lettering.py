@@ -5,11 +5,34 @@ from fontTools.varLib.instancer import instantiateVariableFont
 import io,os,re
 # Greetings are turned into outlines here, so a card needs no extra fonts. HarfBuzz joins Sinhala and Tamil letters correctly.
 # Fonts for drawings only, not for the text of a card.
+# Greetings in languages the font of a design cannot write: a handwritten, a round and a serif font for each.
+WORLD={'hi':('kalam/Kalam-Bold.ttf','baloo2/Baloo2[wght].ttf@800','rozhaone/RozhaOne-Regular.ttf'),
+'ml':('chilanka/Chilanka-Regular.ttf','baloochettan2/BalooChettan2[wght].ttf@800','notoserifmalayalam/NotoSerifMalayalam[wght].ttf@800'),
+'bn':('galada/Galada-Regular.ttf','balooda2/BalooDa2[wght].ttf@800','notoserifbengali/NotoSerifBengali[wdth,wght].ttf@800'),
+'ur':('notonastaliqurdu/NotoNastaliqUrdu[wght].ttf@700','baloobhaijaan2/BalooBhaijaan2[wght].ttf@800','gulzar/Gulzar-Regular.ttf'),
+'ar':('lemonada/Lemonada[wght].ttf@700','baloobhaijaan2/BalooBhaijaan2[wght].ttf@800','arefruqaa/ArefRuqaa-Bold.ttf'),
+'he':('playpensanshebrew/PlaypenSansHebrew[wght].ttf@800','secularone/SecularOne-Regular.ttf','suezone/SuezOne-Regular.ttf'),
+'zh':('mashanzheng/MaShanZheng-Regular.ttf','zcoolkuaile/ZCOOLKuaiLe-Regular.ttf','zcoolxiaowei/ZCOOLXiaoWei-Regular.ttf'),
+'ja':('yomogi/Yomogi-Regular.ttf','mochiypopone/MochiyPopOne-Regular.ttf','kaiseidecol/KaiseiDecol-Bold.ttf'),
+'ko':('nanumpenscript/NanumPenScript-Regular.ttf','jua/Jua-Regular.ttf','gowunbatang/GowunBatang-Bold.ttf'),
+'th':('sriracha/Sriracha-Regular.ttf','mitr/Mitr-SemiBold.ttf','trirong/Trirong-Bold.ttf'),
+'ru':('lobster/Lobster-Regular.ttf','rubik/Rubik[wght].ttf@800','playfairdisplay/PlayfairDisplay[wght].ttf@800'),
+'el':('mynerve/Mynerve-Regular.ttf','comfortaa/Comfortaa[wght].ttf@700','gfsdidot/GFSDidot-Regular.ttf'),
+'*':('lobster/Lobster-Regular.ttf','baloo2/Baloo2[wght].ttf@800','playfairdisplay/PlayfairDisplay[wght].ttf@800')}
+THICKEN={'Chilanka':.035,'Yomogi':.04,'Mynerve':.035,'GFSDidot':.035,'Comfortaa':.03,'ZCOOLXiaoWei':.02,'NanumPen':.03,'Gulzar':.015}
+JOINED=('hi','ml','bn','ur','ar','th')    # writing that only moves as whole words
+RTL=('ar','ur','he')
 FROM={'TitanOne-Regular':FONTS['Titan One'][0],'Oswald':'oswald/Oswald[wght].ttf'}
 _DESIGNS=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'../lib/lettering.ts'),encoding='utf-8').read()
 BOLD={'Si Gemunu':800,'Si Yaldevi':700,'Ta Baloo':800,'Ta Catamaran':800}  # greetings are larger than the text of a card, so they can be heavier
-def style(design,lang):
-    """The font of a design from lib/lettering.ts, its weight, and how much its letters are thickened."""
+def style(design,lang,kind=1,words=''):
+    """The font of a design from lib/lettering.ts, its weight, and how much its letters are thickened.
+    kind: 0 handwritten, 1 round, 2 serif. It picks the font from WORLD when the design's own cannot write the words."""
+    if lang not in('en','si','ta'):
+        own=style(design,'en')
+        if lang not in WORLD and all(c in ' ' or ord(c) in TTFont(load(FONTS[own[0]][0])).getBestCmap() for c in words):return own
+        path,_,w=WORLD.get(lang,WORLD['*'])[kind].partition('@')
+        return path,int(w or 0) or None,next((v for k,v in THICKEN.items() if k in path),0)
     row=re.search(rf"^  '?{design}'?: \{{(.*?)\}}",_DESIGNS,re.M)[1]
     name=re.search({'en':'font','si':'si','ta':'ta'}[lang]+r": (?:'([^']+)'|(\w+))",row);name=name[1] or re.search(name[2]+r" = '([^']+)'",_DESIGNS)[1]
     return name,BOLD.get(name) or FONTS[name][1] or None,{'Si Maname':.03,'Si Abhaya':.02,'Ta Kavivanar':.025,'Ta Meera':.03,'Graduate':.05}.get(name,0)
@@ -18,7 +41,7 @@ def font(name,w=None):
     """A font from the list in fonts.py, or by its address at Google Fonts. w: the weight, for fonts that hold several."""
     k=(name,w)
     if k not in _c:
-        t=TTFont(load(FONTS[name][0] if name in FONTS else FROM[name]))
+        t=TTFont(load(FONTS[name][0] if name in FONTS else FROM.get(name,name)))
         if w:
             t=instantiateVariableFont(t,{'wght':w,**({'wdth':100} if any(a.axisTag=='wdth' for a in t['fvar'].axes) else {})})
         b=io.BytesIO();t.save(b);face=hb.Face(b.getvalue());_c[k]=(hb.Font(face),face.upem)
@@ -74,6 +97,32 @@ def text(t,fn,cx,y,size,w=None,maxw=None,arc=0,wob=0,anchor='m',track=0):
         if not ds:_word[0]+=1
         res.append(Part(ds,_word[0]))
     return res
+def ink(f,t):
+    """How far the drawn letters reach above and below the line, in font units."""
+    top=bot=0
+    for _,_,gl in shape(f,t)[0]:
+        for g,_,oy in gl:
+            e=f.get_glyph_extents(g)
+            if e and e.height:top=max(top,oy+e.y_bearing);bot=min(bot,oy+e.y_bearing+e.height)
+    return top,bot
+def fit(l,design,kind,lines,cx,cy,w,h,big,gap=.14,wob=0,even=1.7,**kw):
+    """Fits the lines of a greeting into a box in any language. Lines are spaced by the ink of their letters, so no mark touches the next line.
+    even: how many times larger the largest line may be than the smallest."""
+    fn,wt,fat=style(design,l,kind,''.join(lines));f,u=font(fn,wt);rows=[]
+    for t in lines:
+        top,bot=ink(f,t);tall=(top-bot)/u;W=shape(f,t)[1]/u
+        rows.append([t,min(w/W,big*(1 if l in('en','si','ta') else min(1.15,.95/tall))),top/u,bot/u])
+    least=min(r[1] for r in rows)
+    for r in rows:r[1]=min(r[1],least*even)
+    tot=lambda:sum(r[1]*(r[2]-r[3]) for r in rows)+sum(gap*min(a[1],b[1]) for a,b in zip(rows,rows[1:]))
+    k=min(1,h/tot())
+    for r in rows:r[1]*=k
+    y=cy-tot()/2;P=[];last=None
+    for r in rows:
+        if last:y+=gap*min(last,r[1])
+        y+=r[1]*r[2];row=text(r[0],fn,cx,y,r[1],wt,wob=0 if l in JOINED else wob);y-=r[1]*r[3];last=r[1]
+        P+=row[::-1] if l in RTL else row
+    return let(P,fat=round(min(r[1] for r in rows)*fat,1),move='words' if l in JOINED or l in('si','ta') else 'letters',**kw)
 def let(parts,fill,stroke=None,sw=0,shadow=None,off=(5,6),colours=None,fat=0,move=None):
     """Draws the letters: shadow, edge, fill. move: 'letters' or 'words' makes the pieces of a greeting that components/CardPicture.tsx moves."""
     if move:return lively(parts,fill,stroke,sw,shadow,off,colours,fat,move=='words')
