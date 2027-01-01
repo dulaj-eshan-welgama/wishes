@@ -1,5 +1,6 @@
 import { valentineArt } from '@/lib/art';
 import type { Occasion } from './types';
+import { valentineWords } from './valentine-words';
 
 // Everything that belongs to the Valentine occasion: words, colours and designs.
 export const valentine: Occasion = {
@@ -17,45 +18,10 @@ export const valentine: Occasion = {
     ...valentineArt
   },
   sample: {
-    to: 'Nethmi', from: 'Kasun', lang: 'en', theme: 'crimson', design: 'flower-heart', motion: 'fade',
+    to: 'Nethmi', from: 'Kasun', lang: 'en', theme: 'rose', design: 'two-hearts', motion: 'front',
     message: 'You make ordinary days feel like a holiday. Happy Valentine’s Day. Save me the seat beside you.'
   },
-  // {from} and {to} are replaced with the names.
-  words: {
-    en: {
-      label: 'English', greeting: 'Happy Valentine’s Day', sent: '{from} sent you a Valentine', open: 'Open it',
-      sign: 'With love, {from}', reply: 'Reply on WhatsApp', make: 'Make one for someone',
-      replyText: 'Thank you for the Valentine, {from} ❤️',
-      share: '{to}, I made you a Valentine. Open it here:',
-      starters: {
-        Sweet: 'You make ordinary days feel like a holiday. Happy Valentine’s Day. Save me the seat beside you.',
-        'Far away': 'The distance is only on the map. Until I see you again, keep this close. Happy Valentine’s Day.',
-        Asking: 'I have been trying to say this for weeks, so here it is. Will you be my Valentine?'
-      }
-    },
-    si: {
-      label: 'සිංහල', greeting: 'සුභ ආදරවන්තයින්ගේ දිනයක් වේවා', sent: '{from} ඔයාට ආදර තෑග්ගක් එවලා', open: 'විවෘත කරන්න',
-      sign: 'ආදරයෙන්, {from}', reply: 'WhatsApp එකෙන් පිළිතුරක්', make: 'ඔයත් එකක් හදන්න',
-      replyText: 'තෑග්ගට ස්තූතියි, {from} ❤️',
-      share: '{to}, මම ඔයාට ආදර තෑග්ගක් එව්වා. මෙතනින් බලන්න:',
-      starters: {
-        Sweet: 'ඔයා දිහා බලාගෙන ඉද්දි මුළු ලෝකෙම අමතක වෙනවා. මගේ හිතේ හැමදාම ඉන්නේ ඔයා විතරයි. ආදරෙයි මගේ පණ!',
-        'Far away': 'ළඟ හිටියත් දුර හිටියත් මගේ හිත තියෙන්නේ ඔයා ළඟ. ඔයාව දකින දවස එනකල් ඇඟිලි ගැන ගැන ඉන්නේ. හුඟක් ආදරෙයි!',
-        Asking: 'හිතේ හංගගෙන හිටියා මදි, අද කියනවාමයි. මම ඔයාට ආදරෙයි. ඔයා මගේ වෙනවද?'
-      }
-    },
-    ta: {
-      label: 'தமிழ்', greeting: 'இனிய காதலர் தின வாழ்த்துகள்', sent: '{from} உங்களுக்கு ஒரு காதல் பரிசு அனுப்பியுள்ளார்', open: 'திறக்கவும்',
-      sign: 'அன்புடன், {from}', reply: 'WhatsApp இல் பதில்', make: 'நீங்களும் ஒன்றை உருவாக்குங்கள்',
-      replyText: 'பரிசுக்கு நன்றி, {from} ❤️',
-      share: '{to}, உங்களுக்கு ஒரு காதல் பரிசு அனுப்பியுள்ளேன். இங்கே பாருங்கள்:',
-      starters: {
-        Sweet: 'உன் சிரிப்பைப் பார்த்தாலே என் நாள் அழகாகிவிடுகிறது. என் இதயத்தில் என்றும் நீ மட்டும்தான். காதலர் தின வாழ்த்துகள், என் உயிரே!',
-        'Far away': 'நீ தொலைவில் இருந்தாலும் என் மனம் முழுக்க நீதான். உன்னைப் பார்க்கும் நாளை எண்ணிக்கொண்டே இருக்கிறேன், என் அன்பே.',
-        Asking: 'மனசுக்குள் வைத்திருந்ததை இன்று சொல்லிவிடுகிறேன். எனக்கு உன்னை ரொம்பப் பிடிக்கும். என்னோடு வாழ்நாள் முழுக்க வருவாயா?'
-      }
-    }
-  },
+  words: valentineWords,     // every language, in valentine-words.ts
   // Page colours are CSS. Petal colours are for the flower heart.
   themes: {
     crimson: {
@@ -73,6 +39,22 @@ export const valentine: Occasion = {
     dusk: {
       label: 'Plum', bg: '#3b0b30', glow: '#5c1747', ink: '#ffe6e2', button: '#ff8d8a', buttonInk: '#3b0b30',
       petal: '#ffb3bd', core: '#ffc23d', blush: '#f0457a', shade: '#7a1c58', inner: '#240519'
+    },
+    teal: {
+      label: 'Deep teal', bg: '#123f42', glow: '#1d5b5d', ink: '#ffe9d6', button: '#f2737c', buttonInk: '#2b0a14',
+      petal: '#fff0e2', core: '#ffbf4d', blush: '#f9b3a5', shade: '#2f6350', inner: '#082527'
+    },
+    sky: {
+      label: 'Sky blue', bg: '#a9dce8', glow: '#cdeef4', ink: '#4a0a20', button: '#b5122f', buttonInk: '#ffffff',
+      petal: '#ffffff', core: '#ffb13d', blush: '#ff9db0', shade: '#6fa9b8', inner: '#7c0b2c'
+    },
+    honey: {
+      label: 'Honey', bg: '#ffcf70', glow: '#ffe2a1', ink: '#5c0f1e', button: '#a8152f', buttonInk: '#fff6e4',
+      petal: '#fffaf0', core: '#e8871e', blush: '#ff8f7c', shade: '#d98a4c', inner: '#7a1f2c'
+    },
+    navy: {
+      label: 'Navy', bg: '#16305c', glow: '#254680', ink: '#ffe3e3', button: '#f9a3ad', buttonInk: '#16305c',
+      petal: '#fff1ea', core: '#ffcf80', blush: '#f78da0', shade: '#0f2347', inner: '#0a1a38'
     }
   }
 };

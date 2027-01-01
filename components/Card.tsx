@@ -3,6 +3,7 @@ import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from
 import { isArt } from '@/lib/art';
 import { lettering, readyFonts } from '@/lib/lettering';
 import { byLetter, motionOf, stepOf, timeWords } from '@/lib/motion';
+import { rightToLeft } from '@/lib/new-year';
 import { isPaused } from '@/lib/paused';
 import { decode, known, whatsapp } from '@/lib/wish';
 import { occasions } from '@/occasions';
@@ -100,6 +101,7 @@ export function Card({ occasion: fallback }: { occasion: string }) {
     return <div className="wait" role="status" aria-label="Opening" style={{ background: start.bg, color: start.ink }}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 15 2 11.5 2 8a5 5 0 0 1 10-1.5A5 5 0 0 1 22 8c0 3.5-3 7-10 13z" /></svg></div>;
   }
   const words = kind.words[lang], fill = (text: string) => text.replace(/\{(to|from)\}/g, (_, k: 'to' | 'from') => card[k]);
+  const dir = rightToLeft.includes(lang) ? 'rtl' : 'ltr';
   const style = lettering[design], letters = byLetter(motion) && (!style?.joined || motion === 'fade');
   const anim = { className: playing ? 'play' : undefined, 'data-motion': motion };
   const colours = { '--bg': theme.bg, '--glow': theme.glow, '--ink': theme.ink, '--button': theme.button, '--button-ink': theme.buttonInk, '--petal': theme.petal, '--core': theme.core, '--name': `"${style.font}"`, '--si': `"${style.si}"`, '--ta': `"${style.ta}"` };
@@ -114,7 +116,7 @@ export function Card({ occasion: fallback }: { occasion: string }) {
           )}
         </DesignView>
         {!open ? (
-          <section id="closed" key={'closed' + round} {...anim}>
+          <section id="closed" dir={dir} key={'closed' + round} {...anim}>
             {shown.damaged && <p id="note" className="note">This link is incomplete, so here is a sample. Ask the sender for the full link.</p>}
             <h1 data-part="name"><Words letters={letters}>{card.to}</Words></h1>
             <p className="sent" data-part="sent"><Words letters={letters}>{fill(words.sent)}</Words></p>
@@ -125,9 +127,9 @@ export function Card({ occasion: fallback }: { occasion: string }) {
           </section>
         ) : (
           // A tap on the text shows all of it at once.
-          <section id="letter" key={'letter' + round} ref={letter} tabIndex={-1} onClick={() => setPlaying(false)} {...anim}>
+          <section id="letter" dir={dir} key={'letter' + round} ref={letter} tabIndex={-1} onClick={() => setPlaying(false)} {...anim}>
             <h1 data-part="name"><Words letters={letters}>{card.to}</Words></h1>
-            <p id="message" className="msg" data-part="message"><Words>{card.message}</Words></p>
+            <p id="message" dir="auto" className="msg" data-part="message"><Words>{card.message}</Words></p>
             <p className="sign" data-part="sign"><Words letters={letters}>{fill(words.sign)}</Words></p>
             <div id="actions" data-part="actions">
               <WhatsAppButton id="reply" className="btn" href={whatsapp(fill(words.replyText))}>{words.reply}</WhatsAppButton>

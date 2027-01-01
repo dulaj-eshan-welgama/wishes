@@ -25,7 +25,7 @@ Open http://localhost:3000. To try it on a phone on the same Wi-Fi, open the "Ne
 | `components/Maker.tsx` | The form and its live preview |
 | `components/Card.tsx` | The card: name, message, buttons |
 | `components/SceneView.tsx` | Shows a 3D design, or its picture where 3D is not available |
-| `occasions/` | One file for each occasion: words (English, Sinhala, Tamil), message ideas, colours and designs |
+| `occasions/` | One file for each occasion: words (English, Sinhala, Tamil; 28 languages for New Year and Valentine), message ideas, colours and designs |
 | `components/DesignView.tsx`, `lib/art.ts` | Shows a 3D design or a 2D one in its envelope. `lib/art.ts` lists the 2D designs |
 | `art/` | Draws the 2D pictures. `npm run art` makes the cut-out pictures in `public/images/`. `python3 art/cards.py` makes the wish cards in `public/art/`, with the greeting in three languages. `python3 art/new_year.py` makes the New Year drawings |
 | `scenes/` | One file for each 3D design, plus `stage.js` and `kit.js`, which they share |
@@ -142,6 +142,13 @@ The wish form is locked until someone signs in: `components/SignInGate.tsx`, use
 - A design marked `retired` in `lib/art.ts` is no longer offered, but wishes already sent with it still open. Do not delete one while its links may still be in use.
 - The list pictures of designs marked `photo` (`public/art/<design>-en.webp`) are screenshots of their own page at 800 by 500, with only the year and greeting showing. Take them again when the year changes.
 - `components/new-year/` is the page the other person opens. `app/(card)/new-year.css` moves the drawings.
+
+## Valentine cards
+
+- `python3 art/valentine_cards.py` draws the 15 newer 2D cards in 28 languages. Add design names to draw only those. `LANGS="en si"` draws only some languages. `art/cards.py` draws the four older ones.
+- The greeting on the cards is in `art/valentine_words.py`, and every other word in `occasions/valentine-words.ts`, with five ready-made wishes in each language. Every language has its own wishes, written the way people there say them: do not translate the English ones.
+- `WORLD` in `art/lettering.py` holds a handwritten, a round and a serif font for each writing system that a design's own font cannot write.
+- An occasion with more than three languages gets the lists "Their country" and "Language of the wish" in its form.
 
 ## Fonts
 

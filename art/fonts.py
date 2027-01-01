@@ -29,6 +29,15 @@ FONTS = {
     'Graduate': ('graduate/Graduate-Regular.ttf', 0, 88), 'Alex Brush': ('alexbrush/AlexBrush-Regular.ttf', 0, 128),
     'DM Serif Display': ('dmserifdisplay/DMSerifDisplay-Regular.ttf', 0, 100), 'Kaushan Script': ('kaushanscript/KaushanScript-Regular.ttf', 0, 102),
     'Berkshire Swash': ('berkshireswash/BerkshireSwash-Regular.ttf', 0, 98),
+    # The 2D Valentine cards of art/valentine_cards.py
+    'Itim': ('itim/Itim-Regular.ttf', 0, 104), 'Playball': ('playball/Playball-Regular.ttf', 0, 110),
+    'Fuzzy Bubbles': ('fuzzybubbles/FuzzyBubbles-Bold.ttf', 0, 92), 'Rozha One': ('rozhaone/RozhaOne-Regular.ttf', 0, 104),
+    'Salsa': ('salsa/Salsa-Regular.ttf', 0, 104), 'Courgette': ('courgette/Courgette-Regular.ttf', 0, 98),
+    'Amatic SC': ('amaticsc/AmaticSC-Bold.ttf', 0, 142), 'Dancing Script': ('dancingscript/DancingScript[wght].ttf', 700, 116),
+    'Limelight': ('limelight/Limelight-Regular.ttf', 0, 94), 'Oleo Script': ('oleoscript/OleoScript-Bold.ttf', 0, 108),
+    'Chango': ('chango/Chango-Regular.ttf', 0, 74), 'Sofia': ('sofia/Sofia-Regular.ttf', 0, 108),
+    'Shrikhand': ('shrikhand/Shrikhand-Regular.ttf', 0, 92), 'Patrick Hand': ('patrickhand/PatrickHand-Regular.ttf', 0, 108),
+    'Leckerli One': ('leckerlione/LeckerliOne-Regular.ttf', 0, 98),
     # Few fonts hold Sinhala or Tamil, so several designs share one of these.
     'Si Serif': ('notoserifsinhala/NotoSerifSinhala[wdth,wght].ttf', 600, 92, SINHALA), 'Si Abhaya': ('abhayalibre/AbhayaLibre-Bold.ttf', 0, 112, SINHALA),
     'Si Gemunu': ('gemunulibre/GemunuLibre[wght].ttf', 600, 116, SINHALA), 'Si Yaldevi': ('yaldevi/Yaldevi[wght].ttf', 600, 100, SINHALA),

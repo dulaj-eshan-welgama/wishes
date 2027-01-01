@@ -18,13 +18,13 @@ const about = {
 
 const steps = [
   ['Choose a design', 'Pick the occasion, then a 2D or 3D design that suits them.'],
-  ['Write your message', 'Use one of our messages or your own, in English, Sinhala or Tamil.'],
+  ['Write your message', 'Use one of our messages or your own, in English, Sinhala, Tamil and more languages.'],
   ['Send the link', 'Share it on WhatsApp. They tap it and the design opens on their phone.']
 ];
 // Designs shown on this page, best first. The ones lib/paused.ts leaves out are skipped.
 const shown = (designs: string[][], count: number) => designs.filter(([occasion]) => !isPaused(occasion)).slice(0, count);
 const hero = shown([['valentine', 'love-letter'], ['graduation', 'proud-graduate'], ['birthday', 'birthday-words'], ['birthday', 'party-cat']], 3);
-const favourites = shown([['birthday', 'party-balloons'], ['valentine', 'tea-for-two'], ['graduation', 'book-stack'], ['birthday', 'king-coconut'], ['wedding', 'wedding-lamp'], ['valentine', 'elephant-pair'], ['valentine', 'heart-ring'], ['birthday', 'birthday-cake']], 6);
+const favourites = shown([['birthday', 'party-balloons'], ['valentine', 'two-hearts'], ['graduation', 'book-stack'], ['birthday', 'king-coconut'], ['wedding', 'wedding-lamp'], ['valentine', 'heart-jar'], ['valentine', 'paper-hearts'], ['birthday', 'birthday-cake']], 6);
 const questions = [
   ['Do I need an account?', 'Yes, to make a wish. It is free and takes an email and a password. The person who gets your wish does not need one.'],
   ['Do they need an app to open it?', 'No. The link opens in the browser that is already on their phone or computer.'],

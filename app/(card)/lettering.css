@@ -28,8 +28,16 @@
 [data-look=speed]{--deco:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 30'%3E%3Cpath d='M8 8H150M30 17H210M70 26H232' fill='none' stroke='%23000' stroke-width='4' stroke-linecap='round' stroke-linejoin='round' /%3E%3C/svg%3E")}
 [data-look=chalk]{--deco:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 30'%3E%3Cpath d='M10 18C40 8 60 24 90 14S150 8 176 17 214 12 230 16' fill='none' stroke='%23000' stroke-width='5' stroke-linecap='round' stroke-linejoin='round' stroke-dasharray='26 5 14 4'/%3E%3C/svg%3E")}
 [data-look=slab]{--deco:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 30'%3E%3Cpath d='M8 6h224v9H8ZM8 20h224v3H8Z'/%3E%3C/svg%3E")}
+[data-look=scribble]{--deco:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 30'%3E%3Cpath d='M10 12C70 4 160 6 226 9 150 12 90 16 44 22 100 18 150 19 190 23' fill='none' stroke='%23000' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+[data-look=rosebud]{--deco:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 30'%3E%3Cpath d='M14 15H92M148 15H226' fill='none' stroke='%23000' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M120 24C106 22 108 6 120 7 132 6 134 22 120 24M113 13c4 5 10 5 14 0' fill='none' stroke='%23000' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M104 20q-8 4-12-2M136 20q8 4 12-2' fill='none' stroke='%23000' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+[data-look=loops]{--deco:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 30'%3E%3Cpath d='M8 20C30 20 44 6 34 5S26 20 52 20 86 6 76 5 68 20 94 20 128 6 118 5 110 20 136 20 170 6 160 5 152 20 178 20 212 6 202 5 194 20 232 20' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+[data-look=string]{--deco:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 30'%3E%3Cpath d='M6 6Q120 18 234 6' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath transform='translate(50 18) rotate(6) scale(0.9)' d='M0 6C-10-2-9-10-4.5-10-1.5-10 0-7 0-6 0-7 1.5-10 4.5-10 9-10 10-2 0 6Z'/%3E%3Cpath transform='translate(97 21) rotate(0) scale(0.9)' d='M0 6C-10-2-9-10-4.5-10-1.5-10 0-7 0-6 0-7 1.5-10 4.5-10 9-10 10-2 0 6Z'/%3E%3Cpath transform='translate(143 21) rotate(0) scale(0.9)' d='M0 6C-10-2-9-10-4.5-10-1.5-10 0-7 0-6 0-7 1.5-10 4.5-10 9-10 10-2 0 6Z'/%3E%3Cpath transform='translate(190 18) rotate(-6) scale(0.9)' d='M0 6C-10-2-9-10-4.5-10-1.5-10 0-7 0-6 0-7 1.5-10 4.5-10 9-10 10-2 0 6Z'/%3E%3C/svg%3E")}
+[data-look=flutter]{--deco:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 30'%3E%3Cpath d='M10 22C50 26 70 6 98 14M142 14C170 6 190 26 230 22' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath transform='translate(112 17) rotate(-14) scale(0.9)' d='M0 6C-10-2-9-10-4.5-10-1.5-10 0-7 0-6 0-7 1.5-10 4.5-10 9-10 10-2 0 6Z'/%3E%3Cpath transform='translate(132 13) rotate(14) scale(0.7)' d='M0 6C-10-2-9-10-4.5-10-1.5-10 0-7 0-6 0-7 1.5-10 4.5-10 9-10 10-2 0 6Z'/%3E%3C/svg%3E")}
+[data-look=fizz]{--deco:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 30'%3E%3Ccircle cx='30' cy='20' r='5'/%3E%3Ccircle cx='54' cy='10' r='3.5'/%3E%3Ccircle cx='74' cy='21' r='4'/%3E%3Ccircle cx='98' cy='12' r='6'/%3E%3Ccircle cx='122' cy='22' r='3.5'/%3E%3Ccircle cx='144' cy='10' r='4.5'/%3E%3Ccircle cx='166' cy='20' r='6'/%3E%3Ccircle cx='190' cy='10' r='3.5'/%3E%3Ccircle cx='210' cy='20' r='4.5'/%3E%3C/svg%3E")}
+[data-look=garland]{--deco:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 30'%3E%3Cpath d='M10 10Q65 30 120 14 175 30 230 10' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='40' cy='17' r='5'/%3E%3Ccircle cx='66' cy='22' r='4'/%3E%3Ccircle cx='94' cy='20' r='5'/%3E%3Ccircle cx='120' cy='14' r='7'/%3E%3Ccircle cx='146' cy='20' r='5'/%3E%3Ccircle cx='174' cy='22' r='4'/%3E%3Ccircle cx='200' cy='17' r='5'/%3E%3C/svg%3E")}
+[data-look=cherries]{--deco:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 30'%3E%3Cpath d='M104 22Q108 10 122 4M136 22Q134 10 122 4' fill='none' stroke='%23000' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='104' cy='23' r='6'/%3E%3Ccircle cx='136' cy='23' r='6'/%3E%3Cpath d='M10 16H84M156 16H230' fill='none' stroke='%23000' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
 [data-look] h1::after{content:"";display:none;width:min(5.4em,70%);aspect-ratio:8;margin:.1em auto 0;background:currentColor;-webkit-mask:var(--deco) 50%/contain no-repeat;mask:var(--deco) 50%/contain no-repeat;opacity:.85}
-[data-look=swash] h1::after,[data-look=glow] h1::after,[data-look=wave] h1::after,[data-look=hop] h1::after,[data-look=sprinkles] h1::after,[data-look=underline] h1::after,[data-look=ruled] h1::after,[data-look=dashes] h1::after,[data-look=dots] h1::after,[data-look=seal] h1::after,[data-look=flame] h1::after,[data-look=fine] h1::after,[data-look=vine] h1::after,[data-look=speed] h1::after,[data-look=chalk] h1::after,[data-look=slab] h1::after{display:block}
+[data-look=swash] h1::after,[data-look=glow] h1::after,[data-look=wave] h1::after,[data-look=hop] h1::after,[data-look=sprinkles] h1::after,[data-look=underline] h1::after,[data-look=ruled] h1::after,[data-look=dashes] h1::after,[data-look=dots] h1::after,[data-look=seal] h1::after,[data-look=flame] h1::after,[data-look=fine] h1::after,[data-look=vine] h1::after,[data-look=speed] h1::after,[data-look=chalk] h1::after,[data-look=slab] h1::after,[data-look=scribble] h1::after,[data-look=rosebud] h1::after,[data-look=loops] h1::after,[data-look=string] h1::after,[data-look=flutter] h1::after,[data-look=fizz] h1::after,[data-look=garland] h1::after,[data-look=cherries] h1::after{display:block}
 .play[data-motion] h1::after{animation:draw .8s 1.1s ease-out both}
 .play#letter h1::after{animation-delay:1.8s}
 @keyframes draw{from{-webkit-clip-path:inset(0 100% 0 0);clip-path:inset(0 100% 0 0)}to{-webkit-clip-path:inset(0);clip-path:inset(0)}}
@@ -57,6 +65,20 @@
 [data-look=frame] h1{width:fit-content;max-width:100%;margin-inline:auto;padding:.12em .6em;border:2px solid;outline:1px solid;outline-offset:4px;border-radius:.2em}
 [data-look=rules] h1{width:fit-content;max-width:100%;margin-inline:auto;padding:.08em .4em .16em;border-block:1px solid}
 
+/* The 2D Valentine cards */
+[data-look=cutout] h1{text-shadow:.03em .06em 0 var(--deep),.06em .12em .14em rgba(0,0,0,.3)}
+[data-look=bubble] h1{color:var(--button-ink);-webkit-text-stroke:.15em var(--button);paint-order:stroke fill;stroke-linejoin:round;letter-spacing:.04em}
+[data-look=hush] h1{letter-spacing:.02em;text-shadow:0 0 .7em var(--glow),0 .05em .1em rgba(0,0,0,.35)}
+[data-look=string] h1{letter-spacing:.07em}
+[data-look=gold] h1{letter-spacing:.05em}
+[data-look=gold] h1 .w>span{background:linear-gradient(165deg,var(--ink) 20%,color-mix(in srgb,var(--ink) 50%,var(--core)) 55%,var(--ink) 85%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+[data-look=jelly] h1{text-shadow:0 .05em 0 var(--petal),0 .1em 0 color-mix(in srgb,var(--ink) 45%,transparent)}
+[data-look=candy] h1{color:var(--button-ink);-webkit-text-stroke:.17em var(--button);paint-order:stroke fill;stroke-linejoin:round;transform:rotate(-2deg);letter-spacing:.03em}
+[data-look=note] h1{width:fit-content;max-width:100%;margin-inline:auto;padding:.05em .6em;border:2px dashed;border-radius:.4em}
+/* These fonts lack some Polish and Turkish letters, and most lack some Vietnamese ones. */
+[data-look]:lang(vi) :is(h1,.sign,.msg),:is([data-look=loops],[data-look=fizz],[data-look=jelly],[data-look=garland],[data-look=cherries]):is(:lang(pl),:lang(tr)) :is(h1,.sign,.msg){font-family:system-ui,sans-serif;font-weight:600}
+[data-look]:is(:lang(vi),:lang(pl),:lang(tr)) .msg{font-weight:400}
+
 /* Letter shapes */
 [data-look=foil] h1,[data-look=slab] h1{text-transform:uppercase;letter-spacing:.06em}
 [data-look=chalk] h1{letter-spacing:.03em;opacity:.95}
@@ -66,10 +88,10 @@
 [data-look=sprinkles] h1 .w:nth-child(3n){color:color-mix(in srgb,var(--ink) 80%,var(--core))}
 
 @media (min-width:760px) and (min-aspect-ratio:1/1){
-  [data-look] h1::after{margin-left:0;-webkit-mask-position:0;mask-position:0}
+  [data-look] h1::after{margin-inline-start:0;-webkit-mask-position:0;mask-position:0}
   [data-look] #letter h1{font-size:48px}
   [data-look] h1{transform-origin:0 50%}
-  [data-look=marker] h1,[data-look=tag] h1,[data-look=frame] h1,[data-look=rules] h1{margin-left:0}
+  [data-look=marker] h1,[data-look=tag] h1,[data-look=frame] h1,[data-look=rules] h1,[data-look=note] h1{margin-inline-start:0}
 }
 @media (max-height:600px){[data-look] h1::after{width:min(4em,60%)}}
 @media (max-height:600px) and (max-width:759px){[data-look] #letter h1{font-size:25px}}
